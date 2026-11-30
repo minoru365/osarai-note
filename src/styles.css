@@ -575,7 +575,10 @@ button.collection-cell { cursor: pointer; }
 .danger-button.armed { color: #fff; background: #b3261e; }
 .backup-pending { display: grid; gap: 10px; padding: 14px; border: 1px dashed #b9c6bd; border-radius: 14px; }
 .backup-status p { margin: 0; line-height: 1.6; }
-.backup-message { color: #315f4d; }
+.backup-download-status:empty { position: absolute; }
+.backup-alternate:not([hidden]) { display: grid; gap: 12px; }
+.backup-alternate label { display: grid; gap: 8px; min-width: 0; color: #3f4d46; line-height: 1.7; }
+.backup-alternate textarea { width: 100%; min-width: 0; padding: 8px; border: 1px solid #54675e; border-radius: 8px; background: #fff; color: #24352d; font-size: 17px; }
 .backup-error { color: #b3261e; font-weight: 700; }
 
 /* Phone and narrow screens (ADR-0013). The tablet keeps the two-column layout

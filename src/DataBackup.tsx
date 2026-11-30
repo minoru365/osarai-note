@@ -47,12 +47,15 @@ function SummaryList({ summary }: { summary: BackupSummary }) {
 }
 
 type Pending = { backup: BackupFile; summary: BackupSummary; fileName: string };
+type PreparedBackup = { json: string; fileName: string };
 
 export function DataBackup({ onBack }: { onBack: () => void }) {
   const [current, setCurrent] = useState<BackupSummary | null>(null);
   const [pending, setPending] = useState<Pending | null>(null);
   const [busy, setBusy] = useState(false);
-  const [message, setMessage] = useState("");
+  const [prepared, setPrepared] = useState<PreparedBackup | null>(null);
+  const [showAlternate, setShowAlternate] = useState(false);
+  const [downloadStatus, setDownloadStatus] = useState<"idle" | "requested" | "failed">("idle");
   const [error, setError] = useState("");
 
   useEffect(() => {
@@ -67,19 +70,30 @@ export function DataBackup({ onBack }: { onBack: () => void }) {
   const exportNow = async () => {
     setBusy(true);
     setError("");
+    setPrepared(null);
+    setShowAlternate(false);
+    setDownloadStatus("idle");
     try {
       const backup = await studyStorage.exportBackup();
-      const url = URL.createObjectURL(new Blob([JSON.stringify(backup)], { type: "application/json" }));
+      const file = {
+        json: JSON.stringify(backup),
+        fileName: `osarai-note-backup-${getLocalDate(new Date(backup.exportedAt))}.json`,
+      };
+      setPrepared(file);
+      const url = URL.createObjectURL(new Blob([file.json], { type: "application/json" }));
       const link = document.createElement("a");
       link.href = url;
-      link.download = `osarai-note-backup-${getLocalDate()}.json`;
+      link.download = file.fileName;
       document.body.append(link);
-      link.click();
-      link.remove();
-      window.setTimeout(() => URL.revokeObjectURL(url), 10_000);
-      setMessage(`保存しました（回答の記録 ${backup.stores.attempts.length}件）。ファイルは端末の「ダウンロード」に入ります`);
+      try {
+        link.click();
+        setDownloadStatus("requested");
+      } finally {
+        link.remove();
+        window.setTimeout(() => URL.revokeObjectURL(url), 10_000);
+      }
     } catch {
-      setError("保存できませんでした。もう一度お試しください");
+      setDownloadStatus("failed");
     } finally {
       setBusy(false);
     }
@@ -91,7 +105,9 @@ export function DataBackup({ onBack }: { onBack: () => void }) {
     // A newly chosen file must be confirmed from scratch.
     restore.disarm();
     setPending(null);
-    setMessage("");
+    setPrepared(null);
+    setShowAlternate(false);
+    setDownloadStatus("idle");
     setError("");
     if (!file) return;
     if (file.size > MAX_BACKUP_BYTES) {
@@ -148,6 +164,32 @@ export function DataBackup({ onBack }: { onBack: () => void }) {
           <p>回答の記録、漢字と単位の集計、習った漢字の設定、学年、ポイントとペットを1つのファイルに保存します。名前などの個人情報は入っていません。端末の買い替えや、ブラウザのデータが消えたときの備えにしてください。</p>
           {current && <><h2>この端末のデータ</h2><SummaryList summary={current} /></>}
           <button className="backup-primary" type="button" disabled={busy} onClick={() => void exportNow()}>今のデータをファイルに保存</button>
+          <div className="backup-download-status" role="status">
+            {downloadStatus === "requested" && <p>端末のダウンロードを確認してください。</p>}
+          </div>
+          {downloadStatus === "failed" && <div className="backup-error" role="alert">
+            {prepared ? "ファイルの保存を開始できませんでした。下の別の方法をお試しください。" : "バックアップを作れませんでした。もう一度お試しください。"}
+          </div>}
+          {prepared && (
+            <>
+              <button className="backup-secondary" type="button" aria-expanded={showAlternate} aria-controls="backup-alternate" onClick={() => setShowAlternate(!showAlternate)}>
+                ファイルが見つからないとき
+              </button>
+              <div className="backup-alternate" id="backup-alternate" hidden={!showAlternate}>
+                {showAlternate && (
+                  <>
+                    <a className="backup-secondary" href={`data:application/octet-stream,${encodeURIComponent(prepared.json)}`} download={prepared.fileName}>
+                      別の方法でダウンロード
+                    </a>
+                    <label>
+                      リンクでも保存できない場合は、下の内容をすべてコピーし、テキスト編集アプリで .json ファイルに保存してください。
+                      <textarea readOnly rows={3} value={prepared.json} aria-label="バックアップのJSON" spellCheck={false} />
+                    </label>
+                  </>
+                )}
+              </div>
+            </>
+          )}
         </section>
 
         <section className="backup-panel">
@@ -177,7 +219,6 @@ export function DataBackup({ onBack }: { onBack: () => void }) {
         </section>
 
         <div className="backup-status" aria-live="polite">
-          {message && <p className="backup-message">{message}</p>}
           {error && <p className="backup-error" role="alert">{error}</p>}
         </div>
       </main>
