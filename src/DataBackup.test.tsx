@@ -94,3 +94,29 @@ it("読み取り失敗後に再試行でき、失敗時は古いバックアッ�
   expect(container.querySelector("a[download]")).toBeNull();
   expect(container.querySelector("textarea")).toBeNull();
 });
+
+it("拡張子で絞り込まず、正しいDATだけを内容確認に進める", async () => {
+  await openBackup();
+  const restore = vi.spyOn(studyStorage, "restoreBackup").mockResolvedValue(undefined);
+  const input = container.querySelector<HTMLInputElement>('input[type="file"]')!;
+  expect(input.hasAttribute("accept")).toBe(false);
+
+  async function pickDat(json: string) {
+    const file = new File([json], "backup.dat", { type: "application/octet-stream" });
+    Object.defineProperty(file, "text", { value: async () => json });
+    Object.defineProperty(input, "files", { configurable: true, value: [file] });
+    await act(async () => input.dispatchEvent(new Event("change", { bubbles: true })));
+  }
+
+  await pickDat(JSON.stringify(snapshot));
+  expect(container.querySelector(".backup-pending")?.textContent).toContain("backup.dat");
+  expect(restore).not.toHaveBeenCalled();
+
+  await press("この内容で置き換える");
+  expect(restore).not.toHaveBeenCalled();
+
+  await pickDat("{}");
+  expect(container.querySelector(".backup-pending")).toBeNull();
+  expect(container.querySelector("[role=alert]")?.textContent).toContain("おさらいノートのバックアップではありません");
+  expect(restore).not.toHaveBeenCalled();
+});

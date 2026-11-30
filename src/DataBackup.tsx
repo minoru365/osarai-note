@@ -197,7 +197,8 @@ export function DataBackup({ onBack }: { onBack: () => void }) {
           <p className="backup-warning">復元すると、この端末の今のデータはすべて消えて、ファイルの内容に置き換わります。先に上の「今のデータをファイルに保存」で保存しておいてください。</p>
           <label className={`backup-secondary ${busy ? "disabled" : ""}`}>
             バックアップファイルを選ぶ
-            <input className="visually-hidden" type="file" accept="application/json,.json" disabled={busy} onChange={(event) => void chooseFile(event)} />
+            {/* Mi Browser can save the backup with a .dat extension. The file contents are validated after selection. */}
+            <input className="visually-hidden" type="file" disabled={busy} onChange={(event) => void chooseFile(event)} />
           </label>
           {pending && (
             <div className="backup-pending">

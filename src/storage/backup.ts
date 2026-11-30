@@ -129,7 +129,7 @@ export function parseBackup(text: string): BackupFile {
   try {
     value = JSON.parse(text);
   } catch {
-    throw new Error("ファイルを読み取れません。書き出したJSONファイルを選んでください");
+    throw new Error("ファイルを読み取れません。おさらいノートで保存したバックアップファイルを選んでください");
   }
   return validateBackup(value);
 }
