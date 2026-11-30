@@ -127,7 +127,9 @@ export function parseBackup(text: string): BackupFile {
   if (text.length > MAX_BACKUP_BYTES) throw new Error("ファイルが大きすぎます");
   let value: unknown;
   try {
-    value = JSON.parse(text);
+    // Mi Browser can save the escaped data URL payload as a .dat file.
+    const json = /^%7b/i.test(text) ? decodeURIComponent(text) : text;
+    value = JSON.parse(json);
   } catch {
     throw new Error("ファイルを読み取れません。おさらいノートで保存したバックアップファイルを選んでください");
   }

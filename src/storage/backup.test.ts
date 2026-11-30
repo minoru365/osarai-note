@@ -147,6 +147,20 @@ describe("バックアップと復元", () => {
     target.close();
   });
 
+  it("MiブラウザがエンコードしたJSONを一度だけ復号し、元の記録を保つ", async () => {
+    const backup = JSON.parse(await exportedText()) as BackupFile;
+    backup.stores.attempts[0].answer = "かん字𠮷 + %7B";
+    const text = JSON.stringify(backup);
+    expect(parseBackup(encodeURIComponent(text))).toEqual(backup);
+    expect(parseBackup(text)).toEqual(backup);
+  });
+
+  it("壊れたエスケープや二重エンコードは拒否する", async () => {
+    const text = await exportedText();
+    expect(() => parseBackup("%7B%ZZ")).toThrow("読み取れません");
+    expect(() => parseBackup(encodeURIComponent(encodeURIComponent(text)))).toThrow("読み取れません");
+  });
+
   it("中身の件数・ポイント・育てた仲間を確認用にまとめる", async () => {
     const summary = summarizeBackup(parseBackup(await exportedText()));
     expect(summary).toEqual({
