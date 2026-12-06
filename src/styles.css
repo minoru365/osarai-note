@@ -296,9 +296,26 @@ h1 { margin: 0; font-size: clamp(26px, 2.5vw, 38px); line-height: 1.55; font-wei
 .related-problem-grid { grid-template-rows: repeat(2, minmax(112px, 1fr)); }
 .free-practice-empty { min-height: 0; display: grid; place-items: center; color: #56645c; background: #f7f9f4; border-radius: 16px; }
 
-.settings-shell { height: 100vh; min-height: 0; overflow: hidden; }
-.settings-workspace { min-height: 0; padding: 24px; }
-.settings-panel { height: 100%; min-height: 0; display: grid; grid-template-rows: auto auto auto minmax(0, 1fr); padding: 26px 30px 30px; border: 1px solid #d9e2d7; border-radius: 22px; background: #fffefa; box-shadow: 0 12px 30px rgba(53, 77, 65, .08); }
+.settings-shell { min-height: 100vh; }
+.settings-workspace { min-height: 0; display: grid; align-content: start; gap: 18px; padding: 24px; }
+.settings-panel { height: auto; min-height: 0; display: grid; gap: 14px; padding: 24px 28px; border: 1px solid #d9e2d7; border-radius: 22px; background: #fffefa; box-shadow: 0 12px 30px rgba(53, 77, 65, .08); }
+.settings-collapsible { padding: 0; overflow: hidden; }
+.settings-disclosure-trigger { width: 100%; min-height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 20px 28px; border: 0; color: #243b32; background: transparent; cursor: pointer; text-align: left; }
+.settings-disclosure-trigger:hover { background: #f6faf5; }
+.settings-disclosure-text { display: grid; gap: 4px; }
+.settings-disclosure-text .eyebrow { margin: 0; font-size: 14px; }
+.settings-disclosure-text strong { font-size: 22px; line-height: 1.35; }
+.settings-disclosure-text small { color: #56645c; font-size: 14px; font-weight: 500; }
+.settings-chevron { width: 24px; height: 24px; flex: 0 0 auto; color: #315f4d; transition: transform .18s ease; }
+.settings-chevron.is-open { transform: rotate(180deg); }
+.settings-disclosure-body { display: grid; gap: 14px; padding: 0 28px 26px; border-top: 1px solid #e4ece4; }
+.settings-section-note { margin: 16px 0 0; color: #56645c; font-size: 15px; }
+.settings-preview-games { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.settings-preview-game-card { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 16px 18px; border: 1px solid #d5e2d8; border-radius: 16px; background: #f8fbf7; }
+.settings-preview-game-card h3 { margin: 6px 0 2px; color: #233b31; font-size: 18px; }
+.settings-preview-game-card p { margin: 0; color: #56645c; font-size: 14px; }
+.settings-preview-btn { flex: 0 0 auto; min-height: 48px; padding: 0 18px; border: 0; border-radius: 12px; color: #fff; background: #3b7d65; cursor: pointer; font-size: 15px; font-weight: 700; white-space: nowrap; }
+.settings-preview-btn:active { transform: translateY(1px); }
 .settings-title-row { display: flex; align-items: flex-start; justify-content: space-between; gap: 30px; }
 .settings-title-row .eyebrow { margin-bottom: 8px; }
 .settings-title-row h1 { font-size: 30px; line-height: 1.35; }
@@ -334,7 +351,7 @@ h1 { margin: 0; font-size: clamp(26px, 2.5vw, 38px); line-height: 1.55; font-wei
 .bulk-actions button:first-child { color: #78551c; border-color: #e3c98f; background: #fff8e8; }
 .bulk-actions button:disabled { cursor: wait; }
 .settings-save-status { min-height: 38px; display: flex; align-items: center; color: #56645c; font-size: 14px; }
-.kanji-grid { min-height: 0; overflow-y: auto; display: grid; grid-template-columns: repeat(10, minmax(82px, 1fr)); align-content: start; gap: 10px; padding: 4px 8px 8px 2px; }
+.kanji-grid { max-height: 56vh; min-height: 0; overflow-y: auto; display: grid; grid-template-columns: repeat(10, minmax(82px, 1fr)); align-content: start; gap: 10px; padding: 4px 8px 8px 2px; }
 .kanji-tile { min-height: 102px; display: grid; place-items: center; gap: 2px; padding: 8px 5px; border: 2px solid #d8e1da; border-radius: 14px; background: #fcfdf9; cursor: pointer; user-select: none; }
 .kanji-tile.unlearned { border-color: #e3c98f; background: #fff8e8; }
 .tile-character { color: #294f40; font-family: "Yu Mincho", "Noto Serif JP", serif; font-size: 38px; font-weight: 700; line-height: 1; }
@@ -741,6 +758,13 @@ button.collection-cell { cursor: pointer; }
   .backup-panel h1 { font-size: 23px; }
   .backup-primary, .backup-secondary, .danger-button { justify-self: stretch; }
   .free-practice-panel, .settings-panel { height: auto; padding: 18px; border-radius: 18px; }
+  .settings-collapsible { padding: 0; }
+  .settings-disclosure-trigger { padding: 16px 18px; }
+  .settings-disclosure-body { padding: 0 18px 20px; }
+  .settings-preview-games { grid-template-columns: minmax(0, 1fr); }
+  .settings-preview-game-card { flex-direction: column; align-items: stretch; }
+  .settings-preview-btn { width: 100%; }
+  .kanji-grid { max-height: none; }
   .free-practice-heading, .settings-title-row { flex-direction: column; align-items: stretch; gap: 12px; }
   .free-practice-grid, .free-practice-kanji-grid, .kanji-grid { overflow: visible; }
   .free-practice-grid { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }

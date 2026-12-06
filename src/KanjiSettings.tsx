@@ -1,14 +1,29 @@
 import { useEffect, useMemo, useState } from "react";
 import { KANJI_CATALOG, type KanjiGrade } from "./kanjiCatalog";
+import { MINI_GAMES } from "./miniGames";
 import { studyStorage } from "./storage/indexedDb";
-import { createEmptyKanjiSkillStats, type KanjiState } from "./storage/schema";
+import { createEmptyKanjiSkillStats, type KanjiState, type MiniGameId } from "./storage/schema";
 
 type StatusFilter = "all" | "learned" | "unlearned";
 
 type Props = {
   onBack: () => void;
   onOpenBackup: () => void;
+  onOpenFreeGame: (gameId?: MiniGameId) => void;
 };
+
+function ChevronSvg({ open }: { open: boolean }) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      className={`settings-chevron ${open ? "is-open" : ""}`}
+      aria-hidden="true"
+      focusable="false"
+    >
+      <path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  );
+}
 
 function createState(character: string, learned: boolean, previous?: KanjiState): KanjiState {
   return {
@@ -20,7 +35,9 @@ function createState(character: string, learned: boolean, previous?: KanjiState)
   };
 }
 
-export function KanjiSettings({ onBack, onOpenBackup }: Props) {
+export function KanjiSettings({ onBack, onOpenBackup, onOpenFreeGame }: Props) {
+  const [kanjiOpen, setKanjiOpen] = useState(false);
+  const [gamesOpen, setGamesOpen] = useState(false);
   const [grade, setGrade] = useState<KanjiGrade>(3);
   const [statusFilter, setStatusFilter] = useState<StatusFilter>("all");
   const [query, setQuery] = useState("");
@@ -115,63 +132,115 @@ export function KanjiSettings({ onBack, onOpenBackup }: Props) {
       </header>
 
       <main className="settings-workspace">
-        <section className="settings-panel">
-          <div className="settings-title-row">
-            <div>
-              <p className="eyebrow">保護者設定</p>
-              <h1>まだ習っていない漢字</h1>
-              <p>チェックした漢字は「今日の復習」や自動出題から外れます。</p>
-            </div>
-            <div className="grade-summary">
-              <strong>{grade}年生</strong>
-              <span>{gradeEntries.length}字中、未習{unlearnedCount}字</span>
-            </div>
-          </div>
+        <section className="settings-panel settings-collapsible">
+          <button
+            type="button"
+            className="settings-disclosure-trigger"
+            aria-expanded={kanjiOpen}
+            aria-controls="settings-kanji-body"
+            onClick={() => setKanjiOpen((current) => !current)}
+          >
+            <span className="settings-disclosure-text">
+              <span className="eyebrow">保護者設定</span>
+              <strong>まだ習っていない漢字</strong>
+              <small>{grade}年生 {gradeEntries.length}字中、未習{unlearnedCount}字</small>
+            </span>
+            <ChevronSvg open={kanjiOpen} />
+          </button>
 
-          <div className="settings-toolbar">
-            <div className="segmented" aria-label="学年">
-              {[3, 4].map((value) => (
-                <button key={value} type="button" className={grade === value ? "selected" : ""} onClick={() => setGrade(value as KanjiGrade)}>
-                  {value}年生
-                </button>
-              ))}
-            </div>
-            <div className="segmented" aria-label="履修状態">
-              <button type="button" className={statusFilter === "all" ? "selected" : ""} onClick={() => setStatusFilter("all")}>すべて</button>
-              <button type="button" className={statusFilter === "learned" ? "selected" : ""} onClick={() => setStatusFilter("learned")}>習った</button>
-              <button type="button" className={statusFilter === "unlearned" ? "selected" : ""} onClick={() => setStatusFilter("unlearned")}>未習</button>
-            </div>
-            <label className="kanji-search">
-              <span>漢字を探す</span>
-              <input value={query} onChange={(event) => setQuery(event.target.value)} maxLength={1} inputMode="text" placeholder="例：植" />
-            </label>
-            <div className="bulk-actions">
-              <button type="button" disabled={busy} onClick={() => void setVisibleLearned(false)}>表示中を未習</button>
-              <button type="button" disabled={busy} onClick={() => void setVisibleLearned(true)}>表示中を習った</button>
-            </div>
-          </div>
+          {kanjiOpen && (
+            <div id="settings-kanji-body" className="settings-disclosure-body">
+              <p className="settings-section-note">チェックした漢字は「今日の復習」や自動出題から外れます。</p>
 
-          <div className="settings-save-status" aria-live="polite">{saveStatus}</div>
-
-          <div className="kanji-grid" aria-busy={busy}>
-            {visibleEntries.map((entry) => {
-              const unlearned = states.get(entry.character)?.learned === false;
-              return (
-                <label className={`kanji-tile ${unlearned ? "unlearned" : ""}`} key={entry.character}>
-                  <span className="tile-character">{entry.character}</span>
-                  <span className="tile-check">
-                    <input
-                      type="checkbox"
-                      checked={unlearned}
-                      disabled={busy}
-                      onChange={(event) => void toggleUnlearned(entry.character, event.target.checked)}
-                    />
-                    未習
-                  </span>
+              <div className="settings-toolbar">
+                <div className="segmented" aria-label="学年">
+                  {[3, 4].map((value) => (
+                    <button key={value} type="button" className={grade === value ? "selected" : ""} onClick={() => setGrade(value as KanjiGrade)}>
+                      {value}年生
+                    </button>
+                  ))}
+                </div>
+                <div className="segmented" aria-label="履修状態">
+                  <button type="button" className={statusFilter === "all" ? "selected" : ""} onClick={() => setStatusFilter("all")}>すべて</button>
+                  <button type="button" className={statusFilter === "learned" ? "selected" : ""} onClick={() => setStatusFilter("learned")}>習った</button>
+                  <button type="button" className={statusFilter === "unlearned" ? "selected" : ""} onClick={() => setStatusFilter("unlearned")}>未習</button>
+                </div>
+                <label className="kanji-search">
+                  <span>漢字を探す</span>
+                  <input value={query} onChange={(event) => setQuery(event.target.value)} maxLength={1} inputMode="text" placeholder="例：植" />
                 </label>
-              );
-            })}
-          </div>
+                <div className="bulk-actions">
+                  <button type="button" disabled={busy} onClick={() => void setVisibleLearned(false)}>表示中を未習</button>
+                  <button type="button" disabled={busy} onClick={() => void setVisibleLearned(true)}>表示中を習った</button>
+                </div>
+              </div>
+
+              <div className="settings-save-status" aria-live="polite">{saveStatus}</div>
+
+              <div className="kanji-grid" aria-busy={busy}>
+                {visibleEntries.map((entry) => {
+                  const unlearned = states.get(entry.character)?.learned === false;
+                  return (
+                    <label className={`kanji-tile ${unlearned ? "unlearned" : ""}`} key={entry.character}>
+                      <span className="tile-character">{entry.character}</span>
+                      <span className="tile-check">
+                        <input
+                          type="checkbox"
+                          checked={unlearned}
+                          disabled={busy}
+                          onChange={(event) => void toggleUnlearned(entry.character, event.target.checked)}
+                        />
+                        未習
+                      </span>
+                    </label>
+                  );
+                })}
+              </div>
+            </div>
+          )}
+        </section>
+
+        <section className="settings-panel settings-collapsible">
+          <button
+            type="button"
+            className="settings-disclosure-trigger"
+            aria-expanded={gamesOpen}
+            aria-controls="settings-games-body"
+            onClick={() => setGamesOpen((current) => !current)}
+          >
+            <span className="settings-disclosure-text">
+              <span className="eyebrow">確認用</span>
+              <strong>ミニゲーム（無料でためす）</strong>
+              <small>{MINI_GAMES.length}種類・ポイント消費や記録保存なしで動作確認</small>
+            </span>
+            <ChevronSvg open={gamesOpen} />
+          </button>
+
+          {gamesOpen && (
+            <div id="settings-games-body" className="settings-disclosure-body">
+              <p className="settings-section-note">
+                ポイントを減らさず、子どものハイスコアも上書きせずに各ミニゲームを試せます。
+              </p>
+              <div className="settings-preview-games">
+                {MINI_GAMES.map((game) => (
+                  <div className="settings-preview-game-card" key={game.id}>
+                    <div>
+                      <span className="minigame-badge">{game.badge}</span>
+                      <h3>{game.title}</h3>
+                      <p>{game.tagline}</p>
+                    </div>
+                    <button
+                      type="button"
+                      className="settings-preview-btn"
+                      onClick={() => onOpenFreeGame(game.id)}
+                    >
+                      無料でためす
+                    </button>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
         </section>
 
         {/*

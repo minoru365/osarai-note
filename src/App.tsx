@@ -33,12 +33,14 @@ import {
 import { useDailyKanjiSession } from "./useDailyKanjiSession";
 import { createId } from "./id";
 import { studyStorage } from "./storage/indexedDb";
+import type { MiniGameId } from "./storage/schema";
 
 type QuizState = "loading" | "writing" | "guide" | "character-complete" | "word-complete" | "saving" | "save-error" | "error";
 
 function App() {
-  const [view, setView] = useState<"home" | "reading" | "writing" | "parent-gate" | "kanji-settings" | "free-practice" | "achievements" | "units" | "japan-map" | "kanji-mode" | "data-backup" | "mini-games">("home");
+  const [view, setView] = useState<"home" | "reading" | "writing" | "parent-gate" | "kanji-settings" | "free-practice" | "achievements" | "units" | "japan-map" | "kanji-mode" | "data-backup" | "mini-games" | "mini-games-preview">("home");
   const [parentUnlocked, setParentUnlocked] = useState(false);
+  const [previewGameId, setPreviewGameId] = useState<MiniGameId | undefined>(undefined);
   // Each view is a new screen: start it at the top instead of keeping the
   // previous screen's scroll position (on a phone that hid the header).
   useEffect(() => {
@@ -474,7 +476,16 @@ function App() {
   }
 
   if (view === "kanji-settings") {
-    return <KanjiSettings onBack={goHome} onOpenBackup={() => setView("data-backup")} />;
+    return (
+      <KanjiSettings
+        onBack={goHome}
+        onOpenBackup={() => setView("data-backup")}
+        onOpenFreeGame={(gameId) => {
+          setPreviewGameId(gameId);
+          setView("mini-games-preview");
+        }}
+      />
+    );
   }
 
   if (view === "data-backup") {
@@ -483,6 +494,16 @@ function App() {
 
   if (view === "mini-games") {
     return <MiniGamesHub onBack={goHome} />;
+  }
+
+  if (view === "mini-games-preview") {
+    return (
+      <MiniGamesHub
+        freeMode
+        initialGameId={previewGameId}
+        onBack={() => setView("kanji-settings")}
+      />
+    );
   }
 
   if (view === "achievements") {
