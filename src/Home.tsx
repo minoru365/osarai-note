@@ -14,6 +14,7 @@ type Props = {
   onOpenFreePractice: () => void;
   onOpenKanjiSettings: () => void;
   onOpenAchievements: () => void;
+  onOpenMiniGames: () => void;
   unitQuestionCount: number;
   onStartUnits: () => void;
   japanMapQuestionCount: number;
@@ -40,7 +41,7 @@ function countCompleted(sessions: { items: { status: string }[] }[]): number {
   );
 }
 
-export function Home({ questionCount, readingQuestionCount, writingQuestionCount, contentError, onStartKanji, onOpenFreePractice, onOpenKanjiSettings, onOpenAchievements, unitQuestionCount, onStartUnits, japanMapQuestionCount, onStartJapanMap }: Props) {
+export function Home({ questionCount, readingQuestionCount, writingQuestionCount, contentError, onStartKanji, onOpenFreePractice, onOpenKanjiSettings, onOpenAchievements, onOpenMiniGames, unitQuestionCount, onStartUnits, japanMapQuestionCount, onStartJapanMap }: Props) {
   const [grades, setGrades] = useState<SelectableGrade[] | null>(null);
   const gradeChosen = grades !== null && grades.length > 0;
   const canStart = questionCount > 0 && !contentError && gradeChosen;
@@ -176,7 +177,7 @@ export function Home({ questionCount, readingQuestionCount, writingQuestionCount
           </div>
         </section>
 
-        <PetWidget />
+        <PetWidget onOpenMiniGames={onOpenMiniGames} />
       </main>
     </div>
   );

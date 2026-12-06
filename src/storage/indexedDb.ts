@@ -34,6 +34,9 @@ import {
   type GradeSettings,
   createDefaultGradeSettings,
   isSelectableGrade,
+  createDefaultMiniGameScores,
+  type MiniGameId,
+  type MiniGameScoresSettings,
   type UnitSessionAttempt,
   type UnitSessionItem,
   type UnitState,
@@ -319,6 +322,16 @@ function applyPointsEarned(state: MotivationState, answeredAt: string): Motivati
     pointsBalance: state.pointsBalance + 1,
     lastAnsweredAt: laterTimestamp(state.lastAnsweredAt, answeredAt),
     updatedAt: laterTimestamp(state.updatedAt, answeredAt),
+  };
+}
+
+function applySpendPoints(state: MotivationState, cost: number, now: string): MotivationState {
+  if (!Number.isInteger(cost) || cost <= 0) throw new Error("消費ポイントが不正です");
+  if (state.pointsBalance < cost) throw new Error("ポイントが足りません");
+  return {
+    ...state,
+    pointsBalance: state.pointsBalance - cost,
+    updatedAt: now,
   };
 }
 
@@ -980,6 +993,82 @@ export class StudyStorage {
         transaction.abort();
       } catch {
         // The transaction may already be complete after a validation error.
+      }
+      await completion.catch(() => undefined);
+      throw error;
+    }
+  }
+
+  async spendPoints(cost: number, now: string): Promise<MotivationState> {
+    if (!Number.isInteger(cost) || cost <= 0) throw new Error("消費ポイントが不正です");
+    const database = await this.database();
+    const transaction = database.transaction(STORE_NAMES.motivation, "readwrite");
+    const completion = transactionComplete(transaction);
+    const store = transaction.objectStore(STORE_NAMES.motivation);
+
+    try {
+      const current = await readMotivationState(store, now);
+      const next = applySpendPoints(current, cost, now);
+      await requestResult(store.put(next));
+      await completion;
+      return next;
+    } catch (error) {
+      try {
+        transaction.abort();
+      } catch {
+        // The transaction may already be complete after a validation error.
+      }
+      await completion.catch(() => undefined);
+      throw error;
+    }
+  }
+
+  async getMiniGameScores(): Promise<MiniGameScoresSettings> {
+    const stored = await this.get<MiniGameScoresSettings>(STORE_NAMES.settings, "minigame-scores");
+    if (!stored || typeof stored.highScores !== "object" || stored.highScores === null) {
+      return createDefaultMiniGameScores();
+    }
+    return stored;
+  }
+
+  async saveMiniGameScore(
+    gameId: MiniGameId,
+    score: number,
+    now: string,
+  ): Promise<{ scores: MiniGameScoresSettings; isNewRecord: boolean }> {
+    if (!Number.isFinite(score) || score < 0) throw new Error("スコアが不正です");
+    const cleanScore = Math.floor(score);
+    const database = await this.database();
+    const transaction = database.transaction(STORE_NAMES.settings, "readwrite");
+    const completion = transactionComplete(transaction);
+    const store = transaction.objectStore(STORE_NAMES.settings);
+
+    try {
+      const existing = await requestResult(
+        store.get("minigame-scores") as IDBRequest<MiniGameScoresSettings | undefined>,
+      );
+      const current = existing && typeof existing.highScores === "object" && existing.highScores !== null
+        ? existing
+        : createDefaultMiniGameScores(now);
+      const previousBest = current.highScores[gameId] ?? 0;
+      const isNewRecord = cleanScore > previousBest;
+      if (!isNewRecord) {
+        await completion;
+        return { scores: current, isNewRecord: false };
+      }
+      const next: MiniGameScoresSettings = {
+        id: "minigame-scores",
+        highScores: { ...current.highScores, [gameId]: cleanScore },
+        updatedAt: now,
+      };
+      await requestResult(store.put(next));
+      await completion;
+      return { scores: next, isNewRecord: true };
+    } catch (error) {
+      try {
+        transaction.abort();
+      } catch {
+        // The transaction may already be complete.
       }
       await completion.catch(() => undefined);
       throw error;

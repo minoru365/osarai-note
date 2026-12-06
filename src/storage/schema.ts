@@ -285,6 +285,23 @@ export function isSelectableGrade(value: unknown): value is SelectableGrade {
   return SELECTABLE_GRADES.some((grade) => grade === value);
 }
 
+export const MINI_GAME_IDS = ["whack-a-mole", "memory-match", "color-sequence", "star-catch"] as const;
+export type MiniGameId = typeof MINI_GAME_IDS[number];
+
+/**
+ * Best scores for point-unlocked mini-games. Lives in the existing settings
+ * store next to `grades` and `units` so no DB schema version bump is needed.
+ */
+export type MiniGameScoresSettings = {
+  id: "minigame-scores";
+  highScores: Partial<Record<MiniGameId, number>>;
+  updatedAt: string;
+};
+
+export function createDefaultMiniGameScores(updatedAt = ""): MiniGameScoresSettings {
+  return { id: "minigame-scores", highScores: {}, updatedAt };
+}
+
 export type SaveAttemptResult = "added" | "duplicate";
 
 // Motivation feature (ADR-0006/0012): a single subject-independent point ledger

@@ -843,6 +843,48 @@ describe("StudyStorage", () => {
 
     await expect(storage.getMotivationState()).rejects.toThrow("順序が不正");
   });
+
+  it("ミニゲーム用にポイントを消費でき、残高不足や不正な値は拒否する", async () => {
+    await seedMotivationState(factory, "study-support-test", {
+      id: "app",
+      pointsBalance: 5,
+      activePetSpecies: "hiyoko",
+      activePetInvestedPoints: 10,
+      completedPets: [],
+      lastAnsweredAt: "2026-08-14T10:00:00.000Z",
+      updatedAt: "2026-08-14T10:00:00.000Z",
+    });
+
+    const afterSpend = await storage.spendPoints(3, "2026-08-14T11:00:00.000Z");
+    expect(afterSpend.pointsBalance).toBe(2);
+    expect(afterSpend.activePetInvestedPoints).toBe(10);
+
+    await expect(storage.spendPoints(3, "2026-08-14T11:01:00.000Z")).rejects.toThrow("ポイントが足りません");
+    await expect(storage.spendPoints(0, "2026-08-14T11:01:00.000Z")).rejects.toThrow("消費ポイントが不正");
+
+    const unchanged = await storage.getMotivationState();
+    expect(unchanged.pointsBalance).toBe(2);
+  });
+
+  it("ミニゲームのハイスコアは更新時のみ保存し、バックアップ往復でも保持する", async () => {
+    const initial = await storage.getMiniGameScores();
+    expect(initial.highScores).toEqual({});
+
+    const first = await storage.saveMiniGameScore("whack-a-mole", 120, "2026-08-14T11:00:00.000Z");
+    expect(first.isNewRecord).toBe(true);
+    expect(first.scores.highScores["whack-a-mole"]).toBe(120);
+
+    const lower = await storage.saveMiniGameScore("whack-a-mole", 80, "2026-08-14T11:05:00.000Z");
+    expect(lower.isNewRecord).toBe(false);
+    expect(lower.scores.highScores["whack-a-mole"]).toBe(120);
+
+    const backup = await storage.exportBackup(new Date("2026-08-14T12:00:00.000Z"));
+    await storage.resetAllData();
+    expect((await storage.getMiniGameScores()).highScores).toEqual({});
+
+    await storage.restoreBackup(backup);
+    expect((await storage.getMiniGameScores()).highScores["whack-a-mole"]).toBe(120);
+  });
 });
 
 async function seedSession(factory: IDBFactory, name: string, session: unknown): Promise<void> {

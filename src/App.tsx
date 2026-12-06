@@ -21,6 +21,8 @@ import { FreePracticeBrowser, createFreePracticeBatch, filterFreePracticeQuestio
 import { KanjiModeChoice } from "./KanjiModeChoice";
 import { DataBackup } from "./DataBackup";
 import { KanjiSettings } from "./KanjiSettings";
+import { ParentGate } from "./ParentGate";
+import { MiniGamesHub } from "./MiniGamesHub";
 import { PracticeHeader, ReadingPractice } from "./ReadingPractice";
 import {
   completeCurrentCharacter,
@@ -35,7 +37,8 @@ import { studyStorage } from "./storage/indexedDb";
 type QuizState = "loading" | "writing" | "guide" | "character-complete" | "word-complete" | "saving" | "save-error" | "error";
 
 function App() {
-  const [view, setView] = useState<"home" | "reading" | "writing" | "kanji-settings" | "free-practice" | "achievements" | "units" | "japan-map" | "kanji-mode" | "data-backup">("home");
+  const [view, setView] = useState<"home" | "reading" | "writing" | "parent-gate" | "kanji-settings" | "free-practice" | "achievements" | "units" | "japan-map" | "kanji-mode" | "data-backup" | "mini-games">("home");
+  const [parentUnlocked, setParentUnlocked] = useState(false);
   // Each view is a new screen: start it at the top instead of keeping the
   // previous screen's scroll position (on a phone that hid the header).
   useEffect(() => {
@@ -109,7 +112,12 @@ function App() {
     setFreePracticeQueue([]);
     setFreePracticeIndex(0);
     setSelectedWritingId("");
+    setParentUnlocked(false);
     setView("home");
+  };
+
+  const openParentSettings = () => {
+    setView(parentUnlocked ? "kanji-settings" : "parent-gate");
   };
 
   const openFreePractice = () => {
@@ -453,12 +461,28 @@ function App() {
     [progress.results],
   );
 
+  if (view === "parent-gate") {
+    return (
+      <ParentGate
+        onUnlock={() => {
+          setParentUnlocked(true);
+          setView("kanji-settings");
+        }}
+        onBack={goHome}
+      />
+    );
+  }
+
   if (view === "kanji-settings") {
     return <KanjiSettings onBack={goHome} onOpenBackup={() => setView("data-backup")} />;
   }
 
   if (view === "data-backup") {
     return <DataBackup onBack={() => setView("kanji-settings")} />;
+  }
+
+  if (view === "mini-games") {
+    return <MiniGamesHub onBack={goHome} />;
   }
 
   if (view === "achievements") {
@@ -520,8 +544,9 @@ function App() {
         contentError={contentError}
         onStartKanji={() => openModeChoice()}
         onOpenFreePractice={openFreePractice}
-        onOpenKanjiSettings={() => setView("kanji-settings")}
+        onOpenKanjiSettings={openParentSettings}
         onOpenAchievements={() => setView("achievements")}
+        onOpenMiniGames={() => setView("mini-games")}
         unitQuestionCount={unitQuestions.length}
         onStartUnits={() => { setUnitCategory(null); setView("units"); }}
         japanMapQuestionCount={japanMapQuestions.length}
@@ -559,7 +584,7 @@ function App() {
         <header className="topbar">
           <div className="brand"><span className="brand-mark">学</span><span>おさらいノート</span></div>
           <div className="spike-label">問題データ</div>
-          <button className="header-action" type="button" onClick={() => setView("kanji-settings")}>漢字の設定</button>
+          <button className="header-action" type="button" onClick={openParentSettings}>漢字の設定</button>
         </header>
         <main className="content-loading" role="status">
           <strong>{writingSessionError || contentError || (writingSessionLoading ? "今日の書き問題を準備しています…" : "出題できる書き問題がありません")}</strong>

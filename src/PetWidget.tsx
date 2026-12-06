@@ -19,7 +19,11 @@ import {
   type MotivationState,
 } from "./storage/schema";
 
-export function PetWidget() {
+type Props = {
+  onOpenMiniGames?: () => void;
+};
+
+export function PetWidget({ onOpenMiniGames }: Props = {}) {
   const [state, setState] = useState<MotivationState | null>(null);
   const [thanks, setThanks] = useState<string | null>(null);
   const [feeding, setFeeding] = useState(false);
@@ -76,7 +80,17 @@ export function PetWidget() {
   if (!species) {
     return (
       <section className="pet-card" aria-label="ペット育成">
-        <p className="pet-complete">{PET_SPECIES.length}ひきとも さいだいまで そだてたよ！</p>
+        <div className="pet-info">
+          <p className="pet-complete">{PET_SPECIES.length}ひきとも さいだいまで そだてたよ！</p>
+          <p className="pet-mood">ポイント：{state.pointsBalance}</p>
+        </div>
+        {onOpenMiniGames && (
+          <div className="pet-game-action">
+            <button type="button" className="pet-game-button" onClick={onOpenMiniGames}>
+              ミニゲームであそぶ
+            </button>
+          </div>
+        )}
       </section>
     );
   }
@@ -139,6 +153,13 @@ export function PetWidget() {
           </button>
         ))}
       </div>
+      {onOpenMiniGames && (
+        <div className="pet-game-action">
+          <button type="button" className="pet-game-button" onClick={onOpenMiniGames}>
+            ミニゲームであそぶ
+          </button>
+        </div>
+      )}
     </section>
   );
 }
