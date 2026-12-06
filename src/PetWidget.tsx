@@ -21,9 +21,10 @@ import {
 
 type Props = {
   onOpenMiniGames?: () => void;
+  onPointsChange?: (points: number) => void;
 };
 
-export function PetWidget({ onOpenMiniGames }: Props = {}) {
+export function PetWidget({ onOpenMiniGames, onPointsChange }: Props = {}) {
   const [state, setState] = useState<MotivationState | null>(null);
   const [thanks, setThanks] = useState<string | null>(null);
   const [feeding, setFeeding] = useState(false);
@@ -34,10 +35,12 @@ export function PetWidget({ onOpenMiniGames }: Props = {}) {
   useEffect(() => {
     let active = true;
     void studyStorage.getMotivationState().then((next) => {
-      if (active) setState(next);
+      if (!active) return;
+      setState(next);
+      onPointsChange?.(next.pointsBalance);
     }).catch(() => undefined);
     return () => { active = false; };
-  }, []);
+  }, [onPointsChange]);
 
   useEffect(() => {
     const reducedMotion = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
@@ -68,6 +71,7 @@ export function PetWidget({ onOpenMiniGames }: Props = {}) {
     void studyStorage.feedPet(cost, new Date().toISOString())
       .then((next) => {
         setState(next);
+        onPointsChange?.(next.pointsBalance);
         setThanks("ありがとう！");
         window.setTimeout(() => setThanks(null), 1500);
       })
@@ -82,7 +86,7 @@ export function PetWidget({ onOpenMiniGames }: Props = {}) {
       <section className="pet-card" aria-label="ペット育成">
         <div className="pet-info">
           <p className="pet-complete">{PET_SPECIES.length}ひきとも さいだいまで そだてたよ！</p>
-          <p className="pet-mood">ポイント：{state.pointsBalance}</p>
+          <p className="pet-points-pill">もっているポイント：<strong>{state.pointsBalance}</strong></p>
         </div>
         {onOpenMiniGames && (
           <div className="pet-game-action">
@@ -120,11 +124,9 @@ export function PetWidget({ onOpenMiniGames }: Props = {}) {
       <div className="pet-info">
         <p className="pet-name">{PET_LABEL[species]}<small>そだち {stage}/{GROWTH_STAGE_COUNT}</small></p>
         <p className="pet-equipment">そうび：{petEquipment(species, stage)}</p>
-        {thanks
-          ? <p className="pet-thanks" role="status">{thanks}</p>
-          : neglected
-            ? <p className="pet-mood">すこし げんきがないみたい。いつでも待ってるよ</p>
-            : <p className="pet-mood">ポイント：{state.pointsBalance}</p>}
+        <p className="pet-points-pill">もっているポイント：<strong>{state.pointsBalance}</strong></p>
+        {thanks && <p className="pet-thanks" role="status">{thanks}</p>}
+        {!thanks && neglected && <p className="pet-mood">すこし げんきがないみたい。いつでも待ってるよ</p>}
         <div
           className="pet-growth"
           role="progressbar"

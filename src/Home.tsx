@@ -48,6 +48,7 @@ export function Home({ questionCount, readingQuestionCount, writingQuestionCount
   const canStartUnits = unitQuestionCount > 0 && !contentError && gradeChosen;
   const canStartJapanMap = japanMapQuestionCount > 0 && !contentError && gradeChosen && (grades ?? []).includes(4);
   const [today, setToday] = useState<TodayProgress>({ reading: 0, writing: 0, units: 0, japanMap: 0 });
+  const [pointsBalance, setPointsBalance] = useState<number | null>(null);
 
   useEffect(() => {
     let active = true;
@@ -125,6 +126,17 @@ export function Home({ questionCount, readingQuestionCount, writingQuestionCount
               <div><span>書き</span><strong>{today.writing}問</strong></div>
               {unitQuestionCount > 0 && <div><span>たんい</span><strong>{today.units}問</strong></div>}
               {japanMapQuestionCount > 0 && <div><span>地図</span><strong>{today.japanMap}問</strong></div>}
+              {pointsBalance !== null && (
+                <button
+                  type="button"
+                  className="today-points-tile"
+                  onClick={onOpenMiniGames}
+                  aria-label={`もっているポイント ${pointsBalance}ポイント。ミニゲームをひらく`}
+                >
+                  <span>ポイント</span>
+                  <strong>{pointsBalance}</strong>
+                </button>
+              )}
             </div>
             <div className="daily-milestone" aria-label="今日の小さな目標">
               <div className="daily-milestone-heading"><span>きょうの目標</span><strong>{todayTotal}問</strong></div>
@@ -177,7 +189,7 @@ export function Home({ questionCount, readingQuestionCount, writingQuestionCount
           </div>
         </section>
 
-        <PetWidget onOpenMiniGames={onOpenMiniGames} />
+        <PetWidget onOpenMiniGames={onOpenMiniGames} onPointsChange={setPointsBalance} />
       </main>
     </div>
   );

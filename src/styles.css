@@ -179,10 +179,14 @@ h1 { margin: 0; font-size: clamp(26px, 2.5vw, 38px); line-height: 1.55; font-wei
 .today-copy .eyebrow { margin-bottom: 10px; }
 .today-copy h1 { font-size: clamp(32px, 3vw, 46px); line-height: 1.35; }
 .today-copy > p:not(.eyebrow) { margin: 16px 0 0; color: #66736c; font-size: 17px; }
-.today-progress { display: flex; gap: 10px; margin-top: 18px; }
+.today-progress { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
 .today-progress div { min-width: 96px; display: grid; gap: 2px; padding: 10px 14px; border-radius: 12px; color: #5f6f67; background: #edf5ef; }
 .today-progress span { font-size: 14px; }
 .today-progress strong { color: #315f4d; font-size: 17px; }
+.today-points-tile { min-width: 96px; min-height: 44px; display: grid; gap: 2px; padding: 10px 14px; border: 1px solid #e0c383; border-radius: 12px; color: #78551c; background: #fff6df; text-align: left; cursor: pointer; }
+.today-points-tile span { font-size: 14px; font-weight: 700; }
+.today-points-tile strong { color: #6b470c; font-size: 18px; font-weight: 800; }
+.today-points-tile:hover { background: #ffefc8; }
 .daily-milestone { max-width: 410px; display: grid; gap: 6px; margin-top: 15px; padding: 11px 14px; border: 1px solid #d8e5d8; border-radius: 13px; background: #f6faf3; }
 .daily-milestone-heading { display: flex; justify-content: space-between; align-items: baseline; color: #5f6f67; font-size: 14px; }
 .daily-milestone-heading strong { color: #2d6450; font-size: 19px; }
@@ -232,6 +236,8 @@ h1 { margin: 0; font-size: clamp(26px, 2.5vw, 38px); line-height: 1.55; font-wei
 .pet-name { display: flex; align-items: baseline; gap: 10px; color: #304f42; font-size: 18px; font-weight: 700; }
 .pet-name small { color: #56645c; font-size: 14px; font-weight: 500; }
 .pet-equipment { margin: 2px 0 0; color: #56645c; font-size: 14px; }
+.pet-points-pill { display: inline-flex; align-items: baseline; gap: 4px; margin: 6px 0 0; padding: 4px 12px; border: 1px solid #e0c383; border-radius: 99px; color: #6b470c; background: #fff6df; font-size: 14px; font-weight: 700; }
+.pet-points-pill strong { font-size: 17px; font-weight: 800; }
 .pet-mood { margin-top: 4px; color: #66736c; font-size: 14px; }
 .pet-thanks { margin-top: 4px; color: #2d6450; font-size: 14px; font-weight: 700; }
 .pet-error { margin-top: 4px; color: #975c47; font-size: 14px; }
