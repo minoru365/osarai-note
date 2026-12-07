@@ -184,8 +184,22 @@ export type DailyJapanMapSession = {
   completedAt: string | null;
 };
 
+export type DailyFractionSession = {
+  id: string;
+  subject: "fractions";
+  localDate: string;
+  mode: "quiz";
+  batchNumber: number;
+  questionIds: string[];
+  items: DailySessionItem[];
+  currentIndex: number;
+  startedAt: string;
+  updatedAt: string;
+  completedAt: string | null;
+};
+
 // Widens as subjects are added; the discriminator is `subject` (ADR-0007).
-export type DailyStudySession = DailyKanjiSession | DailyUnitSession | DailyJapanMapSession;
+export type DailyStudySession = DailyKanjiSession | DailyUnitSession | DailyJapanMapSession | DailyFractionSession;
 
 export function isKanjiSession(session: DailyStudySession): session is DailyKanjiSession {
   return session.subject === "kanji";
@@ -197,6 +211,10 @@ export function isUnitSession(session: DailyStudySession): session is DailyUnitS
 
 export function isJapanMapSession(session: DailyStudySession): session is DailyJapanMapSession {
   return session.subject === "japan-map";
+}
+
+export function isFractionSession(session: DailyStudySession): session is DailyFractionSession {
+  return session.subject === "fractions";
 }
 
 export function dailySessionId(
@@ -227,6 +245,13 @@ export type UnitSessionAttempt = StudyAttempt & {
 
 export type JapanMapSessionAttempt = StudyAttempt & {
   subject: "japan-map";
+  mode: "quiz";
+  sessionItemId: string;
+  firstTryCorrect: boolean;
+};
+
+export type FractionSessionAttempt = StudyAttempt & {
+  subject: "fractions";
   mode: "quiz";
   sessionItemId: string;
   firstTryCorrect: boolean;

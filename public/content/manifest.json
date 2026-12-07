@@ -13,6 +13,10 @@
     {
       "subject": "japan-map",
       "url": "japan-map-v1.json"
+    },
+    {
+      "subject": "fractions",
+      "url": "fractions-v1.json"
     }
   ]
 }

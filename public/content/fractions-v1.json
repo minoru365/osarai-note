@@ -1,0 +1,7720 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": "2026.12.07-1",
+  "subject": "fractions",
+  "questions": [
+    {
+      "id": "frac-g3-diag-tape-1-2",
+      "subject": "fractions",
+      "mode": "quiz",
+      "grade": 3,
+      "questionType": "diagram",
+      "prompt": "色のついた大きさは、1のいくつ分をあらわす分数ですか。",
+      "visual": {
+        "kind": "tape",
+        "denominator": 2,
+        "filledParts": 1,
+        "totalWholes": 1
+      },
+      "choices": [
+        {
+          "value": "2/3",
+          "fraction": {
+            "numerator": 2,
+            "denominator": 3
+          }
+        },
+        {
+          "value": "2/2",
+          "fraction": {
+            "numerator": 2,
+            "denominator": 2
+          }
+        },
+        {
+          "value": "1/3",
+          "fraction": {
+            "numerator": 1,
+            "denominator": 3
+          }
+        },
+        {
+          "value": "1/2",
+          "fraction": {
+            "numerator": 1,
+            "denominator": 2
+          }
+        }
+      ],
+      "answer": "1/2",
+      "explanation": "1を2こに分けたうちの1こ分なので、2分の1です。"
+    },
+    {
+      "id": "frac-g3-diag-tape-1-3",
+      "subject": "fractions",
+      "mode": "quiz",
+      "grade": 3,
+      "questionType": "diagram",
+      "prompt": "色のついた大きさは、1のいくつ分をあらわす分数ですか。",
+      "visual": {
+        "kind": "tape",
+        "denominator": 3,
+        "filledParts": 1,
+        "totalWholes": 1
+      },
+      "choices": [
+        {
+          "value": "3/4",
+          "fraction": {
+            "numerator": 3,
+            "denominator": 4
+          }
+        },
+        {
+          "value": "1/4",
+          "fraction": {
+            "numerator": 1,
+            "denominator": 4
+          }
+        },
+        {
+          "value": "2/3",
+          "fraction": {
+            "numerator": 2,
+            "denominator": 3
+          }
+        },
+        {
+          "value": "1/3",
+          "fraction": {
+            "numerator": 1,
+            "denominator": 3
+          }
+        }
+      ],
+      "answer": "1/3",
+      "explanation": "1を3こに分けたうちの1こ分なので、3分の1です。"
+    },
+    {
+      "id": "frac-g3-diag-tape-2-3",
+      "subject": "fractions",
+      "mode": "quiz",
+      "grade": 3,
+      "questionType": "diagram",
+      "prompt": "色のついた大きさは、1のいくつ分をあらわす分数ですか。",
+      "visual": {
+        "kind": "tape",
+        "denominator": 3,
+        "filledParts": 2,
+        "totalWholes": 1
+      },
+      "choices": [
+        {
+          "value": "3/2",
+          "fraction": {
+            "numerator": 3,
+            "denominator": 2
+          }
+        },
+        {
+          "value": "1/3",
+          "fraction": {
+            "numerator": 1,
+            "denominator": 3
+          }
+        },
+        {
+          "value": "2/3",
+          "fraction": {
+            "numerator": 2,
+            "denominator": 3
+          }
+        },
+        {
+          "value": "2/4",
+          "fraction": {
+            "numerator": 2,
+            "denominator": 4
+          }
+        }
+      ],
+      "answer": "2/3",
+      "explanation": "1を3こに分けたうちの2こ分なので、3分の2です。"
+    },
+    {
+      "id": "frac-g3-diag-tape-1-4",
+      "subject": "fractions",
+      "mode": "quiz",
+      "grade": 3,
+      "questionType": "diagram",
+      "prompt": "色のついた大きさは、1のいくつ分をあらわす分数ですか。",
+      "visual": {
+        "kind": "tape",
+        "denominator": 4,
+        "filledParts": 1,
+        "totalWholes": 1
+      },
+      "choices": [
+        {
+          "value": "1/4",
+          "fraction": {
+            "numerator": 1,
+            "denominator": 4
+          }
+        },
+        {
+          "value": "3/4",
+          "fraction": {
+            "numerator": 3,
+            "denominator": 4
+          }
+        },
+        {
+          "value": "1/5",
+          "fraction": {
+            "numerator": 1,
+            "denominator": 5
+          }
+        },
+        {
+          "value": "2/4",
+          "fraction": {
+            "numerator": 2,
+            "denominator": 4
+          }
+        }
+      ],
+      "answer": "1/4",
+      "explanation": "1を4こに分けたうちの1こ分なので、4分の1です。"
+    },
+    {
+      "id": "frac-g3-diag-tape-3-4",
+      "subject": "fractions",
+      "mode": "quiz",
+      "grade": 3,
+      "questionType": "diagram",
+      "prompt": "色のついた大きさは、1のいくつ分をあらわす分数ですか。",
+      "visual": {
+        "kind": "tape",
+        "denominator": 4,
+        "filledParts": 3,
+        "totalWholes": 1
+      },
+      "choices": [
+        {
+          "value": "3/5",
+          "fraction": {
+            "numerator": 3,
+            "denominator": 5
+          }
+        },
+        {
+          "value": "2/4",
+          "fraction": {
+            "numerator": 2,
+            "denominator": 4
+          }
+        },
+        {
+          "value": "3/4",
+          "fraction": {
+            "numerator": 3,
+            "denominator": 4
+          }
+        },
+        {
+          "value": "1/4",
+          "fraction": {
+            "numerator": 1,
+            "denominator": 4
+          }
+        }
+      ],
+      "answer": "3/4",
+      "explanation": "1を4こに分けたうちの3こ分なので、4分の3です。"
+    },
+    {
+      "id": "frac-g3-diag-tape-2-5",
+      "subject": "fractions",
+      "mode": "quiz",
+      "grade": 3,
+      "questionType": "diagram",
+      "prompt": "色のついた大きさは、1のいくつ分をあらわす分数ですか。",
+      "visual": {
+        "kind": "tape",
+        "denominator": 5,
+        "filledParts": 2,
+        "totalWholes": 1
+      },
+      "choices": [
+        {
+          "value": "2/5",
+          "fraction": {
+            "numerator": 2,
+            "denominator": 5
+          }
+        },
+        {
+          "value": "3/5",
+          "fraction": {
+            "numerator": 3,
+            "denominator": 5
+          }
+        },
+        {
+          "value": "1/5",
+          "fraction": {
+            "numerator": 1,
+            "denominator": 5
+          }
+        },
+        {
+          "value": "2/6",
+          "fraction": {
+            "numerator": 2,
+            "denominator": 6
+          }
+        }
+      ],
+      "answer": "2/5",
+      "explanation": "1を5こに分けたうちの2こ分なので、5分の2です。"
+    },
+    {
+      "id": "frac-g3-diag-tape-4-5",
+      "subject": "fractions",
+      "mode": "quiz",
+      "grade": 3,
+      "questionType": "diagram",
+      "prompt": "色のついた大きさは、1のいくつ分をあらわす分数ですか。",
+      "visual": {
+        "kind": "tape",
+        "denominator": 5,
+        "filledParts": 4,
+        "totalWholes": 1
+      },
+      "choices": [
+        {
+          "value": "4/6",
+          "fraction": {
+            "numerator": 4,
+            "denominator": 6
+          }
+        },
+        {
+          "value": "3/5",
+          "fraction": {
+            "numerator": 3,
+            "denominator": 5
+          }
+        },
+        {
+          "value": "1/5",
+          "fraction": {
+            "numerator": 1,
+            "denominator": 5
+          }
+        },
+        {
+          "value": "4/5",
+          "fraction": {
+            "numerator": 4,
+            "denominator": 5
+          }
+        }
+      ],
+      "answer": "4/5",
+      "explanation": "1を5こに分けたうちの4こ分なので、5分の4です。"
+    },
+    {
+      "id": "frac-g3-diag-tape-5-6",
+      "subject": "fractions",
+      "mode": "quiz",
+      "grade": 3,
+      "questionType": "diagram",
+      "prompt": "色のついた大きさは、1のいくつ分をあらわす分数ですか。",
+      "visual": {
+        "kind": "tape",
+        "denominator": 6,
+        "filledParts": 5,
+        "totalWholes": 1
+      },
+      "choices": [
+        {
+          "value": "1/6",
+          "fraction": {
+            "numerator": 1,
+            "denominator": 6
+          }
+        },
+        {
+          "value": "4/6",
+          "fraction": {
+            "numerator": 4,
+            "denominator": 6
+          }
+        },
+        {
+          "value": "5/7",
+          "fraction": {
+            "numerator": 5,
+            "denominator": 7
+          }
+        },
+        {
+          "value": "5/6",
+          "fraction": {
+            "numerator": 5,
+            "denominator": 6
+          }
+        }
+      ],
+      "answer": "5/6",
+      "explanation": "1を6こに分けたうちの5こ分なので、6分の5です。"
+    },
+    {
+      "id": "frac-g3-diag-tape-3-7",
+      "subject": "fractions",
+      "mode": "quiz",
+      "grade": 3,
+      "questionType": "diagram",
+      "prompt": "色のついた大きさは、1のいくつ分をあらわす分数ですか。",
+      "visual": {
+        "kind": "tape",
+        "denominator": 7,
+        "filledParts": 3,
+        "totalWholes": 1
+      },
+      "choices": [
+        {
+          "value": "3/8",
+          "fraction": {
+            "numerator": 3,
+            "denominator": 8
+          }
+        },
+        {
+          "value": "2/7",
+          "fraction": {
+            "numerator": 2,
+            "denominator": 7
+          }
+        },
+        {
+          "value": "3/7",
+          "fraction": {
+            "numerator": 3,
+            "denominator": 7
+          }
+        },
+        {
+          "value": "4/7",
+          "fraction": {
+            "numerator": 4,
+            "denominator": 7
+          }
+        }
+      ],
+      "answer": "3/7",
+      "explanation": "1を7こに分けたうちの3こ分なので、7分の3です。"
+    },
+    {
+      "id": "frac-g3-diag-tape-5-8",
+      "subject": "fractions",
+      "mode": "quiz",
+      "grade": 3,
+      "questionType": "diagram",
+      "prompt": "色のついた大きさは、1のいくつ分をあらわす分数ですか。",
+      "visual": {
+        "kind": "tape",
+        "denominator": 8,
+        "filledParts": 5,
+        "totalWholes": 1
+      },
+      "choices": [
+        {
+          "value": "5/9",
+          "fraction": {
+            "numerator": 5,
+            "denominator": 9
+          }
+        },
+        {
+          "value": "3/8",
+          "fraction": {
+            "numerator": 3,
+            "denominator": 8
+          }
+        },
+        {
+          "value": "5/8",
+          "fraction": {
+            "numerator": 5,
+            "denominator": 8
+          }
+        },
+        {
+          "value": "4/8",
+          "fraction": {
+            "numerator": 4,
+            "denominator": 8
+          }
+        }
+      ],
+      "answer": "5/8",
+      "explanation": "1を8こに分けたうちの5こ分なので、8分の5です。"
+    },
+    {
+      "id": "frac-g3-diag-tape-7-10",
+      "subject": "fractions",
+      "mode": "quiz",
+      "grade": 3,
+      "questionType": "diagram",
+      "prompt": "色のついた大きさは、1のいくつ分をあらわす分数ですか。",
+      "visual": {
+        "kind": "tape",
+        "denominator": 10,
+        "filledParts": 7,
+        "totalWholes": 1
+      },
+      "choices": [
+        {
+          "value": "3/10",
+          "fraction": {
+            "numerator": 3,
+            "denominator": 10
+          }
+        },
+        {
+          "value": "6/10",
+          "fraction": {
+            "numerator": 6,
+            "denominator": 10
+          }
+        },
+        {
+          "value": "7/10",
+          "fraction": {
+            "numerator": 7,
+            "denominator": 10
+          }
+        },
+        {
+          "value": "7/11",
+          "fraction": {
+            "numerator": 7,
+            "denominator": 11
+          }
+        }
+      ],
+      "answer": "7/10",
+      "explanation": "1を10こに分けたうちの7こ分なので、10分の7です。"
+    },
+    {
+      "id": "frac-g3-diag-circle-1-2",
+      "subject": "fractions",
+      "mode": "quiz",
+      "grade": 3,
+      "questionType": "diagram",
+      "prompt": "色のついた大きさは、1のいくつ分をあらわす分数ですか。",
+      "visual": {
+        "kind": "circle",
+        "denominator": 2,
+        "filledParts": 1,
+        "totalWholes": 1
+      },
+      "choices": [
+        {
+          "value": "2/3",
+          "fraction": {
+            "numerator": 2,
+            "denominator": 3
+          }
+        },
+        {
+          "value": "1/3",
+          "fraction": {
+            "numerator": 1,
+            "denominator": 3
+          }
+        },
+        {
+          "value": "1/2",
+          "fraction": {
+            "numerator": 1,
+            "denominator": 2
+          }
+        },
+        {
+          "value": "2/2",
+          "fraction": {
+            "numerator": 2,
+            "denominator": 2
+          }
+        }
+      ],
+      "answer": "1/2",
+      "explanation": "1を2こに分けたうちの1こ分なので、2分の1です。"
+    },
+    {
+      "id": "frac-g3-diag-circle-2-3",
+      "subject": "fractions",
+      "mode": "quiz",
+      "grade": 3,
+      "questionType": "diagram",
+      "prompt": "色のついた大きさは、1のいくつ分をあらわす分数ですか。",
+      "visual": {
+        "kind": "circle",
+        "denominator": 3,
+        "filledParts": 2,
+        "totalWholes": 1
+      },
+      "choices": [
+        {
+          "value": "2/3",
+          "fraction": {
+            "numerator": 2,
+            "denominator": 3
+          }
+        },
+        {
+          "value": "3/2",
+          "fraction": {
+            "numerator": 3,
+            "denominator": 2
+          }
+        },
+        {
+          "value": "1/3",
+          "fraction": {
+            "numerator": 1,
+            "denominator": 3
+          }
+        },
+        {
+          "value": "2/4",
+          "fraction": {
+            "numerator": 2,
+            "denominator": 4
+          }
+        }
+      ],
+      "answer": "2/3",
+      "explanation": "1を3こに分けたうちの2こ分なので、3分の2です。"
+    },
+    {
+      "id": "frac-g3-diag-circle-1-4",
+      "subject": "fractions",
+      "mode": "quiz",
+      "grade": 3,
+      "questionType": "diagram",
+      "prompt": "色のついた大きさは、1のいくつ分をあらわす分数ですか。",
+      "visual": {
+        "kind": "circle",
+        "denominator": 4,
+        "filledParts": 1,
+        "totalWholes": 1
+      },
+      "choices": [
+        {
+          "value": "1/5",
+          "fraction": {
+            "numerator": 1,
+            "denominator": 5
+          }
+        },
+        {
+          "value": "1/4",
+          "fraction": {
+            "numerator": 1,
+            "denominator": 4
+          }
+        },
+        {
+          "value": "2/4",
+          "fraction": {
+            "numerator": 2,
+            "denominator": 4
+          }
+        },
+        {
+          "value": "3/4",
+          "fraction": {
+            "numerator": 3,
+            "denominator": 4
+          }
+        }
+      ],
+      "answer": "1/4",
+      "explanation": "1を4こに分けたうちの1こ分なので、4分の1です。"
+    },
+    {
+      "id": "frac-g3-diag-circle-3-4",
+      "subject": "fractions",
+      "mode": "quiz",
+      "grade": 3,
+      "questionType": "diagram",
+      "prompt": "色のついた大きさは、1のいくつ分をあらわす分数ですか。",
+      "visual": {
+        "kind": "circle",
+        "denominator": 4,
+        "filledParts": 3,
+        "totalWholes": 1
+      },
+      "choices": [
+        {
+          "value": "3/5",
+          "fraction": {
+            "numerator": 3,
+            "denominator": 5
+          }
+        },
+        {
+          "value": "2/4",
+          "fraction": {
+            "numerator": 2,
+            "denominator": 4
+          }
+        },
+        {
+          "value": "1/4",
+          "fraction": {
+            "numerator": 1,
+            "denominator": 4
+          }
+        },
+        {
+          "value": "3/4",
+          "fraction": {
+            "numerator": 3,
+            "denominator": 4
+          }
+        }
+      ],
+      "answer": "3/4",
+      "explanation": "1を4こに分けたうちの3こ分なので、4分の3です。"
+    },
+    {
+      "id": "frac-g3-diag-circle-3-5",
+      "subject": "fractions",
+      "mode": "quiz",
+      "grade": 3,
+      "questionType": "diagram",
+      "prompt": "色のついた大きさは、1のいくつ分をあらわす分数ですか。",
+      "visual": {
+        "kind": "circle",
+        "denominator": 5,
+        "filledParts": 3,
+        "totalWholes": 1
+      },
+      "choices": [
+        {
+          "value": "2/5",
+          "fraction": {
+            "numerator": 2,
+            "denominator": 5
+          }
+        },
+        {
+          "value": "3/5",
+          "fraction": {
+            "numerator": 3,
+            "denominator": 5
+          }
+        },
+        {
+          "value": "5/3",
+          "fraction": {
+            "numerator": 5,
+            "denominator": 3
+          }
+        },
+        {
+          "value": "3/6",
+          "fraction": {
+            "numerator": 3,
+            "denominator": 6
+          }
+        }
+      ],
+      "answer": "3/5",
+      "explanation": "1を5こに分けたうちの3こ分なので、5分の3です。"
+    },
+    {
+      "id": "frac-g3-diag-circle-1-6",
+      "subject": "fractions",
+      "mode": "quiz",
+      "grade": 3,
+      "questionType": "diagram",
+      "prompt": "色のついた大きさは、1のいくつ分をあらわす分数ですか。",
+      "visual": {
+        "kind": "circle",
+        "denominator": 6,
+        "filledParts": 1,
+        "totalWholes": 1
+      },
+      "choices": [
+        {
+          "value": "2/6",
+          "fraction": {
+            "numerator": 2,
+            "denominator": 6
+          }
+        },
+        {
+          "value": "1/7",
+          "fraction": {
+            "numerator": 1,
+            "denominator": 7
+          }
+        },
+        {
+          "value": "1/6",
+          "fraction": {
+            "numerator": 1,
+            "denominator": 6
+          }
+        },
+        {
+          "value": "5/6",
+          "fraction": {
+            "numerator": 5,
+            "denominator": 6
+          }
+        }
+      ],
+      "answer": "1/6",
+      "explanation": "1を6こに分けたうちの1こ分なので、6分の1です。"
+    },
+    {
+      "id": "frac-g3-diag-circle-5-6",
+      "subject": "fractions",
+      "mode": "quiz",
+      "grade": 3,
+      "questionType": "diagram",
+      "prompt": "色のついた大きさは、1のいくつ分をあらわす分数ですか。",
+      "visual": {
+        "kind": "circle",
+        "denominator": 6,
+        "filledParts": 5,
+        "totalWholes": 1
+      },
+      "choices": [
+        {
+          "value": "4/6",
+          "fraction": {
+            "numerator": 4,
+            "denominator": 6
+          }
+        },
+        {
+          "value": "1/6",
+          "fraction": {
+            "numerator": 1,
+            "denominator": 6
+          }
+        },
+        {
+          "value": "5/7",
+          "fraction": {
+            "numerator": 5,
+            "denominator": 7
+          }
+        },
+        {
+          "value": "5/6",
+          "fraction": {
+            "numerator": 5,
+            "denominator": 6
+          }
+        }
+      ],
+      "answer": "5/6",
+      "explanation": "1を6こに分けたうちの5こ分なので、6分の5です。"
+    },
+    {
+      "id": "frac-g3-diag-circle-3-8",
+      "subject": "fractions",
+      "mode": "quiz",
+      "grade": 3,
+      "questionType": "diagram",
+      "prompt": "色のついた大きさは、1のいくつ分をあらわす分数ですか。",
+      "visual": {
+        "kind": "circle",
+        "denominator": 8,
+        "filledParts": 3,
+        "totalWholes": 1
+      },
+      "choices": [
+        {
+          "value": "3/8",
+          "fraction": {
+            "numerator": 3,
+            "denominator": 8
+          }
+        },
+        {
+          "value": "3/9",
+          "fraction": {
+            "numerator": 3,
+            "denominator": 9
+          }
+        },
+        {
+          "value": "2/8",
+          "fraction": {
+            "numerator": 2,
+            "denominator": 8
+          }
+        },
+        {
+          "value": "5/8",
+          "fraction": {
+            "numerator": 5,
+            "denominator": 8
+          }
+        }
+      ],
+      "answer": "3/8",
+      "explanation": "1を8こに分けたうちの3こ分なので、8分の3です。"
+    },
+    {
+      "id": "frac-g3-diag-circle-7-8",
+      "subject": "fractions",
+      "mode": "quiz",
+      "grade": 3,
+      "questionType": "diagram",
+      "prompt": "色のついた大きさは、1のいくつ分をあらわす分数ですか。",
+      "visual": {
+        "kind": "circle",
+        "denominator": 8,
+        "filledParts": 7,
+        "totalWholes": 1
+      },
+      "choices": [
+        {
+          "value": "1/8",
+          "fraction": {
+            "numerator": 1,
+            "denominator": 8
+          }
+        },
+        {
+          "value": "6/8",
+          "fraction": {
+            "numerator": 6,
+            "denominator": 8
+          }
+        },
+        {
+          "value": "7/9",
+          "fraction": {
+            "numerator": 7,
+            "denominator": 9
+          }
+        },
+        {
+          "value": "7/8",
+          "fraction": {
+            "numerator": 7,
+            "denominator": 8
+          }
+        }
+      ],
+      "answer": "7/8",
+      "explanation": "1を8こに分けたうちの7こ分なので、8分の7です。"
+    },
+    {
+      "id": "frac-g3-line-2-3",
+      "subject": "fractions",
+      "mode": "quiz",
+      "grade": 3,
+      "questionType": "number-line",
+      "prompt": "数直線の▼がさしている大きさは、どの分数ですか。",
+      "visual": {
+        "kind": "number-line",
+        "denominator": 3,
+        "targetNumerator": 2,
+        "maxWhole": 1
+      },
+      "choices": [
+        {
+          "value": "2/4",
+          "fraction": {
+            "numerator": 2,
+            "denominator": 4
+          }
+        },
+        {
+          "value": "2/2",
+          "fraction": {
+            "numerator": 2,
+            "denominator": 2
+          }
+        },
+        {
+          "value": "2/3",
+          "fraction": {
+            "numerator": 2,
+            "denominator": 3
+          }
+        },
+        {
+          "value": "1/3",
+          "fraction": {
+            "numerator": 1,
+            "denominator": 3
+          }
+        }
+      ],
+      "answer": "2/3",
+      "explanation": "0から1までを3こに分けた2つめなので、3分の2です。"
+    },
+    {
+      "id": "frac-g3-line-1-4",
+      "subject": "fractions",
+      "mode": "quiz",
+      "grade": 3,
+      "questionType": "number-line",
+      "prompt": "数直線の▼がさしている大きさは、どの分数ですか。",
+      "visual": {
+        "kind": "number-line",
+        "denominator": 4,
+        "targetNumerator": 1,
+        "maxWhole": 1
+      },
+      "choices": [
+        {
+          "value": "1/5",
+          "fraction": {
+            "numerator": 1,
+            "denominator": 5
+          }
+        },
+        {
+          "value": "1/4",
+          "fraction": {
+            "numerator": 1,
+            "denominator": 4
+          }
+        },
+        {
+          "value": "1/3",
+          "fraction": {
+            "numerator": 1,
+            "denominator": 3
+          }
+        },
+        {
+          "value": "2/4",
+          "fraction": {
+            "numerator": 2,
+            "denominator": 4
+          }
+        }
+      ],
+      "answer": "1/4",
+      "explanation": "0から1までを4こに分けた1つめなので、4分の1です。"
+    },
+    {
+      "id": "frac-g3-line-3-4",
+      "subject": "fractions",
+      "mode": "quiz",
+      "grade": 3,
+      "questionType": "number-line",
+      "prompt": "数直線の▼がさしている大きさは、どの分数ですか。",
+      "visual": {
+        "kind": "number-line",
+        "denominator": 4,
+        "targetNumerator": 3,
+        "maxWhole": 1
+      },
+      "choices": [
+        {
+          "value": "3/4",
+          "fraction": {
+            "numerator": 3,
+            "denominator": 4
+          }
+        },
+        {
+          "value": "2/4",
+          "fraction": {
+            "numerator": 2,
+            "denominator": 4
+          }
+        },
+        {
+          "value": "3/3",
+          "fraction": {
+            "numerator": 3,
+            "denominator": 3
+          }
+        },
+        {
+          "value": "3/5",
+          "fraction": {
+            "numerator": 3,
+            "denominator": 5
+          }
+        }
+      ],
+      "answer": "3/4",
+      "explanation": "0から1までを4こに分けた3つめなので、4分の3です。"
+    },
+    {
+      "id": "frac-g3-line-1-5",
+      "subject": "fractions",
+      "mode": "quiz",
+      "grade": 3,
+      "questionType": "number-line",
+      "prompt": "数直線の▼がさしている大きさは、どの分数ですか。",
+      "visual": {
+        "kind": "number-line",
+        "denominator": 5,
+        "targetNumerator": 1,
+        "maxWhole": 1
+      },
+      "choices": [
+        {
+          "value": "1/6",
+          "fraction": {
+            "numerator": 1,
+            "denominator": 6
+          }
+        },
+        {
+          "value": "2/5",
+          "fraction": {
+            "numerator": 2,
+            "denominator": 5
+          }
+        },
+        {
+          "value": "1/5",
+          "fraction": {
+            "numerator": 1,
+            "denominator": 5
+          }
+        },
+        {
+          "value": "1/4",
+          "fraction": {
+            "numerator": 1,
+            "denominator": 4
+          }
+        }
+      ],
+      "answer": "1/5",
+      "explanation": "0から1までを5こに分けた1つめなので、5分の1です。"
+    },
+    {
+      "id": "frac-g3-line-2-5",
+      "subject": "fractions",
+      "mode": "quiz",
+      "grade": 3,
+      "questionType": "number-line",
+      "prompt": "数直線の▼がさしている大きさは、どの分数ですか。",
+      "visual": {
+        "kind": "number-line",
+        "denominator": 5,
+        "targetNumerator": 2,
+        "maxWhole": 1
+      },
+      "choices": [
+        {
+          "value": "1/5",
+          "fraction": {
+            "numerator": 1,
+            "denominator": 5
+          }
+        },
+        {
+          "value": "2/5",
+          "fraction": {
+            "numerator": 2,
+            "denominator": 5
+          }
+        },
+        {
+          "value": "2/6",
+          "fraction": {
+            "numerator": 2,
+            "denominator": 6
+          }
+        },
+        {
+          "value": "3/5",
+          "fraction": {
+            "numerator": 3,
+            "denominator": 5
+          }
+        }
+      ],
+      "answer": "2/5",
+      "explanation": "0から1までを5こに分けた2つめなので、5分の2です。"
+    },
+    {
+      "id": "frac-g3-line-4-5",
+      "subject": "fractions",
+      "mode": "quiz",
+      "grade": 3,
+      "questionType": "number-line",
+      "prompt": "数直線の▼がさしている大きさは、どの分数ですか。",
+      "visual": {
+        "kind": "number-line",
+        "denominator": 5,
+        "targetNumerator": 4,
+        "maxWhole": 1
+      },
+      "choices": [
+        {
+          "value": "4/6",
+          "fraction": {
+            "numerator": 4,
+            "denominator": 6
+          }
+        },
+        {
+          "value": "4/5",
+          "fraction": {
+            "numerator": 4,
+            "denominator": 5
+          }
+        },
+        {
+          "value": "3/5",
+          "fraction": {
+            "numerator": 3,
+            "denominator": 5
+          }
+        },
+        {
+          "value": "4/4",
+          "fraction": {
+            "numerator": 4,
+            "denominator": 4
+          }
+        }
+      ],
+      "answer": "4/5",
+      "explanation": "0から1までを5こに分けた4つめなので、5分の4です。"
+    },
+    {
+      "id": "frac-g3-line-1-6",
+      "subject": "fractions",
+      "mode": "quiz",
+      "grade": 3,
+      "questionType": "number-line",
+      "prompt": "数直線の▼がさしている大きさは、どの分数ですか。",
+      "visual": {
+        "kind": "number-line",
+        "denominator": 6,
+        "targetNumerator": 1,
+        "maxWhole": 1
+      },
+      "choices": [
+        {
+          "value": "2/6",
+          "fraction": {
+            "numerator": 2,
+            "denominator": 6
+          }
+        },
+        {
+          "value": "1/5",
+          "fraction": {
+            "numerator": 1,
+            "denominator": 5
+          }
+        },
+        {
+          "value": "1/7",
+          "fraction": {
+            "numerator": 1,
+            "denominator": 7
+          }
+        },
+        {
+          "value": "1/6",
+          "fraction": {
+            "numerator": 1,
+            "denominator": 6
+          }
+        }
+      ],
+      "answer": "1/6",
+      "explanation": "0から1までを6こに分けた1つめなので、6分の1です。"
+    },
+    {
+      "id": "frac-g3-line-5-6",
+      "subject": "fractions",
+      "mode": "quiz",
+      "grade": 3,
+      "questionType": "number-line",
+      "prompt": "数直線の▼がさしている大きさは、どの分数ですか。",
+      "visual": {
+        "kind": "number-line",
+        "denominator": 6,
+        "targetNumerator": 5,
+        "maxWhole": 1
+      },
+      "choices": [
+        {
+          "value": "5/5",
+          "fraction": {
+            "numerator": 5,
+            "denominator": 5
+          }
+        },
+        {
+          "value": "5/7",
+          "fraction": {
+            "numerator": 5,
+            "denominator": 7
+          }
+        },
+        {
+          "value": "4/6",
+          "fraction": {
+            "numerator": 4,
+            "denominator": 6
+          }
+        },
+        {
+          "value": "5/6",
+          "fraction": {
+            "numerator": 5,
+            "denominator": 6
+          }
+        }
+      ],
+      "answer": "5/6",
+      "explanation": "0から1までを6こに分けた5つめなので、6分の5です。"
+    },
+    {
+      "id": "frac-g3-line-4-7",
+      "subject": "fractions",
+      "mode": "quiz",
+      "grade": 3,
+      "questionType": "number-line",
+      "prompt": "数直線の▼がさしている大きさは、どの分数ですか。",
+      "visual": {
+        "kind": "number-line",
+        "denominator": 7,
+        "targetNumerator": 4,
+        "maxWhole": 1
+      },
+      "choices": [
+        {
+          "value": "4/8",
+          "fraction": {
+            "numerator": 4,
+            "denominator": 8
+          }
+        },
+        {
+          "value": "3/7",
+          "fraction": {
+            "numerator": 3,
+            "denominator": 7
+          }
+        },
+        {
+          "value": "5/7",
+          "fraction": {
+            "numerator": 5,
+            "denominator": 7
+          }
+        },
+        {
+          "value": "4/7",
+          "fraction": {
+            "numerator": 4,
+            "denominator": 7
+          }
+        }
+      ],
+      "answer": "4/7",
+      "explanation": "0から1までを7こに分けた4つめなので、7分の4です。"
+    },
+    {
+      "id": "frac-g3-line-3-8",
+      "subject": "fractions",
+      "mode": "quiz",
+      "grade": 3,
+      "questionType": "number-line",
+      "prompt": "数直線の▼がさしている大きさは、どの分数ですか。",
+      "visual": {
+        "kind": "number-line",
+        "denominator": 8,
+        "targetNumerator": 3,
+        "maxWhole": 1
+      },
+      "choices": [
+        {
+          "value": "3/8",
+          "fraction": {
+            "numerator": 3,
+            "denominator": 8
+          }
+        },
+        {
+          "value": "2/8",
+          "fraction": {
+            "numerator": 2,
+            "denominator": 8
+          }
+        },
+        {
+          "value": "3/9",
+          "fraction": {
+            "numerator": 3,
+            "denominator": 9
+          }
+        },
+        {
+          "value": "4/8",
+          "fraction": {
+            "numerator": 4,
+            "denominator": 8
+          }
+        }
+      ],
+      "answer": "3/8",
+      "explanation": "0から1までを8こに分けた3つめなので、8分の3です。"
+    },
+    {
+      "id": "frac-g3-line-5-8",
+      "subject": "fractions",
+      "mode": "quiz",
+      "grade": 3,
+      "questionType": "number-line",
+      "prompt": "数直線の▼がさしている大きさは、どの分数ですか。",
+      "visual": {
+        "kind": "number-line",
+        "denominator": 8,
+        "targetNumerator": 5,
+        "maxWhole": 1
+      },
+      "choices": [
+        {
+          "value": "4/8",
+          "fraction": {
+            "numerator": 4,
+            "denominator": 8
+          }
+        },
+        {
+          "value": "6/8",
+          "fraction": {
+            "numerator": 6,
+            "denominator": 8
+          }
+        },
+        {
+          "value": "5/9",
+          "fraction": {
+            "numerator": 5,
+            "denominator": 9
+          }
+        },
+        {
+          "value": "5/8",
+          "fraction": {
+            "numerator": 5,
+            "denominator": 8
+          }
+        }
+      ],
+      "answer": "5/8",
+      "explanation": "0から1までを8こに分けた5つめなので、8分の5です。"
+    },
+    {
+      "id": "frac-g3-line-7-8",
+      "subject": "fractions",
+      "mode": "quiz",
+      "grade": 3,
+      "questionType": "number-line",
+      "prompt": "数直線の▼がさしている大きさは、どの分数ですか。",
+      "visual": {
+        "kind": "number-line",
+        "denominator": 8,
+        "targetNumerator": 7,
+        "maxWhole": 1
+      },
+      "choices": [
+        {
+          "value": "7/9",
+          "fraction": {
+            "numerator": 7,
+            "denominator": 9
+          }
+        },
+        {
+          "value": "7/8",
+          "fraction": {
+            "numerator": 7,
+            "denominator": 8
+          }
+        },
+        {
+          "value": "6/8",
+          "fraction": {
+            "numerator": 6,
+            "denominator": 8
+          }
+        },
+        {
+          "value": "7/7",
+          "fraction": {
+            "numerator": 7,
+            "denominator": 7
+          }
+        }
+      ],
+      "answer": "7/8",
+      "explanation": "0から1までを8こに分けた7つめなので、8分の7です。"
+    },
+    {
+      "id": "frac-g3-line-3-10",
+      "subject": "fractions",
+      "mode": "quiz",
+      "grade": 3,
+      "questionType": "number-line",
+      "prompt": "数直線の▼がさしている大きさは、どの分数ですか。",
+      "visual": {
+        "kind": "number-line",
+        "denominator": 10,
+        "targetNumerator": 3,
+        "maxWhole": 1
+      },
+      "choices": [
+        {
+          "value": "3/11",
+          "fraction": {
+            "numerator": 3,
+            "denominator": 11
+          }
+        },
+        {
+          "value": "2/10",
+          "fraction": {
+            "numerator": 2,
+            "denominator": 10
+          }
+        },
+        {
+          "value": "4/10",
+          "fraction": {
+            "numerator": 4,
+            "denominator": 10
+          }
+        },
+        {
+          "value": "3/10",
+          "fraction": {
+            "numerator": 3,
+            "denominator": 10
+          }
+        }
+      ],
+      "answer": "3/10",
+      "explanation": "0から1までを10こに分けた3つめなので、10分の3です。"
+    },
+    {
+      "id": "frac-g3-line-9-10",
+      "subject": "fractions",
+      "mode": "quiz",
+      "grade": 3,
+      "questionType": "number-line",
+      "prompt": "数直線の▼がさしている大きさは、どの分数ですか。",
+      "visual": {
+        "kind": "number-line",
+        "denominator": 10,
+        "targetNumerator": 9,
+        "maxWhole": 1
+      },
+      "choices": [
+        {
+          "value": "9/10",
+          "fraction": {
+            "numerator": 9,
+            "denominator": 10
+          }
+        },
+        {
+          "value": "8/10",
+          "fraction": {
+            "numerator": 8,
+            "denominator": 10
+          }
+        },
+        {
+          "value": "9/11",
+          "fraction": {
+            "numerator": 9,
+            "denominator": 11
+          }
+        },
+        {
+          "value": "9/9",
+          "fraction": {
+            "numerator": 9,
+            "denominator": 9
+          }
+        }
+      ],
+      "answer": "9/10",
+      "explanation": "0から1までを10こに分けた9つめなので、10分の9です。"
+    },
+    {
+      "id": "frac-g3-cmp-1",
+      "subject": "fractions",
+      "mode": "quiz",
+      "grade": 3,
+      "questionType": "compare",
+      "prompt": "□にはいる記号（<、=、>）をえらぼう。",
+      "visual": {
+        "kind": "compare",
+        "left": {
+          "numerator": 2,
+          "denominator": 5
+        },
+        "right": {
+          "numerator": 4,
+          "denominator": 5
+        }
+      },
+      "choices": [
+        {
+          "value": "<",
+          "label": "<"
+        },
+        {
+          "value": "=",
+          "label": "="
+        },
+        {
+          "value": ">",
+          "label": ">"
+        }
+      ],
+      "answer": "<",
+      "explanation": "5分の2 < 5分の4 です。分母が同じなら分子が大きいほうが大きくなります。"
+    },
+    {
+      "id": "frac-g3-cmp-2",
+      "subject": "fractions",
+      "mode": "quiz",
+      "grade": 3,
+      "questionType": "compare",
+      "prompt": "□にはいる記号（<、=、>）をえらぼう。",
+      "visual": {
+        "kind": "compare",
+        "left": {
+          "numerator": 5,
+          "denominator": 6
+        },
+        "right": {
+          "numerator": 3,
+          "denominator": 6
+        }
+      },
+      "choices": [
+        {
+          "value": "<",
+          "label": "<"
+        },
+        {
+          "value": "=",
+          "label": "="
+        },
+        {
+          "value": ">",
+          "label": ">"
+        }
+      ],
+      "answer": ">",
+      "explanation": "6分の5 > 6分の3 です。分母が同じなら分子が大きいほうが大きくなります。"
+    },
+    {
+      "id": "frac-g3-cmp-3",
+      "subject": "fractions",
+      "mode": "quiz",
+      "grade": 3,
+      "questionType": "compare",
+      "prompt": "□にはいる記号（<、=、>）をえらぼう。",
+      "visual": {
+        "kind": "compare",
+        "left": {
+          "numerator": 3,
+          "denominator": 7
+        },
+        "right": {
+          "numerator": 6,
+          "denominator": 7
+        }
+      },
+      "choices": [
+        {
+          "value": "<",
+          "label": "<"
+        },
+        {
+          "value": "=",
+          "label": "="
+        },
+        {
+          "value": ">",
+          "label": ">"
+        }
+      ],
+      "answer": "<",
+      "explanation": "7分の3 < 7分の6 です。分母が同じなら分子が大きいほうが大きくなります。"
+    },
+    {
+      "id": "frac-g3-cmp-4",
+      "subject": "fractions",
+      "mode": "quiz",
+      "grade": 3,
+      "questionType": "compare",
+      "prompt": "□にはいる記号（<、=、>）をえらぼう。",
+      "visual": {
+        "kind": "compare",
+        "left": {
+          "numerator": 7,
+          "denominator": 8
+        },
+        "right": {
+          "numerator": 5,
+          "denominator": 8
+        }
+      },
+      "choices": [
+        {
+          "value": "<",
+          "label": "<"
+        },
+        {
+          "value": "=",
+          "label": "="
+        },
+        {
+          "value": ">",
+          "label": ">"
+        }
+      ],
+      "answer": ">",
+      "explanation": "8分の7 > 8分の5 です。分母が同じなら分子が大きいほうが大きくなります。"
+    },
+    {
+      "id": "frac-g3-cmp-5",
+      "subject": "fractions",
+      "mode": "quiz",
+      "grade": 3,
+      "questionType": "compare",
+      "prompt": "□にはいる記号（<、=、>）をえらぼう。",
+      "visual": {
+        "kind": "compare",
+        "left": {
+          "numerator": 4,
+          "denominator": 4
+        },
+        "right": {
+          "whole": 1,
+          "numerator": 0,
+          "denominator": 1
+        }
+      },
+      "choices": [
+        {
+          "value": "<",
+          "label": "<"
+        },
+        {
+          "value": "=",
+          "label": "="
+        },
+        {
+          "value": ">",
+          "label": ">"
+        }
+      ],
+      "answer": "=",
+      "explanation": "4分の4と1は同じ大きさです。"
+    },
+    {
+      "id": "frac-g3-cmp-6",
+      "subject": "fractions",
+      "mode": "quiz",
+      "grade": 3,
+      "questionType": "compare",
+      "prompt": "□にはいる記号（<、=、>）をえらぼう。",
+      "visual": {
+        "kind": "compare",
+        "left": {
+          "whole": 1,
+          "numerator": 0,
+          "denominator": 1
+        },
+        "right": {
+          "numerator": 5,
+          "denominator": 5
+        }
+      },
+      "choices": [
+        {
+          "value": "<",
+          "label": "<"
+        },
+        {
+          "value": "=",
+          "label": "="
+        },
+        {
+          "value": ">",
+          "label": ">"
+        }
+      ],
+      "answer": "=",
+      "explanation": "1と5分の5は同じ大きさです。"
+    },
+    {
+      "id": "frac-g3-cmp-7",
+      "subject": "fractions",
+      "mode": "quiz",
+      "grade": 3,
+      "questionType": "compare",
+      "prompt": "□にはいる記号（<、=、>）をえらぼう。",
+      "visual": {
+        "kind": "compare",
+        "left": {
+          "numerator": 3,
+          "denominator": 4
+        },
+        "right": {
+          "whole": 1,
+          "numerator": 0,
+          "denominator": 1
+        }
+      },
+      "choices": [
+        {
+          "value": "<",
+          "label": "<"
+        },
+        {
+          "value": "=",
+          "label": "="
+        },
+        {
+          "value": ">",
+          "label": ">"
+        }
+      ],
+      "answer": "<",
+      "explanation": "4分の3 < 1 です。分母が同じなら分子が大きいほうが大きくなります。"
+    },
+    {
+      "id": "frac-g3-cmp-8",
+      "subject": "fractions",
+      "mode": "quiz",
+      "grade": 3,
+      "questionType": "compare",
+      "prompt": "□にはいる記号（<、=、>）をえらぼう。",
+      "visual": {
+        "kind": "compare",
+        "left": {
+          "whole": 1,
+          "numerator": 0,
+          "denominator": 1
+        },
+        "right": {
+          "numerator": 7,
+          "denominator": 8
+        }
+      },
+      "choices": [
+        {
+          "value": "<",
+          "label": "<"
+        },
+        {
+          "value": "=",
+          "label": "="
+        },
+        {
+          "value": ">",
+          "label": ">"
+        }
+      ],
+      "answer": ">",
+      "explanation": "1 > 8分の7 です。分母が同じなら分子が大きいほうが大きくなります。"
+    },
+    {
+      "id": "frac-g3-cmp-9",
+      "subject": "fractions",
+      "mode": "quiz",
+      "grade": 3,
+      "questionType": "compare",
+      "prompt": "□にはいる記号（<、=、>）をえらぼう。",
+      "visual": {
+        "kind": "compare",
+        "left": {
+          "numerator": 3,
+          "denominator": 9
+        },
+        "right": {
+          "numerator": 5,
+          "denominator": 9
+        }
+      },
+      "choices": [
+        {
+          "value": "<",
+          "label": "<"
+        },
+        {
+          "value": "=",
+          "label": "="
+        },
+        {
+          "value": ">",
+          "label": ">"
+        }
+      ],
+      "answer": "<",
+      "explanation": "9分の3 < 9分の5 です。分母が同じなら分子が大きいほうが大きくなります。"
+    },
+    {
+      "id": "frac-g3-cmp-10",
+      "subject": "fractions",
+      "mode": "quiz",
+      "grade": 3,
+      "questionType": "compare",
+      "prompt": "□にはいる記号（<、=、>）をえらぼう。",
+      "visual": {
+        "kind": "compare",
+        "left": {
+          "numerator": 8,
+          "denominator": 10
+        },
+        "right": {
+          "numerator": 6,
+          "denominator": 10
+        }
+      },
+      "choices": [
+        {
+          "value": "<",
+          "label": "<"
+        },
+        {
+          "value": "=",
+          "label": "="
+        },
+        {
+          "value": ">",
+          "label": ">"
+        }
+      ],
+      "answer": ">",
+      "explanation": "10分の8 > 10分の6 です。分母が同じなら分子が大きいほうが大きくなります。"
+    },
+    {
+      "id": "frac-g3-cmp-11",
+      "subject": "fractions",
+      "mode": "quiz",
+      "grade": 3,
+      "questionType": "compare",
+      "prompt": "□にはいる記号（<、=、>）をえらぼう。",
+      "visual": {
+        "kind": "compare",
+        "left": {
+          "numerator": 2,
+          "denominator": 3
+        },
+        "right": {
+          "numerator": 1,
+          "denominator": 3
+        }
+      },
+      "choices": [
+        {
+          "value": "<",
+          "label": "<"
+        },
+        {
+          "value": "=",
+          "label": "="
+        },
+        {
+          "value": ">",
+          "label": ">"
+        }
+      ],
+      "answer": ">",
+      "explanation": "3分の2 > 3分の1 です。分母が同じなら分子が大きいほうが大きくなります。"
+    },
+    {
+      "id": "frac-g3-cmp-12",
+      "subject": "fractions",
+      "mode": "quiz",
+      "grade": 3,
+      "questionType": "compare",
+      "prompt": "□にはいる記号（<、=、>）をえらぼう。",
+      "visual": {
+        "kind": "compare",
+        "left": {
+          "numerator": 6,
+          "denominator": 6
+        },
+        "right": {
+          "whole": 1,
+          "numerator": 0,
+          "denominator": 1
+        }
+      },
+      "choices": [
+        {
+          "value": "<",
+          "label": "<"
+        },
+        {
+          "value": "=",
+          "label": "="
+        },
+        {
+          "value": ">",
+          "label": ">"
+        }
+      ],
+      "answer": "=",
+      "explanation": "6分の6と1は同じ大きさです。"
+    },
+    {
+      "id": "frac-g3-arith-1",
+      "subject": "fractions",
+      "mode": "quiz",
+      "grade": 3,
+      "questionType": "arithmetic",
+      "prompt": "計算の答えをえらぼう。",
+      "visual": {
+        "kind": "expression",
+        "left": {
+          "numerator": 1,
+          "denominator": 4
+        },
+        "operator": "+",
+        "right": {
+          "numerator": 2,
+          "denominator": 4
+        }
+      },
+      "choices": [
+        {
+          "value": "3/8",
+          "fraction": {
+            "numerator": 3,
+            "denominator": 8
+          }
+        },
+        {
+          "value": "2/4",
+          "fraction": {
+            "numerator": 2,
+            "denominator": 4
+          }
+        },
+        {
+          "value": "4/4",
+          "fraction": {
+            "numerator": 4,
+            "denominator": 4
+          }
+        },
+        {
+          "value": "3/4",
+          "fraction": {
+            "numerator": 3,
+            "denominator": 4
+          }
+        }
+      ],
+      "answer": "3/4",
+      "explanation": "分母の4はそのままで、分子の 1 + 2 = 3 を計算すると4分の3です。"
+    },
+    {
+      "id": "frac-g3-arith-2",
+      "subject": "fractions",
+      "mode": "quiz",
+      "grade": 3,
+      "questionType": "arithmetic",
+      "prompt": "計算の答えをえらぼう。",
+      "visual": {
+        "kind": "expression",
+        "left": {
+          "numerator": 1,
+          "denominator": 5
+        },
+        "operator": "+",
+        "right": {
+          "numerator": 2,
+          "denominator": 5
+        }
+      },
+      "choices": [
+        {
+          "value": "3/10",
+          "fraction": {
+            "numerator": 3,
+            "denominator": 10
+          }
+        },
+        {
+          "value": "2/5",
+          "fraction": {
+            "numerator": 2,
+            "denominator": 5
+          }
+        },
+        {
+          "value": "3/5",
+          "fraction": {
+            "numerator": 3,
+            "denominator": 5
+          }
+        },
+        {
+          "value": "4/5",
+          "fraction": {
+            "numerator": 4,
+            "denominator": 5
+          }
+        }
+      ],
+      "answer": "3/5",
+      "explanation": "分母の5はそのままで、分子の 1 + 2 = 3 を計算すると5分の3です。"
+    },
+    {
+      "id": "frac-g3-arith-3",
+      "subject": "fractions",
+      "mode": "quiz",
+      "grade": 3,
+      "questionType": "arithmetic",
+      "prompt": "計算の答えをえらぼう。",
+      "visual": {
+        "kind": "expression",
+        "left": {
+          "numerator": 2,
+          "denominator": 5
+        },
+        "operator": "+",
+        "right": {
+          "numerator": 2,
+          "denominator": 5
+        }
+      },
+      "choices": [
+        {
+          "value": "5/5",
+          "fraction": {
+            "numerator": 5,
+            "denominator": 5
+          }
+        },
+        {
+          "value": "4/10",
+          "fraction": {
+            "numerator": 4,
+            "denominator": 10
+          }
+        },
+        {
+          "value": "3/5",
+          "fraction": {
+            "numerator": 3,
+            "denominator": 5
+          }
+        },
+        {
+          "value": "4/5",
+          "fraction": {
+            "numerator": 4,
+            "denominator": 5
+          }
+        }
+      ],
+      "answer": "4/5",
+      "explanation": "分母の5はそのままで、分子の 2 + 2 = 4 を計算すると5分の4です。"
+    },
+    {
+      "id": "frac-g3-arith-4",
+      "subject": "fractions",
+      "mode": "quiz",
+      "grade": 3,
+      "questionType": "arithmetic",
+      "prompt": "計算の答えをえらぼう。",
+      "visual": {
+        "kind": "expression",
+        "left": {
+          "numerator": 2,
+          "denominator": 5
+        },
+        "operator": "+",
+        "right": {
+          "numerator": 3,
+          "denominator": 5
+        }
+      },
+      "choices": [
+        {
+          "value": "1",
+          "fraction": {
+            "whole": 1,
+            "numerator": 0,
+            "denominator": 1
+          }
+        },
+        {
+          "value": "5/10",
+          "fraction": {
+            "numerator": 5,
+            "denominator": 10
+          }
+        },
+        {
+          "value": "4/5",
+          "fraction": {
+            "numerator": 4,
+            "denominator": 5
+          }
+        },
+        {
+          "value": "1/5",
+          "fraction": {
+            "numerator": 1,
+            "denominator": 5
+          }
+        }
+      ],
+      "answer": "1",
+      "explanation": "分子をたすと5分の5になり、ちょうど1です。"
+    },
+    {
+      "id": "frac-g3-arith-5",
+      "subject": "fractions",
+      "mode": "quiz",
+      "grade": 3,
+      "questionType": "arithmetic",
+      "prompt": "計算の答えをえらぼう。",
+      "visual": {
+        "kind": "expression",
+        "left": {
+          "numerator": 1,
+          "denominator": 6
+        },
+        "operator": "+",
+        "right": {
+          "numerator": 4,
+          "denominator": 6
+        }
+      },
+      "choices": [
+        {
+          "value": "4/6",
+          "fraction": {
+            "numerator": 4,
+            "denominator": 6
+          }
+        },
+        {
+          "value": "6/6",
+          "fraction": {
+            "numerator": 6,
+            "denominator": 6
+          }
+        },
+        {
+          "value": "5/12",
+          "fraction": {
+            "numerator": 5,
+            "denominator": 12
+          }
+        },
+        {
+          "value": "5/6",
+          "fraction": {
+            "numerator": 5,
+            "denominator": 6
+          }
+        }
+      ],
+      "answer": "5/6",
+      "explanation": "分母の6はそのままで、分子の 1 + 4 = 5 を計算すると6分の5です。"
+    },
+    {
+      "id": "frac-g3-arith-6",
+      "subject": "fractions",
+      "mode": "quiz",
+      "grade": 3,
+      "questionType": "arithmetic",
+      "prompt": "計算の答えをえらぼう。",
+      "visual": {
+        "kind": "expression",
+        "left": {
+          "numerator": 2,
+          "denominator": 7
+        },
+        "operator": "+",
+        "right": {
+          "numerator": 3,
+          "denominator": 7
+        }
+      },
+      "choices": [
+        {
+          "value": "4/7",
+          "fraction": {
+            "numerator": 4,
+            "denominator": 7
+          }
+        },
+        {
+          "value": "5/7",
+          "fraction": {
+            "numerator": 5,
+            "denominator": 7
+          }
+        },
+        {
+          "value": "6/7",
+          "fraction": {
+            "numerator": 6,
+            "denominator": 7
+          }
+        },
+        {
+          "value": "5/14",
+          "fraction": {
+            "numerator": 5,
+            "denominator": 14
+          }
+        }
+      ],
+      "answer": "5/7",
+      "explanation": "分母の7はそのままで、分子の 2 + 3 = 5 を計算すると7分の5です。"
+    },
+    {
+      "id": "frac-g3-arith-7",
+      "subject": "fractions",
+      "mode": "quiz",
+      "grade": 3,
+      "questionType": "arithmetic",
+      "prompt": "計算の答えをえらぼう。",
+      "visual": {
+        "kind": "expression",
+        "left": {
+          "numerator": 3,
+          "denominator": 7
+        },
+        "operator": "+",
+        "right": {
+          "numerator": 4,
+          "denominator": 7
+        }
+      },
+      "choices": [
+        {
+          "value": "1/7",
+          "fraction": {
+            "numerator": 1,
+            "denominator": 7
+          }
+        },
+        {
+          "value": "1",
+          "fraction": {
+            "whole": 1,
+            "numerator": 0,
+            "denominator": 1
+          }
+        },
+        {
+          "value": "6/7",
+          "fraction": {
+            "numerator": 6,
+            "denominator": 7
+          }
+        },
+        {
+          "value": "7/14",
+          "fraction": {
+            "numerator": 7,
+            "denominator": 14
+          }
+        }
+      ],
+      "answer": "1",
+      "explanation": "分子をたすと7分の7になり、ちょうど1です。"
+    },
+    {
+      "id": "frac-g3-arith-8",
+      "subject": "fractions",
+      "mode": "quiz",
+      "grade": 3,
+      "questionType": "arithmetic",
+      "prompt": "計算の答えをえらぼう。",
+      "visual": {
+        "kind": "expression",
+        "left": {
+          "numerator": 3,
+          "denominator": 8
+        },
+        "operator": "+",
+        "right": {
+          "numerator": 2,
+          "denominator": 8
+        }
+      },
+      "choices": [
+        {
+          "value": "6/8",
+          "fraction": {
+            "numerator": 6,
+            "denominator": 8
+          }
+        },
+        {
+          "value": "4/8",
+          "fraction": {
+            "numerator": 4,
+            "denominator": 8
+          }
+        },
+        {
+          "value": "5/8",
+          "fraction": {
+            "numerator": 5,
+            "denominator": 8
+          }
+        },
+        {
+          "value": "5/16",
+          "fraction": {
+            "numerator": 5,
+            "denominator": 16
+          }
+        }
+      ],
+      "answer": "5/8",
+      "explanation": "分母の8はそのままで、分子の 3 + 2 = 5 を計算すると8分の5です。"
+    },
+    {
+      "id": "frac-g3-arith-9",
+      "subject": "fractions",
+      "mode": "quiz",
+      "grade": 3,
+      "questionType": "arithmetic",
+      "prompt": "計算の答えをえらぼう。",
+      "visual": {
+        "kind": "expression",
+        "left": {
+          "numerator": 4,
+          "denominator": 9
+        },
+        "operator": "+",
+        "right": {
+          "numerator": 3,
+          "denominator": 9
+        }
+      },
+      "choices": [
+        {
+          "value": "6/9",
+          "fraction": {
+            "numerator": 6,
+            "denominator": 9
+          }
+        },
+        {
+          "value": "7/18",
+          "fraction": {
+            "numerator": 7,
+            "denominator": 18
+          }
+        },
+        {
+          "value": "7/9",
+          "fraction": {
+            "numerator": 7,
+            "denominator": 9
+          }
+        },
+        {
+          "value": "8/9",
+          "fraction": {
+            "numerator": 8,
+            "denominator": 9
+          }
+        }
+      ],
+      "answer": "7/9",
+      "explanation": "分母の9はそのままで、分子の 4 + 3 = 7 を計算すると9分の7です。"
+    },
+    {
+      "id": "frac-g3-arith-10",
+      "subject": "fractions",
+      "mode": "quiz",
+      "grade": 3,
+      "questionType": "arithmetic",
+      "prompt": "計算の答えをえらぼう。",
+      "visual": {
+        "kind": "expression",
+        "left": {
+          "numerator": 3,
+          "denominator": 10
+        },
+        "operator": "+",
+        "right": {
+          "numerator": 4,
+          "denominator": 10
+        }
+      },
+      "choices": [
+        {
+          "value": "7/20",
+          "fraction": {
+            "numerator": 7,
+            "denominator": 20
+          }
+        },
+        {
+          "value": "6/10",
+          "fraction": {
+            "numerator": 6,
+            "denominator": 10
+          }
+        },
+        {
+          "value": "7/10",
+          "fraction": {
+            "numerator": 7,
+            "denominator": 10
+          }
+        },
+        {
+          "value": "8/10",
+          "fraction": {
+            "numerator": 8,
+            "denominator": 10
+          }
+        }
+      ],
+      "answer": "7/10",
+      "explanation": "分母の10はそのままで、分子の 3 + 4 = 7 を計算すると10分の7です。"
+    },
+    {
+      "id": "frac-g3-arith-11",
+      "subject": "fractions",
+      "mode": "quiz",
+      "grade": 3,
+      "questionType": "arithmetic",
+      "prompt": "計算の答えをえらぼう。",
+      "visual": {
+        "kind": "expression",
+        "left": {
+          "numerator": 3,
+          "denominator": 4
+        },
+        "operator": "-",
+        "right": {
+          "numerator": 2,
+          "denominator": 4
+        }
+      },
+      "choices": [
+        {
+          "value": "2/4",
+          "fraction": {
+            "numerator": 2,
+            "denominator": 4
+          }
+        },
+        {
+          "value": "1/8",
+          "fraction": {
+            "numerator": 1,
+            "denominator": 8
+          }
+        },
+        {
+          "value": "1/4",
+          "fraction": {
+            "numerator": 1,
+            "denominator": 4
+          }
+        },
+        {
+          "value": "3/4",
+          "fraction": {
+            "numerator": 3,
+            "denominator": 4
+          }
+        }
+      ],
+      "answer": "1/4",
+      "explanation": "分母の4はそのままで、分子の 3 - 2 = 1 を計算すると4分の1です。"
+    },
+    {
+      "id": "frac-g3-arith-12",
+      "subject": "fractions",
+      "mode": "quiz",
+      "grade": 3,
+      "questionType": "arithmetic",
+      "prompt": "計算の答えをえらぼう。",
+      "visual": {
+        "kind": "expression",
+        "left": {
+          "numerator": 4,
+          "denominator": 5
+        },
+        "operator": "-",
+        "right": {
+          "numerator": 1,
+          "denominator": 5
+        }
+      },
+      "choices": [
+        {
+          "value": "2/5",
+          "fraction": {
+            "numerator": 2,
+            "denominator": 5
+          }
+        },
+        {
+          "value": "3/10",
+          "fraction": {
+            "numerator": 3,
+            "denominator": 10
+          }
+        },
+        {
+          "value": "3/5",
+          "fraction": {
+            "numerator": 3,
+            "denominator": 5
+          }
+        },
+        {
+          "value": "4/5",
+          "fraction": {
+            "numerator": 4,
+            "denominator": 5
+          }
+        }
+      ],
+      "answer": "3/5",
+      "explanation": "分母の5はそのままで、分子の 4 - 1 = 3 を計算すると5分の3です。"
+    },
+    {
+      "id": "frac-g3-arith-13",
+      "subject": "fractions",
+      "mode": "quiz",
+      "grade": 3,
+      "questionType": "arithmetic",
+      "prompt": "計算の答えをえらぼう。",
+      "visual": {
+        "kind": "expression",
+        "left": {
+          "numerator": 4,
+          "denominator": 5
+        },
+        "operator": "-",
+        "right": {
+          "numerator": 3,
+          "denominator": 5
+        }
+      },
+      "choices": [
+        {
+          "value": "1/10",
+          "fraction": {
+            "numerator": 1,
+            "denominator": 10
+          }
+        },
+        {
+          "value": "2/5",
+          "fraction": {
+            "numerator": 2,
+            "denominator": 5
+          }
+        },
+        {
+          "value": "1/5",
+          "fraction": {
+            "numerator": 1,
+            "denominator": 5
+          }
+        },
+        {
+          "value": "3/5",
+          "fraction": {
+            "numerator": 3,
+            "denominator": 5
+          }
+        }
+      ],
+      "answer": "1/5",
+      "explanation": "分母の5はそのままで、分子の 4 - 3 = 1 を計算すると5分の1です。"
+    },
+    {
+      "id": "frac-g3-arith-14",
+      "subject": "fractions",
+      "mode": "quiz",
+      "grade": 3,
+      "questionType": "arithmetic",
+      "prompt": "計算の答えをえらぼう。",
+      "visual": {
+        "kind": "expression",
+        "left": {
+          "numerator": 5,
+          "denominator": 6
+        },
+        "operator": "-",
+        "right": {
+          "numerator": 4,
+          "denominator": 6
+        }
+      },
+      "choices": [
+        {
+          "value": "1/6",
+          "fraction": {
+            "numerator": 1,
+            "denominator": 6
+          }
+        },
+        {
+          "value": "3/6",
+          "fraction": {
+            "numerator": 3,
+            "denominator": 6
+          }
+        },
+        {
+          "value": "1/12",
+          "fraction": {
+            "numerator": 1,
+            "denominator": 12
+          }
+        },
+        {
+          "value": "2/6",
+          "fraction": {
+            "numerator": 2,
+            "denominator": 6
+          }
+        }
+      ],
+      "answer": "1/6",
+      "explanation": "分母の6はそのままで、分子の 5 - 4 = 1 を計算すると6分の1です。"
+    },
+    {
+      "id": "frac-g3-arith-15",
+      "subject": "fractions",
+      "mode": "quiz",
+      "grade": 3,
+      "questionType": "arithmetic",
+      "prompt": "計算の答えをえらぼう。",
+      "visual": {
+        "kind": "expression",
+        "left": {
+          "numerator": 6,
+          "denominator": 7
+        },
+        "operator": "-",
+        "right": {
+          "numerator": 2,
+          "denominator": 7
+        }
+      },
+      "choices": [
+        {
+          "value": "4/14",
+          "fraction": {
+            "numerator": 4,
+            "denominator": 14
+          }
+        },
+        {
+          "value": "5/7",
+          "fraction": {
+            "numerator": 5,
+            "denominator": 7
+          }
+        },
+        {
+          "value": "4/7",
+          "fraction": {
+            "numerator": 4,
+            "denominator": 7
+          }
+        },
+        {
+          "value": "3/7",
+          "fraction": {
+            "numerator": 3,
+            "denominator": 7
+          }
+        }
+      ],
+      "answer": "4/7",
+      "explanation": "分母の7はそのままで、分子の 6 - 2 = 4 を計算すると7分の4です。"
+    },
+    {
+      "id": "frac-g3-arith-16",
+      "subject": "fractions",
+      "mode": "quiz",
+      "grade": 3,
+      "questionType": "arithmetic",
+      "prompt": "計算の答えをえらぼう。",
+      "visual": {
+        "kind": "expression",
+        "left": {
+          "numerator": 7,
+          "denominator": 8
+        },
+        "operator": "-",
+        "right": {
+          "numerator": 4,
+          "denominator": 8
+        }
+      },
+      "choices": [
+        {
+          "value": "2/8",
+          "fraction": {
+            "numerator": 2,
+            "denominator": 8
+          }
+        },
+        {
+          "value": "4/8",
+          "fraction": {
+            "numerator": 4,
+            "denominator": 8
+          }
+        },
+        {
+          "value": "3/8",
+          "fraction": {
+            "numerator": 3,
+            "denominator": 8
+          }
+        },
+        {
+          "value": "3/16",
+          "fraction": {
+            "numerator": 3,
+            "denominator": 16
+          }
+        }
+      ],
+      "answer": "3/8",
+      "explanation": "分母の8はそのままで、分子の 7 - 4 = 3 を計算すると8分の3です。"
+    },
+    {
+      "id": "frac-g3-arith-17",
+      "subject": "fractions",
+      "mode": "quiz",
+      "grade": 3,
+      "questionType": "arithmetic",
+      "prompt": "計算の答えをえらぼう。",
+      "visual": {
+        "kind": "expression",
+        "left": {
+          "numerator": 8,
+          "denominator": 9
+        },
+        "operator": "-",
+        "right": {
+          "numerator": 3,
+          "denominator": 9
+        }
+      },
+      "choices": [
+        {
+          "value": "6/9",
+          "fraction": {
+            "numerator": 6,
+            "denominator": 9
+          }
+        },
+        {
+          "value": "5/18",
+          "fraction": {
+            "numerator": 5,
+            "denominator": 18
+          }
+        },
+        {
+          "value": "4/9",
+          "fraction": {
+            "numerator": 4,
+            "denominator": 9
+          }
+        },
+        {
+          "value": "5/9",
+          "fraction": {
+            "numerator": 5,
+            "denominator": 9
+          }
+        }
+      ],
+      "answer": "5/9",
+      "explanation": "分母の9はそのままで、分子の 8 - 3 = 5 を計算すると9分の5です。"
+    },
+    {
+      "id": "frac-g3-arith-18",
+      "subject": "fractions",
+      "mode": "quiz",
+      "grade": 3,
+      "questionType": "arithmetic",
+      "prompt": "計算の答えをえらぼう。",
+      "visual": {
+        "kind": "expression",
+        "left": {
+          "numerator": 9,
+          "denominator": 10
+        },
+        "operator": "-",
+        "right": {
+          "numerator": 2,
+          "denominator": 10
+        }
+      },
+      "choices": [
+        {
+          "value": "7/20",
+          "fraction": {
+            "numerator": 7,
+            "denominator": 20
+          }
+        },
+        {
+          "value": "7/10",
+          "fraction": {
+            "numerator": 7,
+            "denominator": 10
+          }
+        },
+        {
+          "value": "6/10",
+          "fraction": {
+            "numerator": 6,
+            "denominator": 10
+          }
+        },
+        {
+          "value": "8/10",
+          "fraction": {
+            "numerator": 8,
+            "denominator": 10
+          }
+        }
+      ],
+      "answer": "7/10",
+      "explanation": "分母の10はそのままで、分子の 9 - 2 = 7 を計算すると10分の7です。"
+    },
+    {
+      "id": "frac-g4-diag-tape-4-3",
+      "subject": "fractions",
+      "mode": "quiz",
+      "grade": 4,
+      "questionType": "diagram",
+      "prompt": "色のついた大きさを、帯分数であらわそう。",
+      "visual": {
+        "kind": "tape",
+        "denominator": 3,
+        "filledParts": 4,
+        "totalWholes": 2
+      },
+      "choices": [
+        {
+          "value": "1 2/3",
+          "fraction": {
+            "whole": 1,
+            "numerator": 2,
+            "denominator": 3
+          }
+        },
+        {
+          "value": "1 1/4",
+          "fraction": {
+            "whole": 1,
+            "numerator": 1,
+            "denominator": 4
+          }
+        },
+        {
+          "value": "2 1/3",
+          "fraction": {
+            "whole": 2,
+            "numerator": 1,
+            "denominator": 3
+          }
+        },
+        {
+          "value": "1 1/3",
+          "fraction": {
+            "whole": 1,
+            "numerator": 1,
+            "denominator": 3
+          }
+        }
+      ],
+      "answer": "1 1/3",
+      "explanation": "1が1こ分と、あと3分の1なので、1と3分の1です。"
+    },
+    {
+      "id": "frac-g4-diag-tape-5-3",
+      "subject": "fractions",
+      "mode": "quiz",
+      "grade": 4,
+      "questionType": "diagram",
+      "prompt": "色のついた大きさを、帯分数であらわそう。",
+      "visual": {
+        "kind": "tape",
+        "denominator": 3,
+        "filledParts": 5,
+        "totalWholes": 2
+      },
+      "choices": [
+        {
+          "value": "1 2/4",
+          "fraction": {
+            "whole": 1,
+            "numerator": 2,
+            "denominator": 4
+          }
+        },
+        {
+          "value": "1 2/3",
+          "fraction": {
+            "whole": 1,
+            "numerator": 2,
+            "denominator": 3
+          }
+        },
+        {
+          "value": "2 2/3",
+          "fraction": {
+            "whole": 2,
+            "numerator": 2,
+            "denominator": 3
+          }
+        },
+        {
+          "value": "1 1/3",
+          "fraction": {
+            "whole": 1,
+            "numerator": 1,
+            "denominator": 3
+          }
+        }
+      ],
+      "answer": "1 2/3",
+      "explanation": "1が1こ分と、あと3分の2なので、1と3分の2です。"
+    },
+    {
+      "id": "frac-g4-diag-tape-5-4",
+      "subject": "fractions",
+      "mode": "quiz",
+      "grade": 4,
+      "questionType": "diagram",
+      "prompt": "色のついた大きさを、帯分数であらわそう。",
+      "visual": {
+        "kind": "tape",
+        "denominator": 4,
+        "filledParts": 5,
+        "totalWholes": 2
+      },
+      "choices": [
+        {
+          "value": "1 1/4",
+          "fraction": {
+            "whole": 1,
+            "numerator": 1,
+            "denominator": 4
+          }
+        },
+        {
+          "value": "1 2/4",
+          "fraction": {
+            "whole": 1,
+            "numerator": 2,
+            "denominator": 4
+          }
+        },
+        {
+          "value": "1 3/4",
+          "fraction": {
+            "whole": 1,
+            "numerator": 3,
+            "denominator": 4
+          }
+        },
+        {
+          "value": "2 1/4",
+          "fraction": {
+            "whole": 2,
+            "numerator": 1,
+            "denominator": 4
+          }
+        }
+      ],
+      "answer": "1 1/4",
+      "explanation": "1が1こ分と、あと4分の1なので、1と4分の1です。"
+    },
+    {
+      "id": "frac-g4-diag-tape-7-4",
+      "subject": "fractions",
+      "mode": "quiz",
+      "grade": 4,
+      "questionType": "diagram",
+      "prompt": "色のついた大きさを、帯分数であらわそう。",
+      "visual": {
+        "kind": "tape",
+        "denominator": 4,
+        "filledParts": 7,
+        "totalWholes": 2
+      },
+      "choices": [
+        {
+          "value": "1 2/4",
+          "fraction": {
+            "whole": 1,
+            "numerator": 2,
+            "denominator": 4
+          }
+        },
+        {
+          "value": "2 3/4",
+          "fraction": {
+            "whole": 2,
+            "numerator": 3,
+            "denominator": 4
+          }
+        },
+        {
+          "value": "1 3/4",
+          "fraction": {
+            "whole": 1,
+            "numerator": 3,
+            "denominator": 4
+          }
+        },
+        {
+          "value": "1 1/4",
+          "fraction": {
+            "whole": 1,
+            "numerator": 1,
+            "denominator": 4
+          }
+        }
+      ],
+      "answer": "1 3/4",
+      "explanation": "1が1こ分と、あと4分の3なので、1と4分の3です。"
+    },
+    {
+      "id": "frac-g4-diag-tape-7-5",
+      "subject": "fractions",
+      "mode": "quiz",
+      "grade": 4,
+      "questionType": "diagram",
+      "prompt": "色のついた大きさを、帯分数であらわそう。",
+      "visual": {
+        "kind": "tape",
+        "denominator": 5,
+        "filledParts": 7,
+        "totalWholes": 2
+      },
+      "choices": [
+        {
+          "value": "1 2/5",
+          "fraction": {
+            "whole": 1,
+            "numerator": 2,
+            "denominator": 5
+          }
+        },
+        {
+          "value": "1 3/5",
+          "fraction": {
+            "whole": 1,
+            "numerator": 3,
+            "denominator": 5
+          }
+        },
+        {
+          "value": "2 2/5",
+          "fraction": {
+            "whole": 2,
+            "numerator": 2,
+            "denominator": 5
+          }
+        },
+        {
+          "value": "1 1/5",
+          "fraction": {
+            "whole": 1,
+            "numerator": 1,
+            "denominator": 5
+          }
+        }
+      ],
+      "answer": "1 2/5",
+      "explanation": "1が1こ分と、あと5分の2なので、1と5分の2です。"
+    },
+    {
+      "id": "frac-g4-diag-tape-9-5",
+      "subject": "fractions",
+      "mode": "quiz",
+      "grade": 4,
+      "questionType": "diagram",
+      "prompt": "色のついた大きさを、帯分数であらわそう。",
+      "visual": {
+        "kind": "tape",
+        "denominator": 5,
+        "filledParts": 9,
+        "totalWholes": 2
+      },
+      "choices": [
+        {
+          "value": "1 3/5",
+          "fraction": {
+            "whole": 1,
+            "numerator": 3,
+            "denominator": 5
+          }
+        },
+        {
+          "value": "1 1/5",
+          "fraction": {
+            "whole": 1,
+            "numerator": 1,
+            "denominator": 5
+          }
+        },
+        {
+          "value": "2 4/5",
+          "fraction": {
+            "whole": 2,
+            "numerator": 4,
+            "denominator": 5
+          }
+        },
+        {
+          "value": "1 4/5",
+          "fraction": {
+            "whole": 1,
+            "numerator": 4,
+            "denominator": 5
+          }
+        }
+      ],
+      "answer": "1 4/5",
+      "explanation": "1が1こ分と、あと5分の4なので、1と5分の4です。"
+    },
+    {
+      "id": "frac-g4-diag-tape-9-4",
+      "subject": "fractions",
+      "mode": "quiz",
+      "grade": 4,
+      "questionType": "diagram",
+      "prompt": "色のついた大きさを、帯分数であらわそう。",
+      "visual": {
+        "kind": "tape",
+        "denominator": 4,
+        "filledParts": 9,
+        "totalWholes": 3
+      },
+      "choices": [
+        {
+          "value": "2 2/4",
+          "fraction": {
+            "whole": 2,
+            "numerator": 2,
+            "denominator": 4
+          }
+        },
+        {
+          "value": "3 1/4",
+          "fraction": {
+            "whole": 3,
+            "numerator": 1,
+            "denominator": 4
+          }
+        },
+        {
+          "value": "2 1/4",
+          "fraction": {
+            "whole": 2,
+            "numerator": 1,
+            "denominator": 4
+          }
+        },
+        {
+          "value": "2 3/4",
+          "fraction": {
+            "whole": 2,
+            "numerator": 3,
+            "denominator": 4
+          }
+        }
+      ],
+      "answer": "2 1/4",
+      "explanation": "1が2こ分と、あと4分の1なので、2と4分の1です。"
+    },
+    {
+      "id": "frac-g4-diag-circle-3-2",
+      "subject": "fractions",
+      "mode": "quiz",
+      "grade": 4,
+      "questionType": "diagram",
+      "prompt": "色のついた大きさを、帯分数であらわそう。",
+      "visual": {
+        "kind": "circle",
+        "denominator": 2,
+        "filledParts": 3,
+        "totalWholes": 2
+      },
+      "choices": [
+        {
+          "value": "2 1/2",
+          "fraction": {
+            "whole": 2,
+            "numerator": 1,
+            "denominator": 2
+          }
+        },
+        {
+          "value": "1 1/4",
+          "fraction": {
+            "whole": 1,
+            "numerator": 1,
+            "denominator": 4
+          }
+        },
+        {
+          "value": "1 1/2",
+          "fraction": {
+            "whole": 1,
+            "numerator": 1,
+            "denominator": 2
+          }
+        },
+        {
+          "value": "1 1/3",
+          "fraction": {
+            "whole": 1,
+            "numerator": 1,
+            "denominator": 3
+          }
+        }
+      ],
+      "answer": "1 1/2",
+      "explanation": "1が1こ分と、あと2分の1なので、1と2分の1です。"
+    },
+    {
+      "id": "frac-g4-diag-circle-5-3",
+      "subject": "fractions",
+      "mode": "quiz",
+      "grade": 4,
+      "questionType": "diagram",
+      "prompt": "色のついた大きさを、帯分数であらわそう。",
+      "visual": {
+        "kind": "circle",
+        "denominator": 3,
+        "filledParts": 5,
+        "totalWholes": 2
+      },
+      "choices": [
+        {
+          "value": "1 1/3",
+          "fraction": {
+            "whole": 1,
+            "numerator": 1,
+            "denominator": 3
+          }
+        },
+        {
+          "value": "1 2/4",
+          "fraction": {
+            "whole": 1,
+            "numerator": 2,
+            "denominator": 4
+          }
+        },
+        {
+          "value": "2 2/3",
+          "fraction": {
+            "whole": 2,
+            "numerator": 2,
+            "denominator": 3
+          }
+        },
+        {
+          "value": "1 2/3",
+          "fraction": {
+            "whole": 1,
+            "numerator": 2,
+            "denominator": 3
+          }
+        }
+      ],
+      "answer": "1 2/3",
+      "explanation": "1が1こ分と、あと3分の2なので、1と3分の2です。"
+    },
+    {
+      "id": "frac-g4-diag-circle-5-4",
+      "subject": "fractions",
+      "mode": "quiz",
+      "grade": 4,
+      "questionType": "diagram",
+      "prompt": "色のついた大きさを、帯分数であらわそう。",
+      "visual": {
+        "kind": "circle",
+        "denominator": 4,
+        "filledParts": 5,
+        "totalWholes": 2
+      },
+      "choices": [
+        {
+          "value": "1 1/4",
+          "fraction": {
+            "whole": 1,
+            "numerator": 1,
+            "denominator": 4
+          }
+        },
+        {
+          "value": "1 3/4",
+          "fraction": {
+            "whole": 1,
+            "numerator": 3,
+            "denominator": 4
+          }
+        },
+        {
+          "value": "2 1/4",
+          "fraction": {
+            "whole": 2,
+            "numerator": 1,
+            "denominator": 4
+          }
+        },
+        {
+          "value": "1 2/4",
+          "fraction": {
+            "whole": 1,
+            "numerator": 2,
+            "denominator": 4
+          }
+        }
+      ],
+      "answer": "1 1/4",
+      "explanation": "1が1こ分と、あと4分の1なので、1と4分の1です。"
+    },
+    {
+      "id": "frac-g4-diag-circle-7-4",
+      "subject": "fractions",
+      "mode": "quiz",
+      "grade": 4,
+      "questionType": "diagram",
+      "prompt": "色のついた大きさを、帯分数であらわそう。",
+      "visual": {
+        "kind": "circle",
+        "denominator": 4,
+        "filledParts": 7,
+        "totalWholes": 2
+      },
+      "choices": [
+        {
+          "value": "1 3/4",
+          "fraction": {
+            "whole": 1,
+            "numerator": 3,
+            "denominator": 4
+          }
+        },
+        {
+          "value": "1 2/4",
+          "fraction": {
+            "whole": 1,
+            "numerator": 2,
+            "denominator": 4
+          }
+        },
+        {
+          "value": "2 3/4",
+          "fraction": {
+            "whole": 2,
+            "numerator": 3,
+            "denominator": 4
+          }
+        },
+        {
+          "value": "1 1/4",
+          "fraction": {
+            "whole": 1,
+            "numerator": 1,
+            "denominator": 4
+          }
+        }
+      ],
+      "answer": "1 3/4",
+      "explanation": "1が1こ分と、あと4分の3なので、1と4分の3です。"
+    },
+    {
+      "id": "frac-g4-diag-circle-8-5",
+      "subject": "fractions",
+      "mode": "quiz",
+      "grade": 4,
+      "questionType": "diagram",
+      "prompt": "色のついた大きさを、帯分数であらわそう。",
+      "visual": {
+        "kind": "circle",
+        "denominator": 5,
+        "filledParts": 8,
+        "totalWholes": 2
+      },
+      "choices": [
+        {
+          "value": "1 2/5",
+          "fraction": {
+            "whole": 1,
+            "numerator": 2,
+            "denominator": 5
+          }
+        },
+        {
+          "value": "2 3/5",
+          "fraction": {
+            "whole": 2,
+            "numerator": 3,
+            "denominator": 5
+          }
+        },
+        {
+          "value": "1 3/5",
+          "fraction": {
+            "whole": 1,
+            "numerator": 3,
+            "denominator": 5
+          }
+        },
+        {
+          "value": "1 3/6",
+          "fraction": {
+            "whole": 1,
+            "numerator": 3,
+            "denominator": 6
+          }
+        }
+      ],
+      "answer": "1 3/5",
+      "explanation": "1が1こ分と、あと5分の3なので、1と5分の3です。"
+    },
+    {
+      "id": "frac-g4-line-improper-4-3",
+      "subject": "fractions",
+      "mode": "quiz",
+      "grade": 4,
+      "questionType": "number-line",
+      "prompt": "数直線の▼がさしている大きさを、仮分数でえらぼう。",
+      "visual": {
+        "kind": "number-line",
+        "denominator": 3,
+        "targetNumerator": 4,
+        "maxWhole": 2
+      },
+      "choices": [
+        {
+          "value": "4/3",
+          "fraction": {
+            "numerator": 4,
+            "denominator": 3
+          }
+        },
+        {
+          "value": "5/3",
+          "fraction": {
+            "numerator": 5,
+            "denominator": 3
+          }
+        },
+        {
+          "value": "6/3",
+          "fraction": {
+            "numerator": 6,
+            "denominator": 3
+          }
+        },
+        {
+          "value": "3/3",
+          "fraction": {
+            "numerator": 3,
+            "denominator": 3
+          }
+        }
+      ],
+      "answer": "4/3",
+      "explanation": "3分の1が4こ分なので、3分の4です。"
+    },
+    {
+      "id": "frac-g4-line-mixed-5-3",
+      "subject": "fractions",
+      "mode": "quiz",
+      "grade": 4,
+      "questionType": "number-line",
+      "prompt": "数直線の▼がさしている大きさを、帯分数でえらぼう。",
+      "visual": {
+        "kind": "number-line",
+        "denominator": 3,
+        "targetNumerator": 5,
+        "maxWhole": 2
+      },
+      "choices": [
+        {
+          "value": "2 2/3",
+          "fraction": {
+            "whole": 2,
+            "numerator": 2,
+            "denominator": 3
+          }
+        },
+        {
+          "value": "1 2/3",
+          "fraction": {
+            "whole": 1,
+            "numerator": 2,
+            "denominator": 3
+          }
+        },
+        {
+          "value": "1 1/3",
+          "fraction": {
+            "whole": 1,
+            "numerator": 1,
+            "denominator": 3
+          }
+        },
+        {
+          "value": "1 2/4",
+          "fraction": {
+            "whole": 1,
+            "numerator": 2,
+            "denominator": 4
+          }
+        }
+      ],
+      "answer": "1 2/3",
+      "explanation": "1からさらに3分の2進んだ位置なので、1と3分の2です。"
+    },
+    {
+      "id": "frac-g4-line-improper-5-4",
+      "subject": "fractions",
+      "mode": "quiz",
+      "grade": 4,
+      "questionType": "number-line",
+      "prompt": "数直線の▼がさしている大きさを、仮分数でえらぼう。",
+      "visual": {
+        "kind": "number-line",
+        "denominator": 4,
+        "targetNumerator": 5,
+        "maxWhole": 2
+      },
+      "choices": [
+        {
+          "value": "6/4",
+          "fraction": {
+            "numerator": 6,
+            "denominator": 4
+          }
+        },
+        {
+          "value": "7/4",
+          "fraction": {
+            "numerator": 7,
+            "denominator": 4
+          }
+        },
+        {
+          "value": "4/4",
+          "fraction": {
+            "numerator": 4,
+            "denominator": 4
+          }
+        },
+        {
+          "value": "5/4",
+          "fraction": {
+            "numerator": 5,
+            "denominator": 4
+          }
+        }
+      ],
+      "answer": "5/4",
+      "explanation": "4分の1が5こ分なので、4分の5です。"
+    },
+    {
+      "id": "frac-g4-line-mixed-7-4",
+      "subject": "fractions",
+      "mode": "quiz",
+      "grade": 4,
+      "questionType": "number-line",
+      "prompt": "数直線の▼がさしている大きさを、帯分数でえらぼう。",
+      "visual": {
+        "kind": "number-line",
+        "denominator": 4,
+        "targetNumerator": 7,
+        "maxWhole": 2
+      },
+      "choices": [
+        {
+          "value": "1 3/4",
+          "fraction": {
+            "whole": 1,
+            "numerator": 3,
+            "denominator": 4
+          }
+        },
+        {
+          "value": "2 3/4",
+          "fraction": {
+            "whole": 2,
+            "numerator": 3,
+            "denominator": 4
+          }
+        },
+        {
+          "value": "1 1/4",
+          "fraction": {
+            "whole": 1,
+            "numerator": 1,
+            "denominator": 4
+          }
+        },
+        {
+          "value": "1 2/4",
+          "fraction": {
+            "whole": 1,
+            "numerator": 2,
+            "denominator": 4
+          }
+        }
+      ],
+      "answer": "1 3/4",
+      "explanation": "1からさらに4分の3進んだ位置なので、1と4分の3です。"
+    },
+    {
+      "id": "frac-g4-line-improper-6-5",
+      "subject": "fractions",
+      "mode": "quiz",
+      "grade": 4,
+      "questionType": "number-line",
+      "prompt": "数直線の▼がさしている大きさを、仮分数でえらぼう。",
+      "visual": {
+        "kind": "number-line",
+        "denominator": 5,
+        "targetNumerator": 6,
+        "maxWhole": 2
+      },
+      "choices": [
+        {
+          "value": "5/5",
+          "fraction": {
+            "numerator": 5,
+            "denominator": 5
+          }
+        },
+        {
+          "value": "7/5",
+          "fraction": {
+            "numerator": 7,
+            "denominator": 5
+          }
+        },
+        {
+          "value": "6/5",
+          "fraction": {
+            "numerator": 6,
+            "denominator": 5
+          }
+        },
+        {
+          "value": "8/5",
+          "fraction": {
+            "numerator": 8,
+            "denominator": 5
+          }
+        }
+      ],
+      "answer": "6/5",
+      "explanation": "5分の1が6こ分なので、5分の6です。"
+    },
+    {
+      "id": "frac-g4-line-mixed-8-5",
+      "subject": "fractions",
+      "mode": "quiz",
+      "grade": 4,
+      "questionType": "number-line",
+      "prompt": "数直線の▼がさしている大きさを、帯分数でえらぼう。",
+      "visual": {
+        "kind": "number-line",
+        "denominator": 5,
+        "targetNumerator": 8,
+        "maxWhole": 2
+      },
+      "choices": [
+        {
+          "value": "2 3/5",
+          "fraction": {
+            "whole": 2,
+            "numerator": 3,
+            "denominator": 5
+          }
+        },
+        {
+          "value": "1 2/5",
+          "fraction": {
+            "whole": 1,
+            "numerator": 2,
+            "denominator": 5
+          }
+        },
+        {
+          "value": "1 3/5",
+          "fraction": {
+            "whole": 1,
+            "numerator": 3,
+            "denominator": 5
+          }
+        },
+        {
+          "value": "1 4/5",
+          "fraction": {
+            "whole": 1,
+            "numerator": 4,
+            "denominator": 5
+          }
+        }
+      ],
+      "answer": "1 3/5",
+      "explanation": "1からさらに5分の3進んだ位置なので、1と5分の3です。"
+    },
+    {
+      "id": "frac-g4-line-improper-9-5",
+      "subject": "fractions",
+      "mode": "quiz",
+      "grade": 4,
+      "questionType": "number-line",
+      "prompt": "数直線の▼がさしている大きさを、仮分数でえらぼう。",
+      "visual": {
+        "kind": "number-line",
+        "denominator": 5,
+        "targetNumerator": 9,
+        "maxWhole": 2
+      },
+      "choices": [
+        {
+          "value": "9/5",
+          "fraction": {
+            "numerator": 9,
+            "denominator": 5
+          }
+        },
+        {
+          "value": "10/5",
+          "fraction": {
+            "numerator": 10,
+            "denominator": 5
+          }
+        },
+        {
+          "value": "8/5",
+          "fraction": {
+            "numerator": 8,
+            "denominator": 5
+          }
+        },
+        {
+          "value": "11/5",
+          "fraction": {
+            "numerator": 11,
+            "denominator": 5
+          }
+        }
+      ],
+      "answer": "9/5",
+      "explanation": "5分の1が9こ分なので、5分の9です。"
+    },
+    {
+      "id": "frac-g4-line-improper-7-6",
+      "subject": "fractions",
+      "mode": "quiz",
+      "grade": 4,
+      "questionType": "number-line",
+      "prompt": "数直線の▼がさしている大きさを、仮分数でえらぼう。",
+      "visual": {
+        "kind": "number-line",
+        "denominator": 6,
+        "targetNumerator": 7,
+        "maxWhole": 2
+      },
+      "choices": [
+        {
+          "value": "9/6",
+          "fraction": {
+            "numerator": 9,
+            "denominator": 6
+          }
+        },
+        {
+          "value": "8/6",
+          "fraction": {
+            "numerator": 8,
+            "denominator": 6
+          }
+        },
+        {
+          "value": "6/6",
+          "fraction": {
+            "numerator": 6,
+            "denominator": 6
+          }
+        },
+        {
+          "value": "7/6",
+          "fraction": {
+            "numerator": 7,
+            "denominator": 6
+          }
+        }
+      ],
+      "answer": "7/6",
+      "explanation": "6分の1が7こ分なので、6分の7です。"
+    },
+    {
+      "id": "frac-g4-line-mixed-11-6",
+      "subject": "fractions",
+      "mode": "quiz",
+      "grade": 4,
+      "questionType": "number-line",
+      "prompt": "数直線の▼がさしている大きさを、帯分数でえらぼう。",
+      "visual": {
+        "kind": "number-line",
+        "denominator": 6,
+        "targetNumerator": 11,
+        "maxWhole": 2
+      },
+      "choices": [
+        {
+          "value": "1 4/6",
+          "fraction": {
+            "whole": 1,
+            "numerator": 4,
+            "denominator": 6
+          }
+        },
+        {
+          "value": "1 5/6",
+          "fraction": {
+            "whole": 1,
+            "numerator": 5,
+            "denominator": 6
+          }
+        },
+        {
+          "value": "2 5/6",
+          "fraction": {
+            "whole": 2,
+            "numerator": 5,
+            "denominator": 6
+          }
+        },
+        {
+          "value": "1 1/6",
+          "fraction": {
+            "whole": 1,
+            "numerator": 1,
+            "denominator": 6
+          }
+        }
+      ],
+      "answer": "1 5/6",
+      "explanation": "1からさらに6分の5進んだ位置なので、1と6分の5です。"
+    },
+    {
+      "id": "frac-g4-line-mixed-7-3",
+      "subject": "fractions",
+      "mode": "quiz",
+      "grade": 4,
+      "questionType": "number-line",
+      "prompt": "数直線の▼がさしている大きさを、帯分数でえらぼう。",
+      "visual": {
+        "kind": "number-line",
+        "denominator": 3,
+        "targetNumerator": 7,
+        "maxWhole": 3
+      },
+      "choices": [
+        {
+          "value": "3 1/3",
+          "fraction": {
+            "whole": 3,
+            "numerator": 1,
+            "denominator": 3
+          }
+        },
+        {
+          "value": "2 1/4",
+          "fraction": {
+            "whole": 2,
+            "numerator": 1,
+            "denominator": 4
+          }
+        },
+        {
+          "value": "2 1/3",
+          "fraction": {
+            "whole": 2,
+            "numerator": 1,
+            "denominator": 3
+          }
+        },
+        {
+          "value": "2 2/3",
+          "fraction": {
+            "whole": 2,
+            "numerator": 2,
+            "denominator": 3
+          }
+        }
+      ],
+      "answer": "2 1/3",
+      "explanation": "2からさらに3分の1進んだ位置なので、2と3分の1です。"
+    },
+    {
+      "id": "frac-g4-line-improper-8-3",
+      "subject": "fractions",
+      "mode": "quiz",
+      "grade": 4,
+      "questionType": "number-line",
+      "prompt": "数直線の▼がさしている大きさを、仮分数でえらぼう。",
+      "visual": {
+        "kind": "number-line",
+        "denominator": 3,
+        "targetNumerator": 8,
+        "maxWhole": 3
+      },
+      "choices": [
+        {
+          "value": "7/3",
+          "fraction": {
+            "numerator": 7,
+            "denominator": 3
+          }
+        },
+        {
+          "value": "9/3",
+          "fraction": {
+            "numerator": 9,
+            "denominator": 3
+          }
+        },
+        {
+          "value": "8/3",
+          "fraction": {
+            "numerator": 8,
+            "denominator": 3
+          }
+        },
+        {
+          "value": "10/3",
+          "fraction": {
+            "numerator": 10,
+            "denominator": 3
+          }
+        }
+      ],
+      "answer": "8/3",
+      "explanation": "3分の1が8こ分なので、3分の8です。"
+    },
+    {
+      "id": "frac-g4-line-mixed-9-4",
+      "subject": "fractions",
+      "mode": "quiz",
+      "grade": 4,
+      "questionType": "number-line",
+      "prompt": "数直線の▼がさしている大きさを、帯分数でえらぼう。",
+      "visual": {
+        "kind": "number-line",
+        "denominator": 4,
+        "targetNumerator": 9,
+        "maxWhole": 3
+      },
+      "choices": [
+        {
+          "value": "2 3/4",
+          "fraction": {
+            "whole": 2,
+            "numerator": 3,
+            "denominator": 4
+          }
+        },
+        {
+          "value": "2 2/4",
+          "fraction": {
+            "whole": 2,
+            "numerator": 2,
+            "denominator": 4
+          }
+        },
+        {
+          "value": "3 1/4",
+          "fraction": {
+            "whole": 3,
+            "numerator": 1,
+            "denominator": 4
+          }
+        },
+        {
+          "value": "2 1/4",
+          "fraction": {
+            "whole": 2,
+            "numerator": 1,
+            "denominator": 4
+          }
+        }
+      ],
+      "answer": "2 1/4",
+      "explanation": "2からさらに4分の1進んだ位置なので、2と4分の1です。"
+    },
+    {
+      "id": "frac-g4-line-improper-11-4",
+      "subject": "fractions",
+      "mode": "quiz",
+      "grade": 4,
+      "questionType": "number-line",
+      "prompt": "数直線の▼がさしている大きさを、仮分数でえらぼう。",
+      "visual": {
+        "kind": "number-line",
+        "denominator": 4,
+        "targetNumerator": 11,
+        "maxWhole": 3
+      },
+      "choices": [
+        {
+          "value": "11/4",
+          "fraction": {
+            "numerator": 11,
+            "denominator": 4
+          }
+        },
+        {
+          "value": "10/4",
+          "fraction": {
+            "numerator": 10,
+            "denominator": 4
+          }
+        },
+        {
+          "value": "12/4",
+          "fraction": {
+            "numerator": 12,
+            "denominator": 4
+          }
+        },
+        {
+          "value": "13/4",
+          "fraction": {
+            "numerator": 13,
+            "denominator": 4
+          }
+        }
+      ],
+      "answer": "11/4",
+      "explanation": "4分の1が11こ分なので、4分の11です。"
+    },
+    {
+      "id": "frac-g4-line-mixed-12-5",
+      "subject": "fractions",
+      "mode": "quiz",
+      "grade": 4,
+      "questionType": "number-line",
+      "prompt": "数直線の▼がさしている大きさを、帯分数でえらぼう。",
+      "visual": {
+        "kind": "number-line",
+        "denominator": 5,
+        "targetNumerator": 12,
+        "maxWhole": 3
+      },
+      "choices": [
+        {
+          "value": "2 1/5",
+          "fraction": {
+            "whole": 2,
+            "numerator": 1,
+            "denominator": 5
+          }
+        },
+        {
+          "value": "3 2/5",
+          "fraction": {
+            "whole": 3,
+            "numerator": 2,
+            "denominator": 5
+          }
+        },
+        {
+          "value": "2 2/5",
+          "fraction": {
+            "whole": 2,
+            "numerator": 2,
+            "denominator": 5
+          }
+        },
+        {
+          "value": "2 3/5",
+          "fraction": {
+            "whole": 2,
+            "numerator": 3,
+            "denominator": 5
+          }
+        }
+      ],
+      "answer": "2 2/5",
+      "explanation": "2からさらに5分の2進んだ位置なので、2と5分の2です。"
+    },
+    {
+      "id": "frac-g4-cls-1",
+      "subject": "fractions",
+      "mode": "quiz",
+      "grade": 4,
+      "questionType": "classify",
+      "prompt": "この分数は、どの種類の分数ですか。",
+      "visual": {
+        "kind": "single",
+        "fraction": {
+          "numerator": 2,
+          "denominator": 5
+        }
+      },
+      "choices": [
+        {
+          "value": "真分数",
+          "label": "真分数"
+        },
+        {
+          "value": "仮分数",
+          "label": "仮分数"
+        },
+        {
+          "value": "帯分数",
+          "label": "帯分数"
+        }
+      ],
+      "answer": "真分数",
+      "explanation": "5分の2は分子（2）が分母（5）より小さい分数なので、真分数です。"
+    },
+    {
+      "id": "frac-g4-cls-2",
+      "subject": "fractions",
+      "mode": "quiz",
+      "grade": 4,
+      "questionType": "classify",
+      "prompt": "この分数は、どの種類の分数ですか。",
+      "visual": {
+        "kind": "single",
+        "fraction": {
+          "numerator": 3,
+          "denominator": 4
+        }
+      },
+      "choices": [
+        {
+          "value": "真分数",
+          "label": "真分数"
+        },
+        {
+          "value": "仮分数",
+          "label": "仮分数"
+        },
+        {
+          "value": "帯分数",
+          "label": "帯分数"
+        }
+      ],
+      "answer": "真分数",
+      "explanation": "4分の3は分子（3）が分母（4）より小さい分数なので、真分数です。"
+    },
+    {
+      "id": "frac-g4-cls-3",
+      "subject": "fractions",
+      "mode": "quiz",
+      "grade": 4,
+      "questionType": "classify",
+      "prompt": "この分数は、どの種類の分数ですか。",
+      "visual": {
+        "kind": "single",
+        "fraction": {
+          "numerator": 5,
+          "denominator": 8
+        }
+      },
+      "choices": [
+        {
+          "value": "真分数",
+          "label": "真分数"
+        },
+        {
+          "value": "仮分数",
+          "label": "仮分数"
+        },
+        {
+          "value": "帯分数",
+          "label": "帯分数"
+        }
+      ],
+      "answer": "真分数",
+      "explanation": "8分の5は分子（5）が分母（8）より小さい分数なので、真分数です。"
+    },
+    {
+      "id": "frac-g4-cls-4",
+      "subject": "fractions",
+      "mode": "quiz",
+      "grade": 4,
+      "questionType": "classify",
+      "prompt": "この分数は、どの種類の分数ですか。",
+      "visual": {
+        "kind": "single",
+        "fraction": {
+          "numerator": 1,
+          "denominator": 6
+        }
+      },
+      "choices": [
+        {
+          "value": "真分数",
+          "label": "真分数"
+        },
+        {
+          "value": "仮分数",
+          "label": "仮分数"
+        },
+        {
+          "value": "帯分数",
+          "label": "帯分数"
+        }
+      ],
+      "answer": "真分数",
+      "explanation": "6分の1は分子（1）が分母（6）より小さい分数なので、真分数です。"
+    },
+    {
+      "id": "frac-g4-cls-5",
+      "subject": "fractions",
+      "mode": "quiz",
+      "grade": 4,
+      "questionType": "classify",
+      "prompt": "この分数は、どの種類の分数ですか。",
+      "visual": {
+        "kind": "single",
+        "fraction": {
+          "numerator": 6,
+          "denominator": 7
+        }
+      },
+      "choices": [
+        {
+          "value": "真分数",
+          "label": "真分数"
+        },
+        {
+          "value": "仮分数",
+          "label": "仮分数"
+        },
+        {
+          "value": "帯分数",
+          "label": "帯分数"
+        }
+      ],
+      "answer": "真分数",
+      "explanation": "7分の6は分子（6）が分母（7）より小さい分数なので、真分数です。"
+    },
+    {
+      "id": "frac-g4-cls-6",
+      "subject": "fractions",
+      "mode": "quiz",
+      "grade": 4,
+      "questionType": "classify",
+      "prompt": "この分数は、どの種類の分数ですか。",
+      "visual": {
+        "kind": "single",
+        "fraction": {
+          "numerator": 4,
+          "denominator": 9
+        }
+      },
+      "choices": [
+        {
+          "value": "真分数",
+          "label": "真分数"
+        },
+        {
+          "value": "仮分数",
+          "label": "仮分数"
+        },
+        {
+          "value": "帯分数",
+          "label": "帯分数"
+        }
+      ],
+      "answer": "真分数",
+      "explanation": "9分の4は分子（4）が分母（9）より小さい分数なので、真分数です。"
+    },
+    {
+      "id": "frac-g4-cls-7",
+      "subject": "fractions",
+      "mode": "quiz",
+      "grade": 4,
+      "questionType": "classify",
+      "prompt": "この分数は、どの種類の分数ですか。",
+      "visual": {
+        "kind": "single",
+        "fraction": {
+          "numerator": 4,
+          "denominator": 4
+        }
+      },
+      "choices": [
+        {
+          "value": "真分数",
+          "label": "真分数"
+        },
+        {
+          "value": "仮分数",
+          "label": "仮分数"
+        },
+        {
+          "value": "帯分数",
+          "label": "帯分数"
+        }
+      ],
+      "answer": "仮分数",
+      "explanation": "4分の4は分子と分母が同じ（1に等しい）分数なので、仮分数です。"
+    },
+    {
+      "id": "frac-g4-cls-8",
+      "subject": "fractions",
+      "mode": "quiz",
+      "grade": 4,
+      "questionType": "classify",
+      "prompt": "この分数は、どの種類の分数ですか。",
+      "visual": {
+        "kind": "single",
+        "fraction": {
+          "numerator": 5,
+          "denominator": 3
+        }
+      },
+      "choices": [
+        {
+          "value": "真分数",
+          "label": "真分数"
+        },
+        {
+          "value": "仮分数",
+          "label": "仮分数"
+        },
+        {
+          "value": "帯分数",
+          "label": "帯分数"
+        }
+      ],
+      "answer": "仮分数",
+      "explanation": "3分の5は分子（5）が分母（3）より大きい分数なので、仮分数です。"
+    },
+    {
+      "id": "frac-g4-cls-9",
+      "subject": "fractions",
+      "mode": "quiz",
+      "grade": 4,
+      "questionType": "classify",
+      "prompt": "この分数は、どの種類の分数ですか。",
+      "visual": {
+        "kind": "single",
+        "fraction": {
+          "numerator": 7,
+          "denominator": 4
+        }
+      },
+      "choices": [
+        {
+          "value": "真分数",
+          "label": "真分数"
+        },
+        {
+          "value": "仮分数",
+          "label": "仮分数"
+        },
+        {
+          "value": "帯分数",
+          "label": "帯分数"
+        }
+      ],
+      "answer": "仮分数",
+      "explanation": "4分の7は分子（7）が分母（4）より大きい分数なので、仮分数です。"
+    },
+    {
+      "id": "frac-g4-cls-10",
+      "subject": "fractions",
+      "mode": "quiz",
+      "grade": 4,
+      "questionType": "classify",
+      "prompt": "この分数は、どの種類の分数ですか。",
+      "visual": {
+        "kind": "single",
+        "fraction": {
+          "numerator": 6,
+          "denominator": 6
+        }
+      },
+      "choices": [
+        {
+          "value": "真分数",
+          "label": "真分数"
+        },
+        {
+          "value": "仮分数",
+          "label": "仮分数"
+        },
+        {
+          "value": "帯分数",
+          "label": "帯分数"
+        }
+      ],
+      "answer": "仮分数",
+      "explanation": "6分の6は分子と分母が同じ分数なので、仮分数です。"
+    },
+    {
+      "id": "frac-g4-cls-11",
+      "subject": "fractions",
+      "mode": "quiz",
+      "grade": 4,
+      "questionType": "classify",
+      "prompt": "この分数は、どの種類の分数ですか。",
+      "visual": {
+        "kind": "single",
+        "fraction": {
+          "numerator": 9,
+          "denominator": 5
+        }
+      },
+      "choices": [
+        {
+          "value": "真分数",
+          "label": "真分数"
+        },
+        {
+          "value": "仮分数",
+          "label": "仮分数"
+        },
+        {
+          "value": "帯分数",
+          "label": "帯分数"
+        }
+      ],
+      "answer": "仮分数",
+      "explanation": "5分の9は分子（9）が分母（5）より大きい分数なので、仮分数です。"
+    },
+    {
+      "id": "frac-g4-cls-12",
+      "subject": "fractions",
+      "mode": "quiz",
+      "grade": 4,
+      "questionType": "classify",
+      "prompt": "この分数は、どの種類の分数ですか。",
+      "visual": {
+        "kind": "single",
+        "fraction": {
+          "numerator": 11,
+          "denominator": 8
+        }
+      },
+      "choices": [
+        {
+          "value": "真分数",
+          "label": "真分数"
+        },
+        {
+          "value": "仮分数",
+          "label": "仮分数"
+        },
+        {
+          "value": "帯分数",
+          "label": "帯分数"
+        }
+      ],
+      "answer": "仮分数",
+      "explanation": "8分の11は分子（11）が分母（8）より大きい分数なので、仮分数です。"
+    },
+    {
+      "id": "frac-g4-cls-13",
+      "subject": "fractions",
+      "mode": "quiz",
+      "grade": 4,
+      "questionType": "classify",
+      "prompt": "この分数は、どの種類の分数ですか。",
+      "visual": {
+        "kind": "single",
+        "fraction": {
+          "whole": 1,
+          "numerator": 1,
+          "denominator": 3
+        }
+      },
+      "choices": [
+        {
+          "value": "真分数",
+          "label": "真分数"
+        },
+        {
+          "value": "仮分数",
+          "label": "仮分数"
+        },
+        {
+          "value": "帯分数",
+          "label": "帯分数"
+        }
+      ],
+      "answer": "帯分数",
+      "explanation": "1と3分の1は整数（1）と真分数の和で表した分数なので、帯分数です。"
+    },
+    {
+      "id": "frac-g4-cls-14",
+      "subject": "fractions",
+      "mode": "quiz",
+      "grade": 4,
+      "questionType": "classify",
+      "prompt": "この分数は、どの種類の分数ですか。",
+      "visual": {
+        "kind": "single",
+        "fraction": {
+          "whole": 2,
+          "numerator": 2,
+          "denominator": 5
+        }
+      },
+      "choices": [
+        {
+          "value": "真分数",
+          "label": "真分数"
+        },
+        {
+          "value": "仮分数",
+          "label": "仮分数"
+        },
+        {
+          "value": "帯分数",
+          "label": "帯分数"
+        }
+      ],
+      "answer": "帯分数",
+      "explanation": "2と5分の2は整数（2）と真分数の和で表した分数なので、帯分数です。"
+    },
+    {
+      "id": "frac-g4-cls-15",
+      "subject": "fractions",
+      "mode": "quiz",
+      "grade": 4,
+      "questionType": "classify",
+      "prompt": "この分数は、どの種類の分数ですか。",
+      "visual": {
+        "kind": "single",
+        "fraction": {
+          "whole": 1,
+          "numerator": 3,
+          "denominator": 4
+        }
+      },
+      "choices": [
+        {
+          "value": "真分数",
+          "label": "真分数"
+        },
+        {
+          "value": "仮分数",
+          "label": "仮分数"
+        },
+        {
+          "value": "帯分数",
+          "label": "帯分数"
+        }
+      ],
+      "answer": "帯分数",
+      "explanation": "1と4分の3は整数（1）と真分数の和で表した分数なので、帯分数です。"
+    },
+    {
+      "id": "frac-g4-cls-16",
+      "subject": "fractions",
+      "mode": "quiz",
+      "grade": 4,
+      "questionType": "classify",
+      "prompt": "この分数は、どの種類の分数ですか。",
+      "visual": {
+        "kind": "single",
+        "fraction": {
+          "whole": 3,
+          "numerator": 1,
+          "denominator": 6
+        }
+      },
+      "choices": [
+        {
+          "value": "真分数",
+          "label": "真分数"
+        },
+        {
+          "value": "仮分数",
+          "label": "仮分数"
+        },
+        {
+          "value": "帯分数",
+          "label": "帯分数"
+        }
+      ],
+      "answer": "帯分数",
+      "explanation": "3と6分の1は整数（3）と真分数の和で表した分数なので、帯分数です。"
+    },
+    {
+      "id": "frac-g4-cls-17",
+      "subject": "fractions",
+      "mode": "quiz",
+      "grade": 4,
+      "questionType": "classify",
+      "prompt": "この分数は、どの種類の分数ですか。",
+      "visual": {
+        "kind": "single",
+        "fraction": {
+          "whole": 2,
+          "numerator": 4,
+          "denominator": 7
+        }
+      },
+      "choices": [
+        {
+          "value": "真分数",
+          "label": "真分数"
+        },
+        {
+          "value": "仮分数",
+          "label": "仮分数"
+        },
+        {
+          "value": "帯分数",
+          "label": "帯分数"
+        }
+      ],
+      "answer": "帯分数",
+      "explanation": "2と7分の4は整数（2）と真分数の和で表した分数なので、帯分数です。"
+    },
+    {
+      "id": "frac-g4-cls-18",
+      "subject": "fractions",
+      "mode": "quiz",
+      "grade": 4,
+      "questionType": "classify",
+      "prompt": "この分数は、どの種類の分数ですか。",
+      "visual": {
+        "kind": "single",
+        "fraction": {
+          "whole": 1,
+          "numerator": 5,
+          "denominator": 8
+        }
+      },
+      "choices": [
+        {
+          "value": "真分数",
+          "label": "真分数"
+        },
+        {
+          "value": "仮分数",
+          "label": "仮分数"
+        },
+        {
+          "value": "帯分数",
+          "label": "帯分数"
+        }
+      ],
+      "answer": "帯分数",
+      "explanation": "1と8分の5は整数（1）と真分数の和で表した分数なので、帯分数です。"
+    },
+    {
+      "id": "frac-g4-conv-i2m-5-3",
+      "subject": "fractions",
+      "mode": "quiz",
+      "grade": 4,
+      "questionType": "convert",
+      "prompt": "この仮分数を、帯分数になおそう。",
+      "visual": {
+        "kind": "single",
+        "fraction": {
+          "numerator": 5,
+          "denominator": 3
+        }
+      },
+      "choices": [
+        {
+          "value": "2 2/3",
+          "fraction": {
+            "whole": 2,
+            "numerator": 2,
+            "denominator": 3
+          }
+        },
+        {
+          "value": "1 1/3",
+          "fraction": {
+            "whole": 1,
+            "numerator": 1,
+            "denominator": 3
+          }
+        },
+        {
+          "value": "1 2/4",
+          "fraction": {
+            "whole": 1,
+            "numerator": 2,
+            "denominator": 4
+          }
+        },
+        {
+          "value": "1 2/3",
+          "fraction": {
+            "whole": 1,
+            "numerator": 2,
+            "denominator": 3
+          }
+        }
+      ],
+      "answer": "1 2/3",
+      "explanation": "5 ÷ 3 = 1 あまり 2 なので、1と3分の2になります。"
+    },
+    {
+      "id": "frac-g4-conv-i2m-7-3",
+      "subject": "fractions",
+      "mode": "quiz",
+      "grade": 4,
+      "questionType": "convert",
+      "prompt": "この仮分数を、帯分数になおそう。",
+      "visual": {
+        "kind": "single",
+        "fraction": {
+          "numerator": 7,
+          "denominator": 3
+        }
+      },
+      "choices": [
+        {
+          "value": "2 1/3",
+          "fraction": {
+            "whole": 2,
+            "numerator": 1,
+            "denominator": 3
+          }
+        },
+        {
+          "value": "2 2/3",
+          "fraction": {
+            "whole": 2,
+            "numerator": 2,
+            "denominator": 3
+          }
+        },
+        {
+          "value": "3 1/3",
+          "fraction": {
+            "whole": 3,
+            "numerator": 1,
+            "denominator": 3
+          }
+        },
+        {
+          "value": "1 2/3",
+          "fraction": {
+            "whole": 1,
+            "numerator": 2,
+            "denominator": 3
+          }
+        }
+      ],
+      "answer": "2 1/3",
+      "explanation": "7 ÷ 3 = 2 あまり 1 なので、2と3分の1になります。"
+    },
+    {
+      "id": "frac-g4-conv-i2m-7-4",
+      "subject": "fractions",
+      "mode": "quiz",
+      "grade": 4,
+      "questionType": "convert",
+      "prompt": "この仮分数を、帯分数になおそう。",
+      "visual": {
+        "kind": "single",
+        "fraction": {
+          "numerator": 7,
+          "denominator": 4
+        }
+      },
+      "choices": [
+        {
+          "value": "1 2/4",
+          "fraction": {
+            "whole": 1,
+            "numerator": 2,
+            "denominator": 4
+          }
+        },
+        {
+          "value": "1 1/4",
+          "fraction": {
+            "whole": 1,
+            "numerator": 1,
+            "denominator": 4
+          }
+        },
+        {
+          "value": "2 3/4",
+          "fraction": {
+            "whole": 2,
+            "numerator": 3,
+            "denominator": 4
+          }
+        },
+        {
+          "value": "1 3/4",
+          "fraction": {
+            "whole": 1,
+            "numerator": 3,
+            "denominator": 4
+          }
+        }
+      ],
+      "answer": "1 3/4",
+      "explanation": "7 ÷ 4 = 1 あまり 3 なので、1と4分の3になります。"
+    },
+    {
+      "id": "frac-g4-conv-i2m-9-4",
+      "subject": "fractions",
+      "mode": "quiz",
+      "grade": 4,
+      "questionType": "convert",
+      "prompt": "この仮分数を、帯分数になおそう。",
+      "visual": {
+        "kind": "single",
+        "fraction": {
+          "numerator": 9,
+          "denominator": 4
+        }
+      },
+      "choices": [
+        {
+          "value": "2 2/4",
+          "fraction": {
+            "whole": 2,
+            "numerator": 2,
+            "denominator": 4
+          }
+        },
+        {
+          "value": "3 1/4",
+          "fraction": {
+            "whole": 3,
+            "numerator": 1,
+            "denominator": 4
+          }
+        },
+        {
+          "value": "2 1/4",
+          "fraction": {
+            "whole": 2,
+            "numerator": 1,
+            "denominator": 4
+          }
+        },
+        {
+          "value": "2 3/4",
+          "fraction": {
+            "whole": 2,
+            "numerator": 3,
+            "denominator": 4
+          }
+        }
+      ],
+      "answer": "2 1/4",
+      "explanation": "9 ÷ 4 = 2 あまり 1 なので、2と4分の1になります。"
+    },
+    {
+      "id": "frac-g4-conv-i2m-11-4",
+      "subject": "fractions",
+      "mode": "quiz",
+      "grade": 4,
+      "questionType": "convert",
+      "prompt": "この仮分数を、帯分数になおそう。",
+      "visual": {
+        "kind": "single",
+        "fraction": {
+          "numerator": 11,
+          "denominator": 4
+        }
+      },
+      "choices": [
+        {
+          "value": "2 3/4",
+          "fraction": {
+            "whole": 2,
+            "numerator": 3,
+            "denominator": 4
+          }
+        },
+        {
+          "value": "3 3/4",
+          "fraction": {
+            "whole": 3,
+            "numerator": 3,
+            "denominator": 4
+          }
+        },
+        {
+          "value": "2 2/4",
+          "fraction": {
+            "whole": 2,
+            "numerator": 2,
+            "denominator": 4
+          }
+        },
+        {
+          "value": "2 1/4",
+          "fraction": {
+            "whole": 2,
+            "numerator": 1,
+            "denominator": 4
+          }
+        }
+      ],
+      "answer": "2 3/4",
+      "explanation": "11 ÷ 4 = 2 あまり 3 なので、2と4分の3になります。"
+    },
+    {
+      "id": "frac-g4-conv-i2m-8-5",
+      "subject": "fractions",
+      "mode": "quiz",
+      "grade": 4,
+      "questionType": "convert",
+      "prompt": "この仮分数を、帯分数になおそう。",
+      "visual": {
+        "kind": "single",
+        "fraction": {
+          "numerator": 8,
+          "denominator": 5
+        }
+      },
+      "choices": [
+        {
+          "value": "1 4/5",
+          "fraction": {
+            "whole": 1,
+            "numerator": 4,
+            "denominator": 5
+          }
+        },
+        {
+          "value": "1 2/5",
+          "fraction": {
+            "whole": 1,
+            "numerator": 2,
+            "denominator": 5
+          }
+        },
+        {
+          "value": "1 3/5",
+          "fraction": {
+            "whole": 1,
+            "numerator": 3,
+            "denominator": 5
+          }
+        },
+        {
+          "value": "2 3/5",
+          "fraction": {
+            "whole": 2,
+            "numerator": 3,
+            "denominator": 5
+          }
+        }
+      ],
+      "answer": "1 3/5",
+      "explanation": "8 ÷ 5 = 1 あまり 3 なので、1と5分の3になります。"
+    },
+    {
+      "id": "frac-g4-conv-i2m-12-5",
+      "subject": "fractions",
+      "mode": "quiz",
+      "grade": 4,
+      "questionType": "convert",
+      "prompt": "この仮分数を、帯分数になおそう。",
+      "visual": {
+        "kind": "single",
+        "fraction": {
+          "numerator": 12,
+          "denominator": 5
+        }
+      },
+      "choices": [
+        {
+          "value": "2 2/5",
+          "fraction": {
+            "whole": 2,
+            "numerator": 2,
+            "denominator": 5
+          }
+        },
+        {
+          "value": "2 3/5",
+          "fraction": {
+            "whole": 2,
+            "numerator": 3,
+            "denominator": 5
+          }
+        },
+        {
+          "value": "2 1/5",
+          "fraction": {
+            "whole": 2,
+            "numerator": 1,
+            "denominator": 5
+          }
+        },
+        {
+          "value": "3 2/5",
+          "fraction": {
+            "whole": 3,
+            "numerator": 2,
+            "denominator": 5
+          }
+        }
+      ],
+      "answer": "2 2/5",
+      "explanation": "12 ÷ 5 = 2 あまり 2 なので、2と5分の2になります。"
+    },
+    {
+      "id": "frac-g4-conv-i2m-14-5",
+      "subject": "fractions",
+      "mode": "quiz",
+      "grade": 4,
+      "questionType": "convert",
+      "prompt": "この仮分数を、帯分数になおそう。",
+      "visual": {
+        "kind": "single",
+        "fraction": {
+          "numerator": 14,
+          "denominator": 5
+        }
+      },
+      "choices": [
+        {
+          "value": "3 4/5",
+          "fraction": {
+            "whole": 3,
+            "numerator": 4,
+            "denominator": 5
+          }
+        },
+        {
+          "value": "2 1/5",
+          "fraction": {
+            "whole": 2,
+            "numerator": 1,
+            "denominator": 5
+          }
+        },
+        {
+          "value": "2 3/5",
+          "fraction": {
+            "whole": 2,
+            "numerator": 3,
+            "denominator": 5
+          }
+        },
+        {
+          "value": "2 4/5",
+          "fraction": {
+            "whole": 2,
+            "numerator": 4,
+            "denominator": 5
+          }
+        }
+      ],
+      "answer": "2 4/5",
+      "explanation": "14 ÷ 5 = 2 あまり 4 なので、2と5分の4になります。"
+    },
+    {
+      "id": "frac-g4-conv-i2m-11-6",
+      "subject": "fractions",
+      "mode": "quiz",
+      "grade": 4,
+      "questionType": "convert",
+      "prompt": "この仮分数を、帯分数になおそう。",
+      "visual": {
+        "kind": "single",
+        "fraction": {
+          "numerator": 11,
+          "denominator": 6
+        }
+      },
+      "choices": [
+        {
+          "value": "1 4/6",
+          "fraction": {
+            "whole": 1,
+            "numerator": 4,
+            "denominator": 6
+          }
+        },
+        {
+          "value": "1 5/6",
+          "fraction": {
+            "whole": 1,
+            "numerator": 5,
+            "denominator": 6
+          }
+        },
+        {
+          "value": "2 5/6",
+          "fraction": {
+            "whole": 2,
+            "numerator": 5,
+            "denominator": 6
+          }
+        },
+        {
+          "value": "1 1/6",
+          "fraction": {
+            "whole": 1,
+            "numerator": 1,
+            "denominator": 6
+          }
+        }
+      ],
+      "answer": "1 5/6",
+      "explanation": "11 ÷ 6 = 1 あまり 5 なので、1と6分の5になります。"
+    },
+    {
+      "id": "frac-g4-conv-i2m-13-6",
+      "subject": "fractions",
+      "mode": "quiz",
+      "grade": 4,
+      "questionType": "convert",
+      "prompt": "この仮分数を、帯分数になおそう。",
+      "visual": {
+        "kind": "single",
+        "fraction": {
+          "numerator": 13,
+          "denominator": 6
+        }
+      },
+      "choices": [
+        {
+          "value": "2 5/6",
+          "fraction": {
+            "whole": 2,
+            "numerator": 5,
+            "denominator": 6
+          }
+        },
+        {
+          "value": "2 2/6",
+          "fraction": {
+            "whole": 2,
+            "numerator": 2,
+            "denominator": 6
+          }
+        },
+        {
+          "value": "3 1/6",
+          "fraction": {
+            "whole": 3,
+            "numerator": 1,
+            "denominator": 6
+          }
+        },
+        {
+          "value": "2 1/6",
+          "fraction": {
+            "whole": 2,
+            "numerator": 1,
+            "denominator": 6
+          }
+        }
+      ],
+      "answer": "2 1/6",
+      "explanation": "13 ÷ 6 = 2 あまり 1 なので、2と6分の1になります。"
+    },
+    {
+      "id": "frac-g4-conv-i2m-15-7",
+      "subject": "fractions",
+      "mode": "quiz",
+      "grade": 4,
+      "questionType": "convert",
+      "prompt": "この仮分数を、帯分数になおそう。",
+      "visual": {
+        "kind": "single",
+        "fraction": {
+          "numerator": 15,
+          "denominator": 7
+        }
+      },
+      "choices": [
+        {
+          "value": "2 6/7",
+          "fraction": {
+            "whole": 2,
+            "numerator": 6,
+            "denominator": 7
+          }
+        },
+        {
+          "value": "2 2/7",
+          "fraction": {
+            "whole": 2,
+            "numerator": 2,
+            "denominator": 7
+          }
+        },
+        {
+          "value": "3 1/7",
+          "fraction": {
+            "whole": 3,
+            "numerator": 1,
+            "denominator": 7
+          }
+        },
+        {
+          "value": "2 1/7",
+          "fraction": {
+            "whole": 2,
+            "numerator": 1,
+            "denominator": 7
+          }
+        }
+      ],
+      "answer": "2 1/7",
+      "explanation": "15 ÷ 7 = 2 あまり 1 なので、2と7分の1になります。"
+    },
+    {
+      "id": "frac-g4-conv-i2m-19-8",
+      "subject": "fractions",
+      "mode": "quiz",
+      "grade": 4,
+      "questionType": "convert",
+      "prompt": "この仮分数を、帯分数になおそう。",
+      "visual": {
+        "kind": "single",
+        "fraction": {
+          "numerator": 19,
+          "denominator": 8
+        }
+      },
+      "choices": [
+        {
+          "value": "2 2/8",
+          "fraction": {
+            "whole": 2,
+            "numerator": 2,
+            "denominator": 8
+          }
+        },
+        {
+          "value": "2 5/8",
+          "fraction": {
+            "whole": 2,
+            "numerator": 5,
+            "denominator": 8
+          }
+        },
+        {
+          "value": "2 3/8",
+          "fraction": {
+            "whole": 2,
+            "numerator": 3,
+            "denominator": 8
+          }
+        },
+        {
+          "value": "3 3/8",
+          "fraction": {
+            "whole": 3,
+            "numerator": 3,
+            "denominator": 8
+          }
+        }
+      ],
+      "answer": "2 3/8",
+      "explanation": "19 ÷ 8 = 2 あまり 3 なので、2と8分の3になります。"
+    },
+    {
+      "id": "frac-g4-conv-m2i-1-2-3",
+      "subject": "fractions",
+      "mode": "quiz",
+      "grade": 4,
+      "questionType": "convert",
+      "prompt": "この帯分数を、仮分数になおそう。",
+      "visual": {
+        "kind": "single",
+        "fraction": {
+          "whole": 1,
+          "numerator": 2,
+          "denominator": 3
+        }
+      },
+      "choices": [
+        {
+          "value": "3/3",
+          "fraction": {
+            "numerator": 3,
+            "denominator": 3
+          }
+        },
+        {
+          "value": "6/3",
+          "fraction": {
+            "numerator": 6,
+            "denominator": 3
+          }
+        },
+        {
+          "value": "5/3",
+          "fraction": {
+            "numerator": 5,
+            "denominator": 3
+          }
+        },
+        {
+          "value": "4/3",
+          "fraction": {
+            "numerator": 4,
+            "denominator": 3
+          }
+        }
+      ],
+      "answer": "5/3",
+      "explanation": "3 × 1 + 2 = 5 なので、3分の5になります。"
+    },
+    {
+      "id": "frac-g4-conv-m2i-2-1-3",
+      "subject": "fractions",
+      "mode": "quiz",
+      "grade": 4,
+      "questionType": "convert",
+      "prompt": "この帯分数を、仮分数になおそう。",
+      "visual": {
+        "kind": "single",
+        "fraction": {
+          "whole": 2,
+          "numerator": 1,
+          "denominator": 3
+        }
+      },
+      "choices": [
+        {
+          "value": "3/3",
+          "fraction": {
+            "numerator": 3,
+            "denominator": 3
+          }
+        },
+        {
+          "value": "6/3",
+          "fraction": {
+            "numerator": 6,
+            "denominator": 3
+          }
+        },
+        {
+          "value": "7/3",
+          "fraction": {
+            "numerator": 7,
+            "denominator": 3
+          }
+        },
+        {
+          "value": "8/3",
+          "fraction": {
+            "numerator": 8,
+            "denominator": 3
+          }
+        }
+      ],
+      "answer": "7/3",
+      "explanation": "3 × 2 + 1 = 7 なので、3分の7になります。"
+    },
+    {
+      "id": "frac-g4-conv-m2i-1-3-4",
+      "subject": "fractions",
+      "mode": "quiz",
+      "grade": 4,
+      "questionType": "convert",
+      "prompt": "この帯分数を、仮分数になおそう。",
+      "visual": {
+        "kind": "single",
+        "fraction": {
+          "whole": 1,
+          "numerator": 3,
+          "denominator": 4
+        }
+      },
+      "choices": [
+        {
+          "value": "4/4",
+          "fraction": {
+            "numerator": 4,
+            "denominator": 4
+          }
+        },
+        {
+          "value": "8/4",
+          "fraction": {
+            "numerator": 8,
+            "denominator": 4
+          }
+        },
+        {
+          "value": "6/4",
+          "fraction": {
+            "numerator": 6,
+            "denominator": 4
+          }
+        },
+        {
+          "value": "7/4",
+          "fraction": {
+            "numerator": 7,
+            "denominator": 4
+          }
+        }
+      ],
+      "answer": "7/4",
+      "explanation": "4 × 1 + 3 = 7 なので、4分の7になります。"
+    },
+    {
+      "id": "frac-g4-conv-m2i-2-3-4",
+      "subject": "fractions",
+      "mode": "quiz",
+      "grade": 4,
+      "questionType": "convert",
+      "prompt": "この帯分数を、仮分数になおそう。",
+      "visual": {
+        "kind": "single",
+        "fraction": {
+          "whole": 2,
+          "numerator": 3,
+          "denominator": 4
+        }
+      },
+      "choices": [
+        {
+          "value": "10/4",
+          "fraction": {
+            "numerator": 10,
+            "denominator": 4
+          }
+        },
+        {
+          "value": "12/4",
+          "fraction": {
+            "numerator": 12,
+            "denominator": 4
+          }
+        },
+        {
+          "value": "5/4",
+          "fraction": {
+            "numerator": 5,
+            "denominator": 4
+          }
+        },
+        {
+          "value": "11/4",
+          "fraction": {
+            "numerator": 11,
+            "denominator": 4
+          }
+        }
+      ],
+      "answer": "11/4",
+      "explanation": "4 × 2 + 3 = 11 なので、4分の11になります。"
+    },
+    {
+      "id": "frac-g4-conv-m2i-1-2-5",
+      "subject": "fractions",
+      "mode": "quiz",
+      "grade": 4,
+      "questionType": "convert",
+      "prompt": "この帯分数を、仮分数になおそう。",
+      "visual": {
+        "kind": "single",
+        "fraction": {
+          "whole": 1,
+          "numerator": 2,
+          "denominator": 5
+        }
+      },
+      "choices": [
+        {
+          "value": "7/5",
+          "fraction": {
+            "numerator": 7,
+            "denominator": 5
+          }
+        },
+        {
+          "value": "3/5",
+          "fraction": {
+            "numerator": 3,
+            "denominator": 5
+          }
+        },
+        {
+          "value": "6/5",
+          "fraction": {
+            "numerator": 6,
+            "denominator": 5
+          }
+        },
+        {
+          "value": "8/5",
+          "fraction": {
+            "numerator": 8,
+            "denominator": 5
+          }
+        }
+      ],
+      "answer": "7/5",
+      "explanation": "5 × 1 + 2 = 7 なので、5分の7になります。"
+    },
+    {
+      "id": "frac-g4-conv-m2i-2-4-5",
+      "subject": "fractions",
+      "mode": "quiz",
+      "grade": 4,
+      "questionType": "convert",
+      "prompt": "この帯分数を、仮分数になおそう。",
+      "visual": {
+        "kind": "single",
+        "fraction": {
+          "whole": 2,
+          "numerator": 4,
+          "denominator": 5
+        }
+      },
+      "choices": [
+        {
+          "value": "13/5",
+          "fraction": {
+            "numerator": 13,
+            "denominator": 5
+          }
+        },
+        {
+          "value": "14/5",
+          "fraction": {
+            "numerator": 14,
+            "denominator": 5
+          }
+        },
+        {
+          "value": "15/5",
+          "fraction": {
+            "numerator": 15,
+            "denominator": 5
+          }
+        },
+        {
+          "value": "6/5",
+          "fraction": {
+            "numerator": 6,
+            "denominator": 5
+          }
+        }
+      ],
+      "answer": "14/5",
+      "explanation": "5 × 2 + 4 = 14 なので、5分の14になります。"
+    },
+    {
+      "id": "frac-g4-conv-m2i-3-1-5",
+      "subject": "fractions",
+      "mode": "quiz",
+      "grade": 4,
+      "questionType": "convert",
+      "prompt": "この帯分数を、仮分数になおそう。",
+      "visual": {
+        "kind": "single",
+        "fraction": {
+          "whole": 3,
+          "numerator": 1,
+          "denominator": 5
+        }
+      },
+      "choices": [
+        {
+          "value": "15/5",
+          "fraction": {
+            "numerator": 15,
+            "denominator": 5
+          }
+        },
+        {
+          "value": "16/5",
+          "fraction": {
+            "numerator": 16,
+            "denominator": 5
+          }
+        },
+        {
+          "value": "4/5",
+          "fraction": {
+            "numerator": 4,
+            "denominator": 5
+          }
+        },
+        {
+          "value": "17/5",
+          "fraction": {
+            "numerator": 17,
+            "denominator": 5
+          }
+        }
+      ],
+      "answer": "16/5",
+      "explanation": "5 × 3 + 1 = 16 なので、5分の16になります。"
+    },
+    {
+      "id": "frac-g4-conv-m2i-1-5-6",
+      "subject": "fractions",
+      "mode": "quiz",
+      "grade": 4,
+      "questionType": "convert",
+      "prompt": "この帯分数を、仮分数になおそう。",
+      "visual": {
+        "kind": "single",
+        "fraction": {
+          "whole": 1,
+          "numerator": 5,
+          "denominator": 6
+        }
+      },
+      "choices": [
+        {
+          "value": "6/6",
+          "fraction": {
+            "numerator": 6,
+            "denominator": 6
+          }
+        },
+        {
+          "value": "12/6",
+          "fraction": {
+            "numerator": 12,
+            "denominator": 6
+          }
+        },
+        {
+          "value": "11/6",
+          "fraction": {
+            "numerator": 11,
+            "denominator": 6
+          }
+        },
+        {
+          "value": "10/6",
+          "fraction": {
+            "numerator": 10,
+            "denominator": 6
+          }
+        }
+      ],
+      "answer": "11/6",
+      "explanation": "6 × 1 + 5 = 11 なので、6分の11になります。"
+    },
+    {
+      "id": "frac-g4-conv-m2i-2-3-7",
+      "subject": "fractions",
+      "mode": "quiz",
+      "grade": 4,
+      "questionType": "convert",
+      "prompt": "この帯分数を、仮分数になおそう。",
+      "visual": {
+        "kind": "single",
+        "fraction": {
+          "whole": 2,
+          "numerator": 3,
+          "denominator": 7
+        }
+      },
+      "choices": [
+        {
+          "value": "18/7",
+          "fraction": {
+            "numerator": 18,
+            "denominator": 7
+          }
+        },
+        {
+          "value": "5/7",
+          "fraction": {
+            "numerator": 5,
+            "denominator": 7
+          }
+        },
+        {
+          "value": "16/7",
+          "fraction": {
+            "numerator": 16,
+            "denominator": 7
+          }
+        },
+        {
+          "value": "17/7",
+          "fraction": {
+            "numerator": 17,
+            "denominator": 7
+          }
+        }
+      ],
+      "answer": "17/7",
+      "explanation": "7 × 2 + 3 = 17 なので、7分の17になります。"
+    },
+    {
+      "id": "frac-g4-conv-m2i-2-5-8",
+      "subject": "fractions",
+      "mode": "quiz",
+      "grade": 4,
+      "questionType": "convert",
+      "prompt": "この帯分数を、仮分数になおそう。",
+      "visual": {
+        "kind": "single",
+        "fraction": {
+          "whole": 2,
+          "numerator": 5,
+          "denominator": 8
+        }
+      },
+      "choices": [
+        {
+          "value": "22/8",
+          "fraction": {
+            "numerator": 22,
+            "denominator": 8
+          }
+        },
+        {
+          "value": "7/8",
+          "fraction": {
+            "numerator": 7,
+            "denominator": 8
+          }
+        },
+        {
+          "value": "21/8",
+          "fraction": {
+            "numerator": 21,
+            "denominator": 8
+          }
+        },
+        {
+          "value": "20/8",
+          "fraction": {
+            "numerator": 20,
+            "denominator": 8
+          }
+        }
+      ],
+      "answer": "21/8",
+      "explanation": "8 × 2 + 5 = 21 なので、8分の21になります。"
+    },
+    {
+      "id": "frac-g4-conv-i2int-6-3",
+      "subject": "fractions",
+      "mode": "quiz",
+      "grade": 4,
+      "questionType": "convert",
+      "prompt": "この仮分数を、整数になおそう。",
+      "visual": {
+        "kind": "single",
+        "fraction": {
+          "numerator": 6,
+          "denominator": 3
+        }
+      },
+      "choices": [
+        {
+          "value": "2 1/3",
+          "fraction": {
+            "whole": 2,
+            "numerator": 1,
+            "denominator": 3
+          }
+        },
+        {
+          "value": "1",
+          "fraction": {
+            "whole": 1,
+            "numerator": 0,
+            "denominator": 1
+          }
+        },
+        {
+          "value": "3",
+          "fraction": {
+            "whole": 3,
+            "numerator": 0,
+            "denominator": 1
+          }
+        },
+        {
+          "value": "2",
+          "fraction": {
+            "whole": 2,
+            "numerator": 0,
+            "denominator": 1
+          }
+        }
+      ],
+      "answer": "2",
+      "explanation": "6 ÷ 3 = 2 でわりきれるので、2です。"
+    },
+    {
+      "id": "frac-g4-conv-i2int-8-4",
+      "subject": "fractions",
+      "mode": "quiz",
+      "grade": 4,
+      "questionType": "convert",
+      "prompt": "この仮分数を、整数になおそう。",
+      "visual": {
+        "kind": "single",
+        "fraction": {
+          "numerator": 8,
+          "denominator": 4
+        }
+      },
+      "choices": [
+        {
+          "value": "2",
+          "fraction": {
+            "whole": 2,
+            "numerator": 0,
+            "denominator": 1
+          }
+        },
+        {
+          "value": "3",
+          "fraction": {
+            "whole": 3,
+            "numerator": 0,
+            "denominator": 1
+          }
+        },
+        {
+          "value": "2 1/4",
+          "fraction": {
+            "whole": 2,
+            "numerator": 1,
+            "denominator": 4
+          }
+        },
+        {
+          "value": "1",
+          "fraction": {
+            "whole": 1,
+            "numerator": 0,
+            "denominator": 1
+          }
+        }
+      ],
+      "answer": "2",
+      "explanation": "8 ÷ 4 = 2 でわりきれるので、2です。"
+    },
+    {
+      "id": "frac-g4-conv-i2int-12-4",
+      "subject": "fractions",
+      "mode": "quiz",
+      "grade": 4,
+      "questionType": "convert",
+      "prompt": "この仮分数を、整数になおそう。",
+      "visual": {
+        "kind": "single",
+        "fraction": {
+          "numerator": 12,
+          "denominator": 4
+        }
+      },
+      "choices": [
+        {
+          "value": "4",
+          "fraction": {
+            "whole": 4,
+            "numerator": 0,
+            "denominator": 1
+          }
+        },
+        {
+          "value": "3",
+          "fraction": {
+            "whole": 3,
+            "numerator": 0,
+            "denominator": 1
+          }
+        },
+        {
+          "value": "2",
+          "fraction": {
+            "whole": 2,
+            "numerator": 0,
+            "denominator": 1
+          }
+        },
+        {
+          "value": "3 1/4",
+          "fraction": {
+            "whole": 3,
+            "numerator": 1,
+            "denominator": 4
+          }
+        }
+      ],
+      "answer": "3",
+      "explanation": "12 ÷ 4 = 3 でわりきれるので、3です。"
+    },
+    {
+      "id": "frac-g4-conv-i2int-15-5",
+      "subject": "fractions",
+      "mode": "quiz",
+      "grade": 4,
+      "questionType": "convert",
+      "prompt": "この仮分数を、整数になおそう。",
+      "visual": {
+        "kind": "single",
+        "fraction": {
+          "numerator": 15,
+          "denominator": 5
+        }
+      },
+      "choices": [
+        {
+          "value": "4",
+          "fraction": {
+            "whole": 4,
+            "numerator": 0,
+            "denominator": 1
+          }
+        },
+        {
+          "value": "3 1/5",
+          "fraction": {
+            "whole": 3,
+            "numerator": 1,
+            "denominator": 5
+          }
+        },
+        {
+          "value": "3",
+          "fraction": {
+            "whole": 3,
+            "numerator": 0,
+            "denominator": 1
+          }
+        },
+        {
+          "value": "2",
+          "fraction": {
+            "whole": 2,
+            "numerator": 0,
+            "denominator": 1
+          }
+        }
+      ],
+      "answer": "3",
+      "explanation": "15 ÷ 5 = 3 でわりきれるので、3です。"
+    },
+    {
+      "id": "frac-g4-conv-i2int-18-6",
+      "subject": "fractions",
+      "mode": "quiz",
+      "grade": 4,
+      "questionType": "convert",
+      "prompt": "この仮分数を、整数になおそう。",
+      "visual": {
+        "kind": "single",
+        "fraction": {
+          "numerator": 18,
+          "denominator": 6
+        }
+      },
+      "choices": [
+        {
+          "value": "4",
+          "fraction": {
+            "whole": 4,
+            "numerator": 0,
+            "denominator": 1
+          }
+        },
+        {
+          "value": "3",
+          "fraction": {
+            "whole": 3,
+            "numerator": 0,
+            "denominator": 1
+          }
+        },
+        {
+          "value": "3 1/6",
+          "fraction": {
+            "whole": 3,
+            "numerator": 1,
+            "denominator": 6
+          }
+        },
+        {
+          "value": "2",
+          "fraction": {
+            "whole": 2,
+            "numerator": 0,
+            "denominator": 1
+          }
+        }
+      ],
+      "answer": "3",
+      "explanation": "18 ÷ 6 = 3 でわりきれるので、3です。"
+    },
+    {
+      "id": "frac-g4-conv-i2int-24-8",
+      "subject": "fractions",
+      "mode": "quiz",
+      "grade": 4,
+      "questionType": "convert",
+      "prompt": "この仮分数を、整数になおそう。",
+      "visual": {
+        "kind": "single",
+        "fraction": {
+          "numerator": 24,
+          "denominator": 8
+        }
+      },
+      "choices": [
+        {
+          "value": "4",
+          "fraction": {
+            "whole": 4,
+            "numerator": 0,
+            "denominator": 1
+          }
+        },
+        {
+          "value": "2",
+          "fraction": {
+            "whole": 2,
+            "numerator": 0,
+            "denominator": 1
+          }
+        },
+        {
+          "value": "3 1/8",
+          "fraction": {
+            "whole": 3,
+            "numerator": 1,
+            "denominator": 8
+          }
+        },
+        {
+          "value": "3",
+          "fraction": {
+            "whole": 3,
+            "numerator": 0,
+            "denominator": 1
+          }
+        }
+      ],
+      "answer": "3",
+      "explanation": "24 ÷ 8 = 3 でわりきれるので、3です。"
+    },
+    {
+      "id": "frac-g4-cmp-1",
+      "subject": "fractions",
+      "mode": "quiz",
+      "grade": 4,
+      "questionType": "compare",
+      "prompt": "□にはいる記号（<、=、>）をえらぼう。",
+      "visual": {
+        "kind": "compare",
+        "left": {
+          "numerator": 5,
+          "denominator": 3
+        },
+        "right": {
+          "whole": 1,
+          "numerator": 1,
+          "denominator": 3
+        }
+      },
+      "choices": [
+        {
+          "value": "<",
+          "label": "<"
+        },
+        {
+          "value": "=",
+          "label": "="
+        },
+        {
+          "value": ">",
+          "label": ">"
+        }
+      ],
+      "answer": ">",
+      "explanation": "仮分数や帯分数にそろえてくらべると、3分の5 > 1と3分の1 です。"
+    },
+    {
+      "id": "frac-g4-cmp-2",
+      "subject": "fractions",
+      "mode": "quiz",
+      "grade": 4,
+      "questionType": "compare",
+      "prompt": "□にはいる記号（<、=、>）をえらぼう。",
+      "visual": {
+        "kind": "compare",
+        "left": {
+          "numerator": 7,
+          "denominator": 4
+        },
+        "right": {
+          "whole": 1,
+          "numerator": 3,
+          "denominator": 4
+        }
+      },
+      "choices": [
+        {
+          "value": "<",
+          "label": "<"
+        },
+        {
+          "value": "=",
+          "label": "="
+        },
+        {
+          "value": ">",
+          "label": ">"
+        }
+      ],
+      "answer": "=",
+      "explanation": "どちらも同じ大きさなので = です。"
+    },
+    {
+      "id": "frac-g4-cmp-3",
+      "subject": "fractions",
+      "mode": "quiz",
+      "grade": 4,
+      "questionType": "compare",
+      "prompt": "□にはいる記号（<、=、>）をえらぼう。",
+      "visual": {
+        "kind": "compare",
+        "left": {
+          "numerator": 9,
+          "denominator": 4
+        },
+        "right": {
+          "whole": 2,
+          "numerator": 1,
+          "denominator": 4
+        }
+      },
+      "choices": [
+        {
+          "value": "<",
+          "label": "<"
+        },
+        {
+          "value": "=",
+          "label": "="
+        },
+        {
+          "value": ">",
+          "label": ">"
+        }
+      ],
+      "answer": "=",
+      "explanation": "どちらも同じ大きさなので = です。"
+    },
+    {
+      "id": "frac-g4-cmp-4",
+      "subject": "fractions",
+      "mode": "quiz",
+      "grade": 4,
+      "questionType": "compare",
+      "prompt": "□にはいる記号（<、=、>）をえらぼう。",
+      "visual": {
+        "kind": "compare",
+        "left": {
+          "numerator": 11,
+          "denominator": 5
+        },
+        "right": {
+          "whole": 2,
+          "numerator": 3,
+          "denominator": 5
+        }
+      },
+      "choices": [
+        {
+          "value": "<",
+          "label": "<"
+        },
+        {
+          "value": "=",
+          "label": "="
+        },
+        {
+          "value": ">",
+          "label": ">"
+        }
+      ],
+      "answer": "<",
+      "explanation": "仮分数や帯分数にそろえてくらべると、5分の11 < 2と5分の3 です。"
+    },
+    {
+      "id": "frac-g4-cmp-5",
+      "subject": "fractions",
+      "mode": "quiz",
+      "grade": 4,
+      "questionType": "compare",
+      "prompt": "□にはいる記号（<、=、>）をえらぼう。",
+      "visual": {
+        "kind": "compare",
+        "left": {
+          "whole": 1,
+          "numerator": 2,
+          "denominator": 5
+        },
+        "right": {
+          "numerator": 8,
+          "denominator": 5
+        }
+      },
+      "choices": [
+        {
+          "value": "<",
+          "label": "<"
+        },
+        {
+          "value": "=",
+          "label": "="
+        },
+        {
+          "value": ">",
+          "label": ">"
+        }
+      ],
+      "answer": "<",
+      "explanation": "仮分数や帯分数にそろえてくらべると、1と5分の2 < 5分の8 です。"
+    },
+    {
+      "id": "frac-g4-cmp-6",
+      "subject": "fractions",
+      "mode": "quiz",
+      "grade": 4,
+      "questionType": "compare",
+      "prompt": "□にはいる記号（<、=、>）をえらぼう。",
+      "visual": {
+        "kind": "compare",
+        "left": {
+          "whole": 2,
+          "numerator": 3,
+          "denominator": 4
+        },
+        "right": {
+          "numerator": 10,
+          "denominator": 4
+        }
+      },
+      "choices": [
+        {
+          "value": "<",
+          "label": "<"
+        },
+        {
+          "value": "=",
+          "label": "="
+        },
+        {
+          "value": ">",
+          "label": ">"
+        }
+      ],
+      "answer": ">",
+      "explanation": "仮分数や帯分数にそろえてくらべると、2と4分の3 > 4分の10 です。"
+    },
+    {
+      "id": "frac-g4-cmp-7",
+      "subject": "fractions",
+      "mode": "quiz",
+      "grade": 4,
+      "questionType": "compare",
+      "prompt": "□にはいる記号（<、=、>）をえらぼう。",
+      "visual": {
+        "kind": "compare",
+        "left": {
+          "numerator": 8,
+          "denominator": 4
+        },
+        "right": {
+          "whole": 2,
+          "numerator": 0,
+          "denominator": 1
+        }
+      },
+      "choices": [
+        {
+          "value": "<",
+          "label": "<"
+        },
+        {
+          "value": "=",
+          "label": "="
+        },
+        {
+          "value": ">",
+          "label": ">"
+        }
+      ],
+      "answer": "=",
+      "explanation": "どちらも同じ大きさなので = です。"
+    },
+    {
+      "id": "frac-g4-cmp-8",
+      "subject": "fractions",
+      "mode": "quiz",
+      "grade": 4,
+      "questionType": "compare",
+      "prompt": "□にはいる記号（<、=、>）をえらぼう。",
+      "visual": {
+        "kind": "compare",
+        "left": {
+          "whole": 3,
+          "numerator": 0,
+          "denominator": 1
+        },
+        "right": {
+          "numerator": 14,
+          "denominator": 5
+        }
+      },
+      "choices": [
+        {
+          "value": "<",
+          "label": "<"
+        },
+        {
+          "value": "=",
+          "label": "="
+        },
+        {
+          "value": ">",
+          "label": ">"
+        }
+      ],
+      "answer": ">",
+      "explanation": "仮分数や帯分数にそろえてくらべると、3 > 5分の14 です。"
+    },
+    {
+      "id": "frac-g4-cmp-9",
+      "subject": "fractions",
+      "mode": "quiz",
+      "grade": 4,
+      "questionType": "compare",
+      "prompt": "□にはいる記号（<、=、>）をえらぼう。",
+      "visual": {
+        "kind": "compare",
+        "left": {
+          "numerator": 13,
+          "denominator": 6
+        },
+        "right": {
+          "whole": 2,
+          "numerator": 1,
+          "denominator": 6
+        }
+      },
+      "choices": [
+        {
+          "value": "<",
+          "label": "<"
+        },
+        {
+          "value": "=",
+          "label": "="
+        },
+        {
+          "value": ">",
+          "label": ">"
+        }
+      ],
+      "answer": "=",
+      "explanation": "どちらも同じ大きさなので = です。"
+    },
+    {
+      "id": "frac-g4-cmp-10",
+      "subject": "fractions",
+      "mode": "quiz",
+      "grade": 4,
+      "questionType": "compare",
+      "prompt": "□にはいる記号（<、=、>）をえらぼう。",
+      "visual": {
+        "kind": "compare",
+        "left": {
+          "whole": 1,
+          "numerator": 5,
+          "denominator": 6
+        },
+        "right": {
+          "numerator": 12,
+          "denominator": 6
+        }
+      },
+      "choices": [
+        {
+          "value": "<",
+          "label": "<"
+        },
+        {
+          "value": "=",
+          "label": "="
+        },
+        {
+          "value": ">",
+          "label": ">"
+        }
+      ],
+      "answer": "<",
+      "explanation": "仮分数や帯分数にそろえてくらべると、1と6分の5 < 6分の12 です。"
+    },
+    {
+      "id": "frac-g4-cmp-11",
+      "subject": "fractions",
+      "mode": "quiz",
+      "grade": 4,
+      "questionType": "compare",
+      "prompt": "□にはいる記号（<、=、>）をえらぼう。",
+      "visual": {
+        "kind": "compare",
+        "left": {
+          "numerator": 17,
+          "denominator": 7
+        },
+        "right": {
+          "whole": 2,
+          "numerator": 2,
+          "denominator": 7
+        }
+      },
+      "choices": [
+        {
+          "value": "<",
+          "label": "<"
+        },
+        {
+          "value": "=",
+          "label": "="
+        },
+        {
+          "value": ">",
+          "label": ">"
+        }
+      ],
+      "answer": ">",
+      "explanation": "仮分数や帯分数にそろえてくらべると、7分の17 > 2と7分の2 です。"
+    },
+    {
+      "id": "frac-g4-cmp-12",
+      "subject": "fractions",
+      "mode": "quiz",
+      "grade": 4,
+      "questionType": "compare",
+      "prompt": "□にはいる記号（<、=、>）をえらぼう。",
+      "visual": {
+        "kind": "compare",
+        "left": {
+          "numerator": 15,
+          "denominator": 8
+        },
+        "right": {
+          "whole": 2,
+          "numerator": 0,
+          "denominator": 1
+        }
+      },
+      "choices": [
+        {
+          "value": "<",
+          "label": "<"
+        },
+        {
+          "value": "=",
+          "label": "="
+        },
+        {
+          "value": ">",
+          "label": ">"
+        }
+      ],
+      "answer": "<",
+      "explanation": "仮分数や帯分数にそろえてくらべると、8分の15 < 2 です。"
+    },
+    {
+      "id": "frac-g4-arith-1",
+      "subject": "fractions",
+      "mode": "quiz",
+      "grade": 4,
+      "questionType": "arithmetic",
+      "prompt": "計算の答えをえらぼう。",
+      "visual": {
+        "kind": "expression",
+        "left": {
+          "numerator": 2,
+          "denominator": 3
+        },
+        "operator": "+",
+        "right": {
+          "numerator": 2,
+          "denominator": 3
+        }
+      },
+      "choices": [
+        {
+          "value": "1 1/4",
+          "fraction": {
+            "whole": 1,
+            "numerator": 1,
+            "denominator": 4
+          }
+        },
+        {
+          "value": "1 2/3",
+          "fraction": {
+            "whole": 1,
+            "numerator": 2,
+            "denominator": 3
+          }
+        },
+        {
+          "value": "1 1/3",
+          "fraction": {
+            "whole": 1,
+            "numerator": 1,
+            "denominator": 3
+          }
+        },
+        {
+          "value": "2 1/3",
+          "fraction": {
+            "whole": 2,
+            "numerator": 1,
+            "denominator": 3
+          }
+        }
+      ],
+      "answer": "1 1/3",
+      "explanation": "仮分数になおして計算すると3分の4になり、1と3分の1です。"
+    },
+    {
+      "id": "frac-g4-arith-2",
+      "subject": "fractions",
+      "mode": "quiz",
+      "grade": 4,
+      "questionType": "arithmetic",
+      "prompt": "計算の答えをえらぼう。",
+      "visual": {
+        "kind": "expression",
+        "left": {
+          "numerator": 3,
+          "denominator": 4
+        },
+        "operator": "+",
+        "right": {
+          "numerator": 3,
+          "denominator": 4
+        }
+      },
+      "choices": [
+        {
+          "value": "1 2/4",
+          "fraction": {
+            "whole": 1,
+            "numerator": 2,
+            "denominator": 4
+          }
+        },
+        {
+          "value": "1 1/4",
+          "fraction": {
+            "whole": 1,
+            "numerator": 1,
+            "denominator": 4
+          }
+        },
+        {
+          "value": "2 2/4",
+          "fraction": {
+            "whole": 2,
+            "numerator": 2,
+            "denominator": 4
+          }
+        },
+        {
+          "value": "1 3/4",
+          "fraction": {
+            "whole": 1,
+            "numerator": 3,
+            "denominator": 4
+          }
+        }
+      ],
+      "answer": "1 2/4",
+      "explanation": "仮分数になおして計算すると4分の6になり、1と4分の2です。"
+    },
+    {
+      "id": "frac-g4-arith-3",
+      "subject": "fractions",
+      "mode": "quiz",
+      "grade": 4,
+      "questionType": "arithmetic",
+      "prompt": "計算の答えをえらぼう。",
+      "visual": {
+        "kind": "expression",
+        "left": {
+          "numerator": 3,
+          "denominator": 5
+        },
+        "operator": "+",
+        "right": {
+          "numerator": 4,
+          "denominator": 5
+        }
+      },
+      "choices": [
+        {
+          "value": "1 1/5",
+          "fraction": {
+            "whole": 1,
+            "numerator": 1,
+            "denominator": 5
+          }
+        },
+        {
+          "value": "1 2/5",
+          "fraction": {
+            "whole": 1,
+            "numerator": 2,
+            "denominator": 5
+          }
+        },
+        {
+          "value": "2 2/5",
+          "fraction": {
+            "whole": 2,
+            "numerator": 2,
+            "denominator": 5
+          }
+        },
+        {
+          "value": "1 3/5",
+          "fraction": {
+            "whole": 1,
+            "numerator": 3,
+            "denominator": 5
+          }
+        }
+      ],
+      "answer": "1 2/5",
+      "explanation": "仮分数になおして計算すると5分の7になり、1と5分の2です。"
+    },
+    {
+      "id": "frac-g4-arith-4",
+      "subject": "fractions",
+      "mode": "quiz",
+      "grade": 4,
+      "questionType": "arithmetic",
+      "prompt": "計算の答えをえらぼう。",
+      "visual": {
+        "kind": "expression",
+        "left": {
+          "numerator": 4,
+          "denominator": 5
+        },
+        "operator": "+",
+        "right": {
+          "numerator": 3,
+          "denominator": 5
+        }
+      },
+      "choices": [
+        {
+          "value": "1 1/5",
+          "fraction": {
+            "whole": 1,
+            "numerator": 1,
+            "denominator": 5
+          }
+        },
+        {
+          "value": "1 2/5",
+          "fraction": {
+            "whole": 1,
+            "numerator": 2,
+            "denominator": 5
+          }
+        },
+        {
+          "value": "1 3/5",
+          "fraction": {
+            "whole": 1,
+            "numerator": 3,
+            "denominator": 5
+          }
+        },
+        {
+          "value": "2 2/5",
+          "fraction": {
+            "whole": 2,
+            "numerator": 2,
+            "denominator": 5
+          }
+        }
+      ],
+      "answer": "1 2/5",
+      "explanation": "仮分数になおして計算すると5分の7になり、1と5分の2です。"
+    },
+    {
+      "id": "frac-g4-arith-5",
+      "subject": "fractions",
+      "mode": "quiz",
+      "grade": 4,
+      "questionType": "arithmetic",
+      "prompt": "計算の答えをえらぼう。",
+      "visual": {
+        "kind": "expression",
+        "left": {
+          "numerator": 5,
+          "denominator": 6
+        },
+        "operator": "+",
+        "right": {
+          "numerator": 4,
+          "denominator": 6
+        }
+      },
+      "choices": [
+        {
+          "value": "1 2/6",
+          "fraction": {
+            "whole": 1,
+            "numerator": 2,
+            "denominator": 6
+          }
+        },
+        {
+          "value": "1 4/6",
+          "fraction": {
+            "whole": 1,
+            "numerator": 4,
+            "denominator": 6
+          }
+        },
+        {
+          "value": "1 3/6",
+          "fraction": {
+            "whole": 1,
+            "numerator": 3,
+            "denominator": 6
+          }
+        },
+        {
+          "value": "2 3/6",
+          "fraction": {
+            "whole": 2,
+            "numerator": 3,
+            "denominator": 6
+          }
+        }
+      ],
+      "answer": "1 3/6",
+      "explanation": "仮分数になおして計算すると6分の9になり、1と6分の3です。"
+    },
+    {
+      "id": "frac-g4-arith-6",
+      "subject": "fractions",
+      "mode": "quiz",
+      "grade": 4,
+      "questionType": "arithmetic",
+      "prompt": "計算の答えをえらぼう。",
+      "visual": {
+        "kind": "expression",
+        "left": {
+          "numerator": 4,
+          "denominator": 7
+        },
+        "operator": "+",
+        "right": {
+          "numerator": 5,
+          "denominator": 7
+        }
+      },
+      "choices": [
+        {
+          "value": "1 1/7",
+          "fraction": {
+            "whole": 1,
+            "numerator": 1,
+            "denominator": 7
+          }
+        },
+        {
+          "value": "1 3/7",
+          "fraction": {
+            "whole": 1,
+            "numerator": 3,
+            "denominator": 7
+          }
+        },
+        {
+          "value": "1 2/7",
+          "fraction": {
+            "whole": 1,
+            "numerator": 2,
+            "denominator": 7
+          }
+        },
+        {
+          "value": "2 2/7",
+          "fraction": {
+            "whole": 2,
+            "numerator": 2,
+            "denominator": 7
+          }
+        }
+      ],
+      "answer": "1 2/7",
+      "explanation": "仮分数になおして計算すると7分の9になり、1と7分の2です。"
+    },
+    {
+      "id": "frac-g4-arith-7",
+      "subject": "fractions",
+      "mode": "quiz",
+      "grade": 4,
+      "questionType": "arithmetic",
+      "prompt": "計算の答えをえらぼう。",
+      "visual": {
+        "kind": "expression",
+        "left": {
+          "numerator": 5,
+          "denominator": 8
+        },
+        "operator": "+",
+        "right": {
+          "numerator": 6,
+          "denominator": 8
+        }
+      },
+      "choices": [
+        {
+          "value": "1 3/8",
+          "fraction": {
+            "whole": 1,
+            "numerator": 3,
+            "denominator": 8
+          }
+        },
+        {
+          "value": "1 2/8",
+          "fraction": {
+            "whole": 1,
+            "numerator": 2,
+            "denominator": 8
+          }
+        },
+        {
+          "value": "1 4/8",
+          "fraction": {
+            "whole": 1,
+            "numerator": 4,
+            "denominator": 8
+          }
+        },
+        {
+          "value": "2 3/8",
+          "fraction": {
+            "whole": 2,
+            "numerator": 3,
+            "denominator": 8
+          }
+        }
+      ],
+      "answer": "1 3/8",
+      "explanation": "仮分数になおして計算すると8分の11になり、1と8分の3です。"
+    },
+    {
+      "id": "frac-g4-arith-8",
+      "subject": "fractions",
+      "mode": "quiz",
+      "grade": 4,
+      "questionType": "arithmetic",
+      "prompt": "計算の答えをえらぼう。",
+      "visual": {
+        "kind": "expression",
+        "left": {
+          "whole": 1,
+          "numerator": 2,
+          "denominator": 5
+        },
+        "operator": "+",
+        "right": {
+          "numerator": 4,
+          "denominator": 5
+        }
+      },
+      "choices": [
+        {
+          "value": "3 1/5",
+          "fraction": {
+            "whole": 3,
+            "numerator": 1,
+            "denominator": 5
+          }
+        },
+        {
+          "value": "2 1/5",
+          "fraction": {
+            "whole": 2,
+            "numerator": 1,
+            "denominator": 5
+          }
+        },
+        {
+          "value": "2 2/5",
+          "fraction": {
+            "whole": 2,
+            "numerator": 2,
+            "denominator": 5
+          }
+        },
+        {
+          "value": "2 4/5",
+          "fraction": {
+            "whole": 2,
+            "numerator": 4,
+            "denominator": 5
+          }
+        }
+      ],
+      "answer": "2 1/5",
+      "explanation": "仮分数になおして計算すると5分の11になり、2と5分の1です。"
+    },
+    {
+      "id": "frac-g4-arith-9",
+      "subject": "fractions",
+      "mode": "quiz",
+      "grade": 4,
+      "questionType": "arithmetic",
+      "prompt": "計算の答えをえらぼう。",
+      "visual": {
+        "kind": "expression",
+        "left": {
+          "whole": 1,
+          "numerator": 3,
+          "denominator": 4
+        },
+        "operator": "+",
+        "right": {
+          "whole": 1,
+          "numerator": 3,
+          "denominator": 4
+        }
+      },
+      "choices": [
+        {
+          "value": "3 3/4",
+          "fraction": {
+            "whole": 3,
+            "numerator": 3,
+            "denominator": 4
+          }
+        },
+        {
+          "value": "3 2/4",
+          "fraction": {
+            "whole": 3,
+            "numerator": 2,
+            "denominator": 4
+          }
+        },
+        {
+          "value": "4 2/4",
+          "fraction": {
+            "whole": 4,
+            "numerator": 2,
+            "denominator": 4
+          }
+        },
+        {
+          "value": "3 1/4",
+          "fraction": {
+            "whole": 3,
+            "numerator": 1,
+            "denominator": 4
+          }
+        }
+      ],
+      "answer": "3 2/4",
+      "explanation": "仮分数になおして計算すると4分の14になり、3と4分の2です。"
+    },
+    {
+      "id": "frac-g4-arith-10",
+      "subject": "fractions",
+      "mode": "quiz",
+      "grade": 4,
+      "questionType": "arithmetic",
+      "prompt": "計算の答えをえらぼう。",
+      "visual": {
+        "kind": "expression",
+        "left": {
+          "whole": 1,
+          "numerator": 4,
+          "denominator": 7
+        },
+        "operator": "+",
+        "right": {
+          "whole": 2,
+          "numerator": 5,
+          "denominator": 7
+        }
+      },
+      "choices": [
+        {
+          "value": "5 2/7",
+          "fraction": {
+            "whole": 5,
+            "numerator": 2,
+            "denominator": 7
+          }
+        },
+        {
+          "value": "4 2/7",
+          "fraction": {
+            "whole": 4,
+            "numerator": 2,
+            "denominator": 7
+          }
+        },
+        {
+          "value": "4 1/7",
+          "fraction": {
+            "whole": 4,
+            "numerator": 1,
+            "denominator": 7
+          }
+        },
+        {
+          "value": "4 3/7",
+          "fraction": {
+            "whole": 4,
+            "numerator": 3,
+            "denominator": 7
+          }
+        }
+      ],
+      "answer": "4 2/7",
+      "explanation": "仮分数になおして計算すると7分の30になり、4と7分の2です。"
+    },
+    {
+      "id": "frac-g4-arith-11",
+      "subject": "fractions",
+      "mode": "quiz",
+      "grade": 4,
+      "questionType": "arithmetic",
+      "prompt": "計算の答えをえらぼう。",
+      "visual": {
+        "kind": "expression",
+        "left": {
+          "whole": 1,
+          "numerator": 0,
+          "denominator": 1
+        },
+        "operator": "-",
+        "right": {
+          "numerator": 2,
+          "denominator": 5
+        }
+      },
+      "choices": [
+        {
+          "value": "2/5",
+          "fraction": {
+            "numerator": 2,
+            "denominator": 5
+          }
+        },
+        {
+          "value": "3/5",
+          "fraction": {
+            "numerator": 3,
+            "denominator": 5
+          }
+        },
+        {
+          "value": "1 3/5",
+          "fraction": {
+            "whole": 1,
+            "numerator": 3,
+            "denominator": 5
+          }
+        },
+        {
+          "value": "4/5",
+          "fraction": {
+            "numerator": 4,
+            "denominator": 5
+          }
+        }
+      ],
+      "answer": "3/5",
+      "explanation": "仮分数になおして計算すると5分の3になり、5分の3です。"
+    },
+    {
+      "id": "frac-g4-arith-12",
+      "subject": "fractions",
+      "mode": "quiz",
+      "grade": 4,
+      "questionType": "arithmetic",
+      "prompt": "計算の答えをえらぼう。",
+      "visual": {
+        "kind": "expression",
+        "left": {
+          "whole": 1,
+          "numerator": 0,
+          "denominator": 1
+        },
+        "operator": "-",
+        "right": {
+          "numerator": 3,
+          "denominator": 7
+        }
+      },
+      "choices": [
+        {
+          "value": "4/7",
+          "fraction": {
+            "numerator": 4,
+            "denominator": 7
+          }
+        },
+        {
+          "value": "1 4/7",
+          "fraction": {
+            "whole": 1,
+            "numerator": 4,
+            "denominator": 7
+          }
+        },
+        {
+          "value": "3/7",
+          "fraction": {
+            "numerator": 3,
+            "denominator": 7
+          }
+        },
+        {
+          "value": "5/7",
+          "fraction": {
+            "numerator": 5,
+            "denominator": 7
+          }
+        }
+      ],
+      "answer": "4/7",
+      "explanation": "仮分数になおして計算すると7分の4になり、7分の4です。"
+    },
+    {
+      "id": "frac-g4-arith-13",
+      "subject": "fractions",
+      "mode": "quiz",
+      "grade": 4,
+      "questionType": "arithmetic",
+      "prompt": "計算の答えをえらぼう。",
+      "visual": {
+        "kind": "expression",
+        "left": {
+          "whole": 2,
+          "numerator": 0,
+          "denominator": 1
+        },
+        "operator": "-",
+        "right": {
+          "numerator": 3,
+          "denominator": 4
+        }
+      },
+      "choices": [
+        {
+          "value": "1 2/4",
+          "fraction": {
+            "whole": 1,
+            "numerator": 2,
+            "denominator": 4
+          }
+        },
+        {
+          "value": "1 3/4",
+          "fraction": {
+            "whole": 1,
+            "numerator": 3,
+            "denominator": 4
+          }
+        },
+        {
+          "value": "1 1/4",
+          "fraction": {
+            "whole": 1,
+            "numerator": 1,
+            "denominator": 4
+          }
+        },
+        {
+          "value": "2 1/4",
+          "fraction": {
+            "whole": 2,
+            "numerator": 1,
+            "denominator": 4
+          }
+        }
+      ],
+      "answer": "1 1/4",
+      "explanation": "仮分数になおして計算すると4分の5になり、1と4分の1です。"
+    },
+    {
+      "id": "frac-g4-arith-14",
+      "subject": "fractions",
+      "mode": "quiz",
+      "grade": 4,
+      "questionType": "arithmetic",
+      "prompt": "計算の答えをえらぼう。",
+      "visual": {
+        "kind": "expression",
+        "left": {
+          "whole": 1,
+          "numerator": 1,
+          "denominator": 4
+        },
+        "operator": "-",
+        "right": {
+          "numerator": 3,
+          "denominator": 4
+        }
+      },
+      "choices": [
+        {
+          "value": "1/4",
+          "fraction": {
+            "numerator": 1,
+            "denominator": 4
+          }
+        },
+        {
+          "value": "2/4",
+          "fraction": {
+            "numerator": 2,
+            "denominator": 4
+          }
+        },
+        {
+          "value": "3/4",
+          "fraction": {
+            "numerator": 3,
+            "denominator": 4
+          }
+        },
+        {
+          "value": "1 2/4",
+          "fraction": {
+            "whole": 1,
+            "numerator": 2,
+            "denominator": 4
+          }
+        }
+      ],
+      "answer": "2/4",
+      "explanation": "仮分数になおして計算すると4分の2になり、4分の2です。"
+    },
+    {
+      "id": "frac-g4-arith-15",
+      "subject": "fractions",
+      "mode": "quiz",
+      "grade": 4,
+      "questionType": "arithmetic",
+      "prompt": "計算の答えをえらぼう。",
+      "visual": {
+        "kind": "expression",
+        "left": {
+          "whole": 1,
+          "numerator": 1,
+          "denominator": 5
+        },
+        "operator": "-",
+        "right": {
+          "numerator": 3,
+          "denominator": 5
+        }
+      },
+      "choices": [
+        {
+          "value": "1 3/5",
+          "fraction": {
+            "whole": 1,
+            "numerator": 3,
+            "denominator": 5
+          }
+        },
+        {
+          "value": "2/5",
+          "fraction": {
+            "numerator": 2,
+            "denominator": 5
+          }
+        },
+        {
+          "value": "4/5",
+          "fraction": {
+            "numerator": 4,
+            "denominator": 5
+          }
+        },
+        {
+          "value": "3/5",
+          "fraction": {
+            "numerator": 3,
+            "denominator": 5
+          }
+        }
+      ],
+      "answer": "3/5",
+      "explanation": "仮分数になおして計算すると5分の3になり、5分の3です。"
+    },
+    {
+      "id": "frac-g4-arith-16",
+      "subject": "fractions",
+      "mode": "quiz",
+      "grade": 4,
+      "questionType": "arithmetic",
+      "prompt": "計算の答えをえらぼう。",
+      "visual": {
+        "kind": "expression",
+        "left": {
+          "whole": 2,
+          "numerator": 2,
+          "denominator": 5
+        },
+        "operator": "-",
+        "right": {
+          "numerator": 4,
+          "denominator": 5
+        }
+      },
+      "choices": [
+        {
+          "value": "1 4/5",
+          "fraction": {
+            "whole": 1,
+            "numerator": 4,
+            "denominator": 5
+          }
+        },
+        {
+          "value": "1 2/5",
+          "fraction": {
+            "whole": 1,
+            "numerator": 2,
+            "denominator": 5
+          }
+        },
+        {
+          "value": "2 3/5",
+          "fraction": {
+            "whole": 2,
+            "numerator": 3,
+            "denominator": 5
+          }
+        },
+        {
+          "value": "1 3/5",
+          "fraction": {
+            "whole": 1,
+            "numerator": 3,
+            "denominator": 5
+          }
+        }
+      ],
+      "answer": "1 3/5",
+      "explanation": "仮分数になおして計算すると5分の8になり、1と5分の3です。"
+    },
+    {
+      "id": "frac-g4-arith-17",
+      "subject": "fractions",
+      "mode": "quiz",
+      "grade": 4,
+      "questionType": "arithmetic",
+      "prompt": "計算の答えをえらぼう。",
+      "visual": {
+        "kind": "expression",
+        "left": {
+          "whole": 2,
+          "numerator": 1,
+          "denominator": 6
+        },
+        "operator": "-",
+        "right": {
+          "numerator": 5,
+          "denominator": 6
+        }
+      },
+      "choices": [
+        {
+          "value": "1 3/6",
+          "fraction": {
+            "whole": 1,
+            "numerator": 3,
+            "denominator": 6
+          }
+        },
+        {
+          "value": "1 1/6",
+          "fraction": {
+            "whole": 1,
+            "numerator": 1,
+            "denominator": 6
+          }
+        },
+        {
+          "value": "1 2/6",
+          "fraction": {
+            "whole": 1,
+            "numerator": 2,
+            "denominator": 6
+          }
+        },
+        {
+          "value": "2 2/6",
+          "fraction": {
+            "whole": 2,
+            "numerator": 2,
+            "denominator": 6
+          }
+        }
+      ],
+      "answer": "1 2/6",
+      "explanation": "仮分数になおして計算すると6分の8になり、1と6分の2です。"
+    },
+    {
+      "id": "frac-g4-arith-18",
+      "subject": "fractions",
+      "mode": "quiz",
+      "grade": 4,
+      "questionType": "arithmetic",
+      "prompt": "計算の答えをえらぼう。",
+      "visual": {
+        "kind": "expression",
+        "left": {
+          "whole": 3,
+          "numerator": 2,
+          "denominator": 7
+        },
+        "operator": "-",
+        "right": {
+          "whole": 1,
+          "numerator": 5,
+          "denominator": 7
+        }
+      },
+      "choices": [
+        {
+          "value": "1 5/7",
+          "fraction": {
+            "whole": 1,
+            "numerator": 5,
+            "denominator": 7
+          }
+        },
+        {
+          "value": "1 4/7",
+          "fraction": {
+            "whole": 1,
+            "numerator": 4,
+            "denominator": 7
+          }
+        },
+        {
+          "value": "2 4/7",
+          "fraction": {
+            "whole": 2,
+            "numerator": 4,
+            "denominator": 7
+          }
+        },
+        {
+          "value": "1 3/7",
+          "fraction": {
+            "whole": 1,
+            "numerator": 3,
+            "denominator": 7
+          }
+        }
+      ],
+      "answer": "1 4/7",
+      "explanation": "仮分数になおして計算すると7分の11になり、1と7分の4です。"
+    },
+    {
+      "id": "frac-g4-arith-19",
+      "subject": "fractions",
+      "mode": "quiz",
+      "grade": 4,
+      "questionType": "arithmetic",
+      "prompt": "計算の答えをえらぼう。",
+      "visual": {
+        "kind": "expression",
+        "left": {
+          "whole": 2,
+          "numerator": 3,
+          "denominator": 8
+        },
+        "operator": "-",
+        "right": {
+          "whole": 1,
+          "numerator": 7,
+          "denominator": 8
+        }
+      },
+      "choices": [
+        {
+          "value": "4/8",
+          "fraction": {
+            "numerator": 4,
+            "denominator": 8
+          }
+        },
+        {
+          "value": "3/8",
+          "fraction": {
+            "numerator": 3,
+            "denominator": 8
+          }
+        },
+        {
+          "value": "5/8",
+          "fraction": {
+            "numerator": 5,
+            "denominator": 8
+          }
+        },
+        {
+          "value": "1 4/8",
+          "fraction": {
+            "whole": 1,
+            "numerator": 4,
+            "denominator": 8
+          }
+        }
+      ],
+      "answer": "4/8",
+      "explanation": "仮分数になおして計算すると8分の4になり、8分の4です。"
+    },
+    {
+      "id": "frac-g4-arith-20",
+      "subject": "fractions",
+      "mode": "quiz",
+      "grade": 4,
+      "questionType": "arithmetic",
+      "prompt": "計算の答えをえらぼう。",
+      "visual": {
+        "kind": "expression",
+        "left": {
+          "whole": 2,
+          "numerator": 1,
+          "denominator": 3
+        },
+        "operator": "-",
+        "right": {
+          "whole": 1,
+          "numerator": 2,
+          "denominator": 3
+        }
+      },
+      "choices": [
+        {
+          "value": "2/3",
+          "fraction": {
+            "numerator": 2,
+            "denominator": 3
+          }
+        },
+        {
+          "value": "2/4",
+          "fraction": {
+            "numerator": 2,
+            "denominator": 4
+          }
+        },
+        {
+          "value": "1 2/3",
+          "fraction": {
+            "whole": 1,
+            "numerator": 2,
+            "denominator": 3
+          }
+        },
+        {
+          "value": "1/3",
+          "fraction": {
+            "numerator": 1,
+            "denominator": 3
+          }
+        }
+      ],
+      "answer": "2/3",
+      "explanation": "仮分数になおして計算すると3分の2になり、3分の2です。"
+    }
+  ]
+}

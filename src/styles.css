@@ -970,6 +970,56 @@ button.collection-cell { cursor: pointer; }
   .sequence-pad { min-height: 110px; }
 }
 
+/* Fraction Practice */
+.fraction-workspace { min-height: 0; display: grid; grid-template-columns: 1.1fr .9fr; gap: 22px; padding: 24px; }
+.fraction-question-card, .fraction-answer-card { min-height: 0; display: flex; flex-direction: column; gap: 18px; padding: 28px 30px; border: 1px solid #d9e2d7; border-radius: 22px; background: #fffefa; box-shadow: 0 12px 30px rgba(53, 77, 65, .08); }
+.fraction-prompt { margin: 0; font-size: clamp(22px, 2.2vw, 30px); line-height: 1.45; }
+.frac-visual-box { display: grid; place-items: center; padding: 20px 16px; border: 1px solid #dce6dd; border-radius: 18px; background: #f8fbf7; }
+.frac-diagram-svg { width: 100%; max-width: 460px; height: auto; display: block; }
+.frac-circle-svg { max-width: 340px; }
+.frac-math-row { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 16px; min-height: 108px; }
+.frac-op { color: #2d5c4a; font-size: 36px; font-weight: 800; line-height: 1; }
+.frac-blank-box { width: 52px; height: 52px; display: grid; place-items: center; border: 2px dashed #c89f54; border-radius: 12px; color: #8c5e18; background: #fff8e6; font-size: 28px; font-weight: 800; }
+
+.frac-text { display: inline-flex; align-items: center; gap: 6px; font-weight: 800; color: inherit; line-height: 1; }
+.frac-whole { font-size: 1.45em; line-height: 1; }
+.frac-stack { display: inline-flex; flex-direction: column; align-items: center; justify-content: center; min-width: 1.5em; }
+.frac-num, .frac-den { font-size: 1em; line-height: 1.15; padding: 0 4px; }
+.frac-bar { width: 100%; height: 2.5px; margin: 2px 0; border-radius: 99px; background: currentColor; }
+.frac-text-lg { font-size: 32px; color: #233b31; }
+.frac-text-lg .frac-bar { height: 3px; }
+
+.fraction-reveal { display: grid; gap: 8px; padding: 14px 18px; border: 1px solid #dfbd79; border-radius: 14px; color: #704e18; background: #fff6e0; }
+.fraction-reveal-answer { display: flex; align-items: center; gap: 10px; font-size: 18px; font-weight: 700; }
+.fraction-reveal-answer strong { font-size: 22px; color: #245744; }
+.fraction-reveal p, .fraction-solved p { margin: 0; font-size: 15px; line-height: 1.55; }
+.fraction-solved { display: grid; gap: 6px; padding: 14px 18px; border: 1px solid #96ccb1; border-radius: 14px; color: #1f5a43; background: #eaf7ef; }
+.fraction-solved strong { font-size: 19px; }
+.fraction-feedback { margin: 0; padding: 12px 16px; border-radius: 12px; color: #78551c; background: #fff5df; font-size: 16px; font-weight: 700; }
+
+.fraction-choices { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin: auto 0; }
+.fraction-choices-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.fraction-choice-btn { min-height: 112px; display: grid; place-items: center; padding: 14px 10px; border: 2px solid #c5d6cb; border-radius: 18px; color: #234739; background: #fbfdf9; cursor: pointer; font-size: 24px; font-weight: 800; touch-action: manipulation; }
+.fraction-choice-btn:hover:not(:disabled) { border-color: #3b7d65; background: #edf7f1; }
+.fraction-choice-btn:active:not(:disabled) { transform: translateY(1px); }
+.fraction-choice-btn.is-correct { border-color: #3b7d65 !important; color: #1d5740 !important; background: #e6f6ec !important; }
+.fraction-choice-btn.is-wrong { border-color: #e2a33c; background: #fff7e2; color: #78551c; }
+
+.fraction-actions { display: grid; gap: 10px; margin-top: auto; }
+.fraction-unknown-btn { min-height: 56px; border: 1px solid #dfbd79; border-radius: 15px; color: #78551c; background: #fff8e8; cursor: pointer; font-size: 17px; font-weight: 700; }
+.fraction-primary-btn { min-height: 58px; border: 0; border-radius: 15px; color: #fff; background: #3b7d65; box-shadow: 0 7px 16px rgba(44, 101, 78, .2); cursor: pointer; font-size: 19px; font-weight: 700; }
+
+@media (max-width: 999px) {
+  .fraction-workspace { grid-template-columns: minmax(0, 1fr); gap: 14px; padding: 14px 16px 24px; }
+  .fraction-question-card, .fraction-answer-card { padding: 18px; border-radius: 18px; gap: 12px; }
+  .fraction-prompt { font-size: 21px; }
+  .frac-visual-box { padding: 14px 12px; }
+  .frac-text-lg { font-size: 26px; }
+  .frac-op { font-size: 28px; }
+  .fraction-choices { gap: 10px; }
+  .fraction-choice-btn { min-height: 88px; font-size: 21px; }
+}
+
 /* Disabled controls use their own colours instead of fading (UI design
    standard): faded text drops below the 4.5:1 contrast the standard asks for.
    Empty kana cells keep their invisible style; sequence pads keep their

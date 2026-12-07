@@ -17,6 +17,8 @@ type Props = {
   onOpenMiniGames: () => void;
   unitQuestionCount: number;
   onStartUnits: () => void;
+  fractionQuestionCount: number;
+  onStartFractions: () => void;
   japanMapQuestionCount: number;
   onStartJapanMap: () => void;
 };
@@ -32,7 +34,7 @@ type Subject = {
   sub?: { label: string; onClick: () => void };
 };
 
-type TodayProgress = { reading: number; writing: number; units: number; japanMap: number };
+type TodayProgress = { reading: number; writing: number; units: number; fractions: number; japanMap: number };
 
 function countCompleted(sessions: { items: { status: string }[] }[]): number {
   return sessions.reduce(
@@ -41,13 +43,14 @@ function countCompleted(sessions: { items: { status: string }[] }[]): number {
   );
 }
 
-export function Home({ questionCount, readingQuestionCount, writingQuestionCount, contentError, onStartKanji, onOpenFreePractice, onOpenKanjiSettings, onOpenAchievements, onOpenMiniGames, unitQuestionCount, onStartUnits, japanMapQuestionCount, onStartJapanMap }: Props) {
+export function Home({ questionCount, readingQuestionCount, writingQuestionCount, contentError, onStartKanji, onOpenFreePractice, onOpenKanjiSettings, onOpenAchievements, onOpenMiniGames, unitQuestionCount, onStartUnits, fractionQuestionCount, onStartFractions, japanMapQuestionCount, onStartJapanMap }: Props) {
   const [grades, setGrades] = useState<SelectableGrade[] | null>(null);
   const gradeChosen = grades !== null && grades.length > 0;
   const canStart = questionCount > 0 && !contentError && gradeChosen;
   const canStartUnits = unitQuestionCount > 0 && !contentError && gradeChosen;
+  const canStartFractions = fractionQuestionCount > 0 && !contentError && gradeChosen;
   const canStartJapanMap = japanMapQuestionCount > 0 && !contentError && gradeChosen && (grades ?? []).includes(4);
-  const [today, setToday] = useState<TodayProgress>({ reading: 0, writing: 0, units: 0, japanMap: 0 });
+  const [today, setToday] = useState<TodayProgress>({ reading: 0, writing: 0, units: 0, fractions: 0, japanMap: 0 });
   const [pointsBalance, setPointsBalance] = useState<number | null>(null);
 
   useEffect(() => {
@@ -73,20 +76,22 @@ export function Home({ questionCount, readingQuestionCount, writingQuestionCount
     void Promise.all([
       studyStorage.listDailySessions(localDate, "kanji"),
       studyStorage.listDailySessions(localDate, "units"),
+      studyStorage.listDailySessions(localDate, "fractions"),
       studyStorage.listDailySessions(localDate, "japan-map"),
-    ]).then(([kanjiSessions, unitSessions, japanMapSessions]) => {
+    ]).then(([kanjiSessions, unitSessions, fractionSessions, japanMapSessions]) => {
       if (!active) return;
       setToday({
         reading: countCompleted(kanjiSessions.filter((session) => session.mode === "reading")),
         writing: countCompleted(kanjiSessions.filter((session) => session.mode === "writing")),
         units: countCompleted(unitSessions),
+        fractions: countCompleted(fractionSessions),
         japanMap: countCompleted(japanMapSessions),
       });
     }).catch(() => undefined);
     return () => { active = false; };
-  }, [readingQuestionCount, writingQuestionCount, unitQuestionCount, japanMapQuestionCount]);
+  }, [readingQuestionCount, writingQuestionCount, unitQuestionCount, fractionQuestionCount, japanMapQuestionCount]);
 
-  const todayTotal = today.reading + today.writing + today.units + today.japanMap;
+  const todayTotal = today.reading + today.writing + today.units + today.fractions + today.japanMap;
   const dailyMilestone = getDailyMilestone(todayTotal);
 
   const subjects: Subject[] = [
@@ -99,7 +104,10 @@ export function Home({ questionCount, readingQuestionCount, writingQuestionCount
       icon: "単", name: "単位", note: "準備中", ready: canStartUnits,
       hint: "長さ・重さ・かさ・時間・面積", start: onStartUnits,
     },
-    { icon: "分", name: "分数", note: "準備中", ready: false, hint: "" },
+    {
+      icon: "分", name: "分数", note: "3・4年生", ready: canStartFractions,
+      hint: "図・数直線・変換・計算", start: onStartFractions,
+    },
     { icon: "地", name: "日本地図", note: "4年生", ready: canStartJapanMap, hint: "場所・県名・地方・形", start: onStartJapanMap },
     { icon: "理", name: "理科", note: "準備中", ready: false, hint: "" },
   ];
@@ -125,6 +133,7 @@ export function Home({ questionCount, readingQuestionCount, writingQuestionCount
               <div><span>読み</span><strong>{today.reading}問</strong></div>
               <div><span>書き</span><strong>{today.writing}問</strong></div>
               {unitQuestionCount > 0 && <div><span>たんい</span><strong>{today.units}問</strong></div>}
+              {fractionQuestionCount > 0 && <div><span>分数</span><strong>{today.fractions}問</strong></div>}
               {japanMapQuestionCount > 0 && <div><span>地図</span><strong>{today.japanMap}問</strong></div>}
               {pointsBalance !== null && (
                 <button

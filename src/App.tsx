@@ -11,9 +11,11 @@ import {
 import { startNextDailyBatch, summarizeDailySession } from "./dailySession";
 import { japaneseCharDataLoader, preloadJapaneseCharData } from "./kanjiData";
 import { loadUnitQuestions, type UnitQuestion } from "./unitContent";
+import { loadFractionQuestions, type FractionQuestion } from "./fractionContent";
 import { loadJapanMapQuestions, type JapanMapQuestion } from "./japanMapContent";
 import type { UnitCategory } from "./units";
 import { UnitPractice } from "./UnitPractice";
+import { FractionPractice } from "./FractionPractice";
 import { JapanMapPractice } from "./JapanMapPractice";
 import { Achievements } from "./Achievements";
 import { Home } from "./Home";
@@ -38,7 +40,7 @@ import type { MiniGameId } from "./storage/schema";
 type QuizState = "loading" | "writing" | "guide" | "character-complete" | "word-complete" | "saving" | "save-error" | "error";
 
 function App() {
-  const [view, setView] = useState<"home" | "reading" | "writing" | "parent-gate" | "kanji-settings" | "free-practice" | "achievements" | "units" | "japan-map" | "kanji-mode" | "data-backup" | "mini-games" | "mini-games-preview">("home");
+  const [view, setView] = useState<"home" | "reading" | "writing" | "parent-gate" | "kanji-settings" | "free-practice" | "achievements" | "units" | "fractions" | "japan-map" | "kanji-mode" | "data-backup" | "mini-games" | "mini-games-preview">("home");
   const [parentUnlocked, setParentUnlocked] = useState(false);
   const [previewGameId, setPreviewGameId] = useState<MiniGameId | undefined>(undefined);
   // Each view is a new screen: start it at the top instead of keeping the
@@ -55,6 +57,7 @@ function App() {
   /** Restricts a units batch to one category, e.g. from がんばり記録. */
   const [unitCategory, setUnitCategory] = useState<UnitCategory | null>(null);
   const [unitQuestions, setUnitQuestions] = useState<UnitQuestion[]>([]);
+  const [fractionQuestions, setFractionQuestions] = useState<FractionQuestion[]>([]);
   const [japanMapQuestions, setJapanMapQuestions] = useState<JapanMapQuestion[]>([]);
   const [freePracticeQuestion, setFreePracticeQuestion] = useState<KanjiQuestion | null>(null);
   const [freePracticeQueue, setFreePracticeQueue] = useState<KanjiQuestion[]>([]);
@@ -280,6 +283,16 @@ function App() {
     let active = true;
     void loadUnitQuestions().then(
       (questions) => { if (active) setUnitQuestions(questions); },
+      () => undefined,
+    );
+    return () => { active = false; };
+  }, []);
+
+  // The fractions pack is optional: a failure here must not block other subjects.
+  useEffect(() => {
+    let active = true;
+    void loadFractionQuestions().then(
+      (questions) => { if (active) setFractionQuestions(questions); },
       () => undefined,
     );
     return () => { active = false; };
@@ -548,6 +561,10 @@ function App() {
     return <UnitPractice questions={pool} onHome={() => { setUnitCategory(null); goHome(); }} />;
   }
 
+  if (view === "fractions") {
+    return <FractionPractice questions={fractionQuestions} onHome={goHome} />;
+  }
+
   if (view === "japan-map") {
     return <JapanMapPractice questions={japanMapQuestions} onHome={goHome} />;
   }
@@ -570,6 +587,8 @@ function App() {
         onOpenMiniGames={() => setView("mini-games")}
         unitQuestionCount={unitQuestions.length}
         onStartUnits={() => { setUnitCategory(null); setView("units"); }}
+        fractionQuestionCount={fractionQuestions.length}
+        onStartFractions={() => setView("fractions")}
         japanMapQuestionCount={japanMapQuestions.length}
         onStartJapanMap={() => setView("japan-map")}
       />
