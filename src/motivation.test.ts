@@ -19,11 +19,12 @@ function attempt(answeredAt: string): StudyAttempt {
 }
 
 describe("getDailyMilestone", () => {
-  it("3・5・10問の小さな目標を順に示す", () => {
-    expect(getDailyMilestone(0)).toMatchObject({ completed: 0, next: 3, remaining: 3, progress: 0 });
-    expect(getDailyMilestone(3)).toMatchObject({ completed: 3, next: 5, remaining: 2 });
-    expect(getDailyMilestone(10)).toMatchObject({ completed: 10, next: null, remaining: 0, progress: 100 });
-    expect(getDailyMilestone(12).progress).toBe(100);
+  it("3・5・10問から100問までの目標を順に示す", () => {
+    expect(getDailyMilestone(0)).toMatchObject({ completed: 0, next: 3, remaining: 3, progress: 0, reachedCentury: false });
+    expect(getDailyMilestone(3)).toMatchObject({ completed: 3, next: 5, remaining: 2, reachedCentury: false });
+    expect(getDailyMilestone(10)).toMatchObject({ completed: 10, next: 20, remaining: 10, progress: 10, reachedCentury: false });
+    expect(getDailyMilestone(100)).toMatchObject({ completed: 100, next: null, remaining: 0, progress: 100, reachedCentury: true });
+    expect(getDailyMilestone(120)).toMatchObject({ progress: 100, reachedCentury: true });
   });
 });
 

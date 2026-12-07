@@ -1,6 +1,10 @@
 import { useEffect, useState } from "react";
 import { getLocalDate } from "./dailySession";
-import { getDailyMilestone } from "./motivation";
+import {
+  DAILY_CENTURY_BONUS_POINTS,
+  DAILY_CENTURY_TARGET,
+  getDailyMilestone,
+} from "./motivation";
 import { PetWidget } from "./PetWidget";
 import { studyStorage } from "./storage/indexedDb";
 import { SELECTABLE_GRADES, type SelectableGrade } from "./storage/schema";
@@ -21,6 +25,7 @@ type Props = {
   onStartFractions: () => void;
   japanMapQuestionCount: number;
   onStartJapanMap: () => void;
+  onStartSnare: () => void;
 };
 
 type Subject = {
@@ -43,7 +48,7 @@ function countCompleted(sessions: { items: { status: string }[] }[]): number {
   );
 }
 
-export function Home({ questionCount, readingQuestionCount, writingQuestionCount, contentError, onStartKanji, onOpenFreePractice, onOpenKanjiSettings, onOpenAchievements, onOpenMiniGames, unitQuestionCount, onStartUnits, fractionQuestionCount, onStartFractions, japanMapQuestionCount, onStartJapanMap }: Props) {
+export function Home({ questionCount, readingQuestionCount, writingQuestionCount, contentError, onStartKanji, onOpenFreePractice, onOpenKanjiSettings, onOpenAchievements, onOpenMiniGames, unitQuestionCount, onStartUnits, fractionQuestionCount, onStartFractions, japanMapQuestionCount, onStartJapanMap, onStartSnare }: Props) {
   const [grades, setGrades] = useState<SelectableGrade[] | null>(null);
   const gradeChosen = grades !== null && grades.length > 0;
   const canStart = questionCount > 0 && !contentError && gradeChosen;
@@ -51,7 +56,9 @@ export function Home({ questionCount, readingQuestionCount, writingQuestionCount
   const canStartFractions = fractionQuestionCount > 0 && !contentError && gradeChosen;
   const canStartJapanMap = japanMapQuestionCount > 0 && !contentError && gradeChosen && (grades ?? []).includes(4);
   const [today, setToday] = useState<TodayProgress>({ reading: 0, writing: 0, units: 0, fractions: 0, japanMap: 0 });
-  const [pointsBalance, setPointsBalance] = useState<number | null>(null);
+  const [centuryBonusClaimed, setCenturyBonusClaimed] = useState(false);
+  const [claimingBonus, setClaimingBonus] = useState(false);
+  const [petRefreshKey, setPetRefreshKey] = useState(0);
 
   useEffect(() => {
     let active = true;
@@ -78,7 +85,8 @@ export function Home({ questionCount, readingQuestionCount, writingQuestionCount
       studyStorage.listDailySessions(localDate, "units"),
       studyStorage.listDailySessions(localDate, "fractions"),
       studyStorage.listDailySessions(localDate, "japan-map"),
-    ]).then(([kanjiSessions, unitSessions, fractionSessions, japanMapSessions]) => {
+      studyStorage.hasClaimedDailyBonus(localDate),
+    ]).then(([kanjiSessions, unitSessions, fractionSessions, japanMapSessions, claimed]) => {
       if (!active) return;
       setToday({
         reading: countCompleted(kanjiSessions.filter((session) => session.mode === "reading")),
@@ -87,12 +95,31 @@ export function Home({ questionCount, readingQuestionCount, writingQuestionCount
         fractions: countCompleted(fractionSessions),
         japanMap: countCompleted(japanMapSessions),
       });
+      setCenturyBonusClaimed(claimed);
     }).catch(() => undefined);
     return () => { active = false; };
   }, [readingQuestionCount, writingQuestionCount, unitQuestionCount, fractionQuestionCount, japanMapQuestionCount]);
 
   const todayTotal = today.reading + today.writing + today.units + today.fractions + today.japanMap;
   const dailyMilestone = getDailyMilestone(todayTotal);
+
+  const handleClaimCenturyBonus = async () => {
+    if (claimingBonus || centuryBonusClaimed || !dailyMilestone.reachedCentury) return;
+    setClaimingBonus(true);
+    try {
+      await studyStorage.claimDailyCenturyBonus(
+        getLocalDate(),
+        DAILY_CENTURY_BONUS_POINTS,
+        new Date().toISOString(),
+      );
+      setCenturyBonusClaimed(true);
+      setPetRefreshKey((current) => current + 1);
+    } catch {
+      // Ignore transient error; user can retry.
+    } finally {
+      setClaimingBonus(false);
+    }
+  };
 
   const subjects: Subject[] = [
     {
@@ -109,6 +136,7 @@ export function Home({ questionCount, readingQuestionCount, writingQuestionCount
       hint: "図・数直線・変換・計算", start: onStartFractions,
     },
     { icon: "地", name: "日本地図", note: "4年生", ready: canStartJapanMap, hint: "場所・県名・地方・形", start: onStartJapanMap },
+    { icon: "鼓", name: "スネアドラム", note: "リズム練習", ready: true, hint: "リズム・手順・メトロノーム", start: onStartSnare },
     { icon: "理", name: "理科", note: "準備中", ready: false, hint: "" },
   ];
 
@@ -135,24 +163,32 @@ export function Home({ questionCount, readingQuestionCount, writingQuestionCount
               {unitQuestionCount > 0 && <div><span>たんい</span><strong>{today.units}問</strong></div>}
               {fractionQuestionCount > 0 && <div><span>分数</span><strong>{today.fractions}問</strong></div>}
               {japanMapQuestionCount > 0 && <div><span>地図</span><strong>{today.japanMap}問</strong></div>}
-              {pointsBalance !== null && (
-                <button
-                  type="button"
-                  className="today-points-tile"
-                  onClick={onOpenMiniGames}
-                  aria-label={`もっているポイント ${pointsBalance}ポイント。ミニゲームをひらく`}
-                >
-                  <span>ポイント</span>
-                  <strong>{pointsBalance}</strong>
-                </button>
-              )}
             </div>
-            <div className="daily-milestone" aria-label="今日の小さな目標">
-              <div className="daily-milestone-heading"><span>きょうの目標</span><strong>{todayTotal}問</strong></div>
+            <div className={`daily-milestone ${dailyMilestone.reachedCentury ? "daily-milestone-century" : ""}`} aria-label="今日の目標">
+              <div className="daily-milestone-heading">
+                <span>きょうの目標</span>
+                <strong>{todayTotal} / {DAILY_CENTURY_TARGET}問</strong>
+              </div>
               <i aria-hidden="true"><b style={{ width: `${dailyMilestone.progress}%` }} /></i>
-              <small>{dailyMilestone.next === null
-                ? "10問できたね！ まだ続けてもいいよ"
-                : `あと${dailyMilestone.remaining}問で ${dailyMilestone.next}問だよ`}</small>
+              <small>{dailyMilestone.reachedCentury
+                ? `${DAILY_CENTURY_TARGET}問たっせい！ きょうのチャンピオン！`
+                : `あと${dailyMilestone.remaining}問で ${dailyMilestone.next}問だよ（${DAILY_CENTURY_TARGET}問で＋${DAILY_CENTURY_BONUS_POINTS}ポイント！）`}</small>
+              {dailyMilestone.reachedCentury && (
+                centuryBonusClaimed ? (
+                  <p className="daily-bonus-claimed" role="status">
+                    100問ボーナス（＋{DAILY_CENTURY_BONUS_POINTS}ポイント）うけとりずみ！
+                  </p>
+                ) : (
+                  <button
+                    type="button"
+                    className="daily-bonus-btn"
+                    disabled={claimingBonus}
+                    onClick={() => void handleClaimCenturyBonus()}
+                  >
+                    100問ボーナス（＋{DAILY_CENTURY_BONUS_POINTS}ポイント）をもらう！
+                  </button>
+                )
+              )}
             </div>
             <div className="grade-choice home-grade-choice" role="group" aria-label="学年（複数選べます）">
               {SELECTABLE_GRADES.map((grade) => (
@@ -198,7 +234,7 @@ export function Home({ questionCount, readingQuestionCount, writingQuestionCount
           </div>
         </section>
 
-        <PetWidget onOpenMiniGames={onOpenMiniGames} onPointsChange={setPointsBalance} />
+        <PetWidget onOpenMiniGames={onOpenMiniGames} refreshKey={petRefreshKey} />
       </main>
     </div>
   );

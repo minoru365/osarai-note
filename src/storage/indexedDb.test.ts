@@ -885,6 +885,22 @@ describe("StudyStorage", () => {
     await storage.restoreBackup(backup);
     expect((await storage.getMiniGameScores()).highScores["whack-a-mole"]).toBe(120);
   });
+
+  it("100問達成ボーナスは同日1回だけ加算され、スネア練習ポイントも加算できる", async () => {
+    expect(await storage.hasClaimedDailyBonus("2026-12-07")).toBe(false);
+
+    const first = await storage.claimDailyCenturyBonus("2026-12-07", 10, "2026-12-07T10:00:00.000Z");
+    expect(first.claimed).toBe(true);
+    expect(first.motivation.pointsBalance).toBe(10);
+    expect(await storage.hasClaimedDailyBonus("2026-12-07")).toBe(true);
+
+    const duplicate = await storage.claimDailyCenturyBonus("2026-12-07", 10, "2026-12-07T10:05:00.000Z");
+    expect(duplicate.claimed).toBe(false);
+    expect(duplicate.motivation.pointsBalance).toBe(10);
+
+    const afterSnare = await storage.awardPracticePoints(3, "2026-12-07T10:10:00.000Z");
+    expect(afterSnare.pointsBalance).toBe(13);
+  });
 });
 
 async function seedSession(factory: IDBFactory, name: string, session: unknown): Promise<void> {

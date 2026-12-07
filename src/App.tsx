@@ -17,6 +17,7 @@ import type { UnitCategory } from "./units";
 import { UnitPractice } from "./UnitPractice";
 import { FractionPractice } from "./FractionPractice";
 import { JapanMapPractice } from "./JapanMapPractice";
+import { SnareDrumPractice } from "./SnareDrumPractice";
 import { Achievements } from "./Achievements";
 import { Home } from "./Home";
 import { FreePracticeBrowser, createFreePracticeBatch, filterFreePracticeQuestions } from "./FreePracticeBrowser";
@@ -40,7 +41,7 @@ import type { MiniGameId } from "./storage/schema";
 type QuizState = "loading" | "writing" | "guide" | "character-complete" | "word-complete" | "saving" | "save-error" | "error";
 
 function App() {
-  const [view, setView] = useState<"home" | "reading" | "writing" | "parent-gate" | "kanji-settings" | "free-practice" | "achievements" | "units" | "fractions" | "japan-map" | "kanji-mode" | "data-backup" | "mini-games" | "mini-games-preview">("home");
+  const [view, setView] = useState<"home" | "reading" | "writing" | "parent-gate" | "kanji-settings" | "free-practice" | "achievements" | "units" | "fractions" | "japan-map" | "snare-drum" | "kanji-mode" | "data-backup" | "mini-games" | "mini-games-preview">("home");
   const [parentUnlocked, setParentUnlocked] = useState(false);
   const [previewGameId, setPreviewGameId] = useState<MiniGameId | undefined>(undefined);
   // Each view is a new screen: start it at the top instead of keeping the
@@ -569,6 +570,10 @@ function App() {
     return <JapanMapPractice questions={japanMapQuestions} onHome={goHome} />;
   }
 
+  if (view === "snare-drum") {
+    return <SnareDrumPractice onHome={goHome} />;
+  }
+
   if (view === "free-practice") {
     return <FreePracticeBrowser questions={words} onBack={goHome} onStart={(batch) => openModeChoice({ batch })} />;
   }
@@ -591,6 +596,7 @@ function App() {
         onStartFractions={() => setView("fractions")}
         japanMapQuestionCount={japanMapQuestions.length}
         onStartJapanMap={() => setView("japan-map")}
+        onStartSnare={() => setView("snare-drum")}
       />
     );
   }

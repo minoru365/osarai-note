@@ -327,6 +327,20 @@ export function createDefaultMiniGameScores(updatedAt = ""): MiniGameScoresSetti
   return { id: "minigame-scores", highScores: {}, updatedAt };
 }
 
+/**
+ * Tracks local dates where the child claimed the 100-question daily bonus.
+ * Lives in the existing settings store so no DB schema version bump is needed.
+ */
+export type DailyBonusSettings = {
+  id: "daily-bonus";
+  claimedDates: string[];
+  updatedAt: string;
+};
+
+export function createDefaultDailyBonusSettings(updatedAt = ""): DailyBonusSettings {
+  return { id: "daily-bonus", claimedDates: [], updatedAt };
+}
+
 export type SaveAttemptResult = "added" | "duplicate";
 
 // Motivation feature (ADR-0006/0012): a single subject-independent point ledger

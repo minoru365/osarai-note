@@ -22,9 +22,10 @@ import {
 type Props = {
   onOpenMiniGames?: () => void;
   onPointsChange?: (points: number) => void;
+  refreshKey?: number;
 };
 
-export function PetWidget({ onOpenMiniGames, onPointsChange }: Props = {}) {
+export function PetWidget({ onOpenMiniGames, onPointsChange, refreshKey = 0 }: Props = {}) {
   const [state, setState] = useState<MotivationState | null>(null);
   const [thanks, setThanks] = useState<string | null>(null);
   const [feeding, setFeeding] = useState(false);
@@ -40,7 +41,7 @@ export function PetWidget({ onOpenMiniGames, onPointsChange }: Props = {}) {
       onPointsChange?.(next.pointsBalance);
     }).catch(() => undefined);
     return () => { active = false; };
-  }, [onPointsChange]);
+  }, [onPointsChange, refreshKey]);
 
   useEffect(() => {
     const reducedMotion = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;

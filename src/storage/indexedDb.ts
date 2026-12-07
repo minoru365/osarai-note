@@ -38,6 +38,8 @@ import {
   createDefaultGradeSettings,
   isSelectableGrade,
   createDefaultMiniGameScores,
+  createDefaultDailyBonusSettings,
+  type DailyBonusSettings,
   type MiniGameId,
   type MiniGameScoresSettings,
   type UnitSessionAttempt,
@@ -1155,6 +1157,95 @@ export class StudyStorage {
       await requestResult(store.put(next));
       await completion;
       return { scores: next, isNewRecord: true };
+    } catch (error) {
+      try {
+        transaction.abort();
+      } catch {
+        // The transaction may already be complete.
+      }
+      await completion.catch(() => undefined);
+      throw error;
+    }
+  }
+
+  async hasClaimedDailyBonus(localDate: string): Promise<boolean> {
+    const stored = await this.get<DailyBonusSettings>(STORE_NAMES.settings, "daily-bonus");
+    if (!stored || !Array.isArray(stored.claimedDates)) return false;
+    return stored.claimedDates.includes(localDate);
+  }
+
+  async claimDailyCenturyBonus(
+    localDate: string,
+    bonusPoints: number,
+    now: string,
+  ): Promise<{ claimed: boolean; motivation: MotivationState }> {
+    if (!Number.isInteger(bonusPoints) || bonusPoints <= 0) throw new Error("ボーナスポイントが不正です");
+    const database = await this.database();
+    const transaction = database.transaction([STORE_NAMES.settings, STORE_NAMES.motivation], "readwrite");
+    const completion = transactionComplete(transaction);
+    const settingsStore = transaction.objectStore(STORE_NAMES.settings);
+    const motivationStore = transaction.objectStore(STORE_NAMES.motivation);
+
+    try {
+      const existingBonus = await requestResult(
+        settingsStore.get("daily-bonus") as IDBRequest<DailyBonusSettings | undefined>,
+      );
+      const currentBonus = existingBonus && Array.isArray(existingBonus.claimedDates)
+        ? existingBonus
+        : createDefaultDailyBonusSettings(now);
+      const currentMotivation = await readMotivationState(motivationStore, now);
+
+      if (currentBonus.claimedDates.includes(localDate)) {
+        await completion;
+        return { claimed: false, motivation: currentMotivation };
+      }
+
+      const nextBonus: DailyBonusSettings = {
+        id: "daily-bonus",
+        claimedDates: [...currentBonus.claimedDates, localDate],
+        updatedAt: now,
+      };
+      const nextMotivation: MotivationState = {
+        ...currentMotivation,
+        pointsBalance: currentMotivation.pointsBalance + bonusPoints,
+        updatedAt: laterTimestamp(currentMotivation.updatedAt, now),
+      };
+
+      await Promise.all([
+        requestResult(settingsStore.put(nextBonus)),
+        requestResult(motivationStore.put(nextMotivation)),
+      ]);
+      await completion;
+      return { claimed: true, motivation: nextMotivation };
+    } catch (error) {
+      try {
+        transaction.abort();
+      } catch {
+        // The transaction may already be complete.
+      }
+      await completion.catch(() => undefined);
+      throw error;
+    }
+  }
+
+  async awardPracticePoints(amount: number, now: string): Promise<MotivationState> {
+    if (!Number.isInteger(amount) || amount <= 0) throw new Error("加算ポイントが不正です");
+    const database = await this.database();
+    const transaction = database.transaction(STORE_NAMES.motivation, "readwrite");
+    const completion = transactionComplete(transaction);
+    const store = transaction.objectStore(STORE_NAMES.motivation);
+
+    try {
+      const current = await readMotivationState(store, now);
+      const next: MotivationState = {
+        ...current,
+        pointsBalance: current.pointsBalance + amount,
+        lastAnsweredAt: laterTimestamp(current.lastAnsweredAt, now),
+        updatedAt: laterTimestamp(current.updatedAt, now),
+      };
+      await requestResult(store.put(next));
+      await completion;
+      return next;
     } catch (error) {
       try {
         transaction.abort();
