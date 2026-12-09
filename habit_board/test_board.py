@@ -16,13 +16,107 @@ class BoardTests(unittest.TestCase):
         self.addCleanup(self.temp.cleanup)
         self.path = Path(self.temp.name) / 'board.db'
         self.board = Board(self.path)
-        self.parent = self.board.pair(self.board.codes['parent'])
-        self.tv = self.board.pair(self.board.codes['tv'])
+        self.initial_code = self.board.registration_code
+        self.parent = self.board.pair(self.initial_code)
+        self.tv = self.add_device(self.board, self.parent)
         self.day = self.board.call(self.parent, 'view', {})['weekday']
         with closing(sqlite3.connect(self.path)) as db, db:
             db.executemany('INSERT INTO profile VALUES(?,?,?)', [(a,'テスト','orange') for a in ['🐰','🦊','🐻']])
         for animal in ['🐰', '🦊']:
             self.edit(animal)
+
+    def add_device(self, board, approver, kind='tv'):
+        request = board.qr_pair('qr-start', {'kind':kind}, '')
+        board.qr_pair('qr-approve', request, approver)
+        board.qr_pair('qr-claim', request, '')
+        return request['secret']
+
+    def test_simultaneous_initial_registration(self):
+        board = Board(self.path)
+        code = board.registration_code
+        def attempt(_):
+            try:
+                board.pair(code)
+                return 200
+            except Problem as error:
+                return error.status
+        with concurrent.futures.ThreadPoolExecutor(2) as pool:
+            self.assertEqual(sorted(pool.map(attempt, range(2))), [200, 403])
+
+    def status(self, fn, *args):
+        try:
+            fn(*args)
+            return 200
+        except Problem as error:
+            return error.status
+
+    def test_host_launch_secret_is_single_use(self):
+        published = []
+        board = Board(self.path, publish=published.append)
+        first = published[-1]
+        self.assertGreaterEqual(len(first), 32)
+        for bad in ['', 'x', None, 123, first + 'x']:
+            self.assertEqual(self.status(board.launch_pair, bad), 403)
+        token = board.launch_pair(first)
+        self.assertEqual(board.call(token, 'view', {})['role'], 'parent')
+        self.assertEqual(self.status(board.launch_pair, first), 403)
+        self.assertNotEqual(published[-1], first)
+        self.assertEqual(self.status(board.launch_pair, published[-1]), 200)
+        restarted = []
+        Board(self.path, publish=restarted.append)
+        self.assertNotEqual(restarted[-1], published[-1])
+
+    def test_host_launch_reuses_parent_token_but_consumes_secret(self):
+        published = []
+        board = Board(self.path, publish=published.append)
+        secret = published[-1]
+        self.assertEqual(board.launch_pair(secret, self.parent), self.parent)
+        self.assertEqual(self.status(board.launch_pair, secret), 403)
+        secret = published[-1]
+        token = board.launch_pair(secret, self.tv)
+        self.assertNotIn(token, (self.tv, self.parent))
+        self.assertEqual(board.call(token, 'view', {})['role'], 'parent')
+
+    def test_host_launch_publish_failure(self):
+        published = []
+        board = Board(self.path, publish=published.append)
+        secret = published[-1]
+        def fail(_):
+            raise OSError('locked')
+        board.publish = fail
+        with closing(sqlite3.connect(self.path)) as db:
+            before = db.execute('SELECT count(*) FROM device').fetchone()
+        self.assertEqual(self.status(board.launch_pair, secret), 503)
+        with closing(sqlite3.connect(self.path)) as db:
+            self.assertEqual(db.execute('SELECT count(*) FROM device').fetchone(), before)
+        board.publish = published.append
+        self.assertEqual(self.status(board.launch_pair, secret), 403)
+
+    def test_simultaneous_host_launch(self):
+        published = []
+        board = Board(self.path, publish=published.append)
+        secret = published[-1]
+        with concurrent.futures.ThreadPoolExecutor(2) as pool:
+            results = sorted(pool.map(lambda _: self.status(board.launch_pair, secret), range(2)))
+        self.assertEqual(results, [200, 403])
+
+    def test_issue_registration_code(self):
+        self.assertEqual(self.status(self.board.issue_code, ''), 401)
+        self.assertEqual(self.status(self.board.issue_code, 'bad'), 401)
+        self.assertEqual(self.status(self.board.issue_code, self.tv), 403)
+        with patch('board.time.monotonic', return_value=1000):
+            old = self.board.issue_code(self.parent)['code']
+            code = self.board.issue_code(self.parent)['code']
+        self.assertRegex(code, r'^[0-9]{12}$')
+        with patch('board.time.monotonic', return_value=1001):
+            self.assertEqual(self.status(self.board.pair, old), 403)
+        with patch('board.time.monotonic', return_value=1900):
+            self.assertEqual(self.status(self.board.pair, code), 403)
+        with patch('board.time.monotonic', return_value=2000):
+            code = self.board.issue_code(self.parent)['code']
+        with patch('board.time.monotonic', return_value=2899):
+            self.assertEqual(self.board.call(self.board.pair(code), 'view', {})['role'], 'parent')
+            self.assertEqual(self.status(self.board.pair, code), 403)
 
     def edit(self, animal):
         version = self.board.call(self.parent, 'view', {})['version']
@@ -42,12 +136,12 @@ class BoardTests(unittest.TestCase):
                 self.board.call(token, operation, {})
             self.assertIn(err.exception.status, [401, 403])
         with self.assertRaises(Problem):
-            self.board.pair(self.board.codes['tv'])
+            self.board.pair(self.initial_code)
 
     def test_empty_registration_and_independent_ids(self):
         board = Board(Path(self.temp.name) / 'new.db')
-        parent = board.pair(board.codes['parent'])
-        tv = board.pair(board.codes['tv'])
+        parent = board.pair(board.registration_code)
+        tv = self.add_device(board, parent)
         self.assertEqual(board.call(tv,'view',{})['profiles'], {})
         form = dict(nickname='そら', color='mint', avatar='shrimp', version=0)
         for token, data in [('',form),(parent,{**form,'nickname':'  '}),(parent,{**form,'avatar':'missing'})]:
@@ -67,7 +161,7 @@ class BoardTests(unittest.TestCase):
             db.execute("INSERT INTO plan VALUES(1,'🐰','したく',0,'07:00',10,3)")
             db.execute("INSERT INTO progress VALUES('2026-12-01',1,'done',0,1)")
         board = Board(path)
-        view = board.call(board.pair(board.codes['tv']),'view',{})
+        view = board.call(board.pair(board.registration_code),'view',{})
         self.assertEqual(set(view['profiles']), {'🐰'})
         self.assertEqual(view['stickers']['🐰'],1)
 
@@ -108,7 +202,7 @@ class BoardTests(unittest.TestCase):
         code = Board(self.path)
         code.expires = 0
         with self.assertRaises(Problem):
-            code.pair(code.codes['parent'])
+            code.pair(code.registration_code)
         days = [self.day, (self.day + 1) % 7]
         draft = dict(version=2, animal='🐻', title='よむ', days=days, start='17:00', focus=10, rest=3)
         self.board.call(self.parent, 'save', draft)
@@ -148,7 +242,7 @@ class BoardTests(unittest.TestCase):
             self.board.call(self.parent, 'archive', payload)
 
     def test_tablet_registration_profile_and_local_review(self):
-        tablet = self.board.pair(self.board.codes['tablet'])
+        tablet = self.add_device(self.board, self.parent, 'tablet')
         self.assertEqual(self.board.call(tablet, 'view', {})['role'], 'parent')
         profile = dict(version=2, animal='🐰', nickname='そら', color='mint')
         for operation in ('profile','review'):

@@ -4,6 +4,8 @@ import ipaddress
 import json
 import os
 import sqlite3
+import sys
+import time
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
@@ -64,6 +66,11 @@ def handler(board, address):
                     raise ValueError()
                 if self.path == '/api/pair' and isinstance(data.get('code'), str):
                     result = dict(token=board.pair(data['code']))
+                elif self.path == '/api/launch':
+                    result = dict(token=board.launch_pair(data.get('secret'),
+                                  self.headers.get('Authorization', '').removeprefix('Bearer ')))
+                elif self.path == '/api/issue-code':
+                    result = board.issue_code(self.headers.get('Authorization', '').removeprefix('Bearer '))
                 elif self.path in ('/api/qr-start','/api/qr-info','/api/qr-approve','/api/qr-claim','/api/qr-cancel'):
                     result = board.qr_pair(self.path[5:], data, self.headers.get('Authorization','').removeprefix('Bearer '))
                 elif self.path in ('/api/view', '/api/save', '/api/act', '/api/copy', '/api/archive', '/api/review', '/api/profile', '/api/register'):
@@ -81,6 +88,24 @@ def handler(board, address):
     return Handler
 
 
+class Server(ThreadingHTTPServer):
+    # On Windows SO_REUSEADDR lets a second copy bind the same port.
+    allow_reuse_address = os.name != 'nt'
+
+
+def write_launch(path, url, secret):
+    """Atomically publish the board URL and single-use host secret for open-board.ps1."""
+    temp = path.with_name(path.name + '.tmp')
+    temp.write_text(json.dumps(dict(url=url, secret=secret)), encoding='utf-8')
+    for attempt in range(5):
+        try:
+            return os.replace(temp, path)
+        except PermissionError:  # Windows: a reader briefly holds the file open
+            if attempt == 4:
+                raise
+            time.sleep(0.1)
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--lan', default='127.0.0.1/32')
@@ -92,12 +117,17 @@ def main():
         parser.error('Specify the local home interface and network prefix.')
     folder = Path(os.getenv('LOCALAPPDATA') or Path.home()) / 'StudySupport-Habits'
     folder.mkdir(parents=True, exist_ok=True)
-    board = Board(folder / 'habits.sqlite')
-    with ThreadingHTTPServer((str(address.ip), args.port), handler(board, address)) as server:
-        print(f'http://{address.ip}:{args.port}/', flush=True)
-        print('15分間有効・各1回。スマホの登録コード:', board.codes['parent'], flush=True)
-        print('テレビの登録コード:', board.codes['tv'], flush=True)
-        print('タブレットの登録コード:', board.codes['tablet'], flush=True)
+    url = f'http://{address.ip}:{args.port}/'
+    # Bind first so a second copy fails before replacing the running server's launch file.
+    # The placeholder handler never serves: requests are only accepted by serve_forever below.
+    server = Server((str(address.ip), args.port), handler(None, address))
+    board = Board(folder / 'habits.sqlite', publish=lambda secret: write_launch(folder / 'launch.json', url, secret))
+    server.RequestHandlerClass = handler(board, address)
+    with server:
+        print(url, flush=True)
+        if sys.stdout and sys.stdout.isatty():  # keep the code out of background log files
+            print('初回登録コード（15分間・1回限り）:', board.registration_code, flush=True)
+            print('2台目からは登録画面のQRを使ってください。', flush=True)
         server.serve_forever()
 
 

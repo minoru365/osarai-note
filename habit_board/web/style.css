@@ -234,6 +234,9 @@ svg { width:24px; height:24px; stroke:currentColor; stroke-width:1.9; fill:none;
 img.avatar { object-fit:contain; background:white; width:50px; height:50px; padding:3px }
 .siblings img { width:32px; height:32px; object-fit:contain; vertical-align:middle; margin-right:6px; background:white; border-radius:50% }
 .manage-children { display:flex; flex-wrap:wrap; gap:6px; align-items:center; justify-content:flex-end; margin:6px 0 }
+.device-code:not([hidden]) { display:flex; flex-wrap:wrap; gap:6px 12px; align-items:center; justify-content:flex-end; margin:6px 0 }
+#issuedCode { font-variant-numeric:tabular-nums; letter-spacing:.04em; white-space:nowrap }
+#settings .device-code { grid-column:1/-1 }
 #qrSetup {display:grid;gap:12px}
 #qrCanvas {display:block;width:min(100%,296px);height:auto;image-rendering:pixelated;margin:12px auto}
 #qrNumber {font-variant-numeric:tabular-nums;letter-spacing:.16em}

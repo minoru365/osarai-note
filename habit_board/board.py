@@ -27,12 +27,15 @@ def digest(token):
 
 
 class Board:
-    def __init__(self, path):
+    def __init__(self, path, publish=None):
         self.path = path
         self.lock = Lock()
         self.pending = {}
-        self.codes = {role: f'{secrets.randbelow(10**12):012d}' for role in ('parent', 'tv', 'tablet')}
+        self.registration_code = f'{secrets.randbelow(10**12):012d}'
         self.expires = time.monotonic() + 900
+        # The host launcher reads this single-use secret from a file only the Windows user can read.
+        self.publish = publish or (lambda secret: None)
+        self.rotate_launch()
         with closing(sqlite3.connect(path)) as db:
             db.executescript("""
                 CREATE TABLE IF NOT EXISTS device (token TEXT PRIMARY KEY, role TEXT NOT NULL);
@@ -53,15 +56,50 @@ class Board:
 
     def pair(self, code):
         with self.lock:
-            role = next((r for r, value in self.codes.items()
-                         if value and code.isascii() and hmac.compare_digest(value, code)), None)
-            if not role or time.monotonic() >= self.expires:
+            if (not self.registration_code or time.monotonic() >= self.expires
+                    or not code.isascii() or not hmac.compare_digest(self.registration_code, code)):
                 raise Problem(403, '登録コードを確認してください。')
             token = secrets.token_urlsafe(32)
             with closing(sqlite3.connect(self.path)) as db, db:
-                db.execute('INSERT INTO device VALUES(?,?)', (digest(token), 'parent' if role == 'tablet' else role))
-            self.codes[role] = ''
+                db.execute('INSERT INTO device VALUES(?,?)', (digest(token), 'parent'))
+            self.registration_code = ''
             return token
+
+    def rotate_launch(self):
+        # Publish first so memory never holds a secret the launcher cannot read.
+        secret = secrets.token_urlsafe(32)
+        self.publish(secret)
+        self.launch_secret = secret
+
+    def launch_pair(self, secret, token=''):
+        """Consume the host secret. A parent token already in the browser is kept."""
+        with self.lock:
+            if (not isinstance(secret, str) or not secret.isascii()
+                    or not hmac.compare_digest(self.launch_secret, secret)):
+                raise Problem(403, '予定ボードのPCで開き直してください。')
+            try:
+                self.rotate_launch()
+            except OSError:
+                self.launch_secret = secrets.token_urlsafe(32)  # unpublished: the used secret is dead
+                raise Problem(503, '予定ボードのPCで開き直してください。')
+            with closing(sqlite3.connect(self.path)) as db, db:
+                device = db.execute('SELECT role FROM device WHERE token=?', (digest(token),)).fetchone()
+                if device and device[0] == 'parent':
+                    return token
+                token = secrets.token_urlsafe(32)
+                db.execute('INSERT INTO device VALUES(?,?)', (digest(token), 'parent'))
+            return token
+
+    def issue_code(self, token):
+        with self.lock, closing(sqlite3.connect(self.path)) as db:
+            device = db.execute('SELECT role FROM device WHERE token=?', (digest(token),)).fetchone()
+            if not device:
+                raise Problem(401, 'この端末を登録してください。')
+            if device[0] != 'parent':
+                raise Problem(403, 'この端末では登録コードを出せません。')
+            self.registration_code = f'{secrets.randbelow(10**12):012d}'
+            self.expires = time.monotonic() + 900
+            return dict(code=self.registration_code)
 
     def qr_pair(self, operation, data, token):
         # Serialise approval, cancellation, expiry and device activation.

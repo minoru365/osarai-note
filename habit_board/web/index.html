@@ -9,13 +9,14 @@
 <section id="qrSetup">
 <button type="button" id="qrStart">スマホで登録する（QRを表示）</button>
 <div id="qrWait" hidden><p>同じWi-Fiで、登録済みのスマホのカメラをかざしてください。</p><canvas id="qrCanvas" aria-label="端末登録用QRコード"></canvas><p>確認番号 <strong id="qrNumber"></strong>（5分間有効）</p><button type="button" class="secondary" id="qrCancel">QRを取り消す</button></div></section>
-<label>または、minimino に表示された登録コード<input name="code" required maxlength="12" inputmode="numeric" pattern="[0-9]{12}" autocomplete="off"></label><button>ボードをひらく</button></form>
+<label>または、登録コード（予定ボードのPCの「しゅうかん」で表示）<input name="code" required maxlength="12" inputmode="numeric" pattern="[0-9]{12}" autocomplete="off"></label><button>ボードをひらく</button></form>
 <section class="onboard" id="qrApproval" hidden><h2>端末の登録</h2><p id="qrDetails" role="status"></p><button id="qrAllow" hidden>この端末を許可</button> <button id="qrBack" class="secondary">とじる</button></section>
 <form id="profile" hidden><h2 id="profileTitle">こどもを登録</h2><label>よび名<input name="nickname" required maxlength="16" autocomplete="off"></label><fieldset><legend>すきなアイコン</legend><div id="avatars"></div></fieldset><label>すきないろ<select name="color"><option value="orange">オレンジ</option><option value="mint">みどり</option><option value="blue">あお</option><option value="pink">ピンク</option></select></label><div><button id="saveProfile">登録する</button> <button type="button" class="secondary" id="cancelProfile">とじる</button></div></form>
 <section id="cards" aria-label="みんなの予定"></section>
 <section id="settings" hidden><h2>1しゅうかんの パターン</h2>
 <label class="child-picker">だれの予定？<select id="child"></select></label>
 <div class="manage-children"><button id="editChild" class="secondary">名前・アイコンを変更</button><button id="newChild">＋ こどもを登録</button></div>
+<p class="device-code" id="deviceCode" hidden><button type="button" class="secondary" id="issueCode">スマホを追加（登録コードを出す）</button> <strong id="issuedCode" role="status"></strong></p>
 <div id="overview"></div><div id="tabs" aria-label="表示する曜日"></div><div id="week"></div>
 <div class="week-actions"><span>やることを ふやす</span><button type="button" class="secondary" id="copy"></button></div>
 <div id="palette"></div><form id="editor" hidden>

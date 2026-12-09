@@ -34,7 +34,7 @@ class AccessTests(unittest.TestCase):
             conn.close()
 
     def test_origin_host_and_unregistered_device(self):
-        code = dict(code=self.board.codes['parent'])
+        code = dict(code=self.board.registration_code)
         self.assertEqual(self.post('pair', code, Origin='http://example.invalid')[0], 403)
         self.assertEqual(self.post('pair', code, Host='example.invalid')[0], 403)
         self.assertEqual(self.post('view', {})[0], 401)
@@ -44,8 +44,11 @@ class AccessTests(unittest.TestCase):
         self.assertEqual(self.post('pair', code)[0], 403)
 
     def test_qr_pairing(self):
-        parent = self.board.pair(self.board.codes['parent'])
-        viewer = self.board.pair(self.board.codes['tv'])
+        parent = self.board.pair(self.board.registration_code)
+        request = self.board.qr_pair('qr-start', {'kind':'tv'}, '')
+        self.board.qr_pair('qr-approve', request, parent)
+        self.board.qr_pair('qr-claim', request, '')
+        viewer = request['secret']
         auth = {'Authorization':'Bearer ' + parent}
         for kind,role in [('tv','tv'), ('pc','parent'), ('tablet','parent')]:
             status, qr = self.post('qr-start', {'kind':kind})
@@ -62,6 +65,36 @@ class AccessTests(unittest.TestCase):
             self.assertTrue(result['ready'])
             self.assertEqual(self.post('view',{},Authorization='Bearer '+qr['secret'])[1]['role'],role)
             self.assertTrue(self.post('qr-claim',target)[1]['ready'])
+
+    def test_host_launch_and_issue_code_routes(self):
+        secret = self.board.launch_secret
+        self.assertEqual(self.post('launch', {'secret':secret}, Origin='http://example.invalid')[0], 403)
+        self.assertEqual(self.post('launch', {'secret':secret}, Host='example.invalid')[0], 403)
+        self.assertEqual(self.post('launch', {'secret':'wrong'})[0], 403)
+        status, result = self.post('launch', {'secret':secret})
+        self.assertEqual(status, 200)
+        self.assertEqual(self.post('launch', {'secret':secret})[0], 403)
+        auth = {'Authorization':'Bearer ' + result['token']}
+        self.assertEqual(self.post('issue-code', {})[0], 401)
+        status, issued = self.post('issue-code', {}, **auth)
+        self.assertEqual(status, 200)
+        self.assertEqual(self.post('pair', {'code':issued['code']})[0], 200)
+        request = self.board.qr_pair('qr-start', {'kind':'tv'}, '')
+        self.board.qr_pair('qr-approve', request, result['token'])
+        self.board.qr_pair('qr-claim', request, '')
+        self.assertEqual(self.post('issue-code', {}, Authorization='Bearer ' + request['secret'])[0], 403)
+        status, again = self.post('launch', {'secret':self.board.launch_secret}, **auth)
+        self.assertEqual((status, again['token']), (200, result['token']))
+
+    def test_launch_file_is_replaced_atomically(self):
+        from serve import write_launch
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / 'launch.json'
+            write_launch(path, 'http://127.0.0.1:8714/', 'one')
+            write_launch(path, 'http://127.0.0.1:8714/', 'two')
+            self.assertEqual(json.loads(path.read_text(encoding='utf-8')),
+                             {'url':'http://127.0.0.1:8714/', 'secret':'two'})
+            self.assertEqual([p.name for p in Path(folder).iterdir()], ['launch.json'])
 
     def test_qr_expiry_and_cancel(self):
         for expired in [False,True]:

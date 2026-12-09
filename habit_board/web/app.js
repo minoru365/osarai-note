@@ -478,6 +478,7 @@ async function refresh() {
   document.body.classList.toggle('tv',largeScreen.matches);
   $('tvclock').hidden = !largeScreen.matches;
   $('pair').hidden = true;
+  $('deviceCode').hidden = state.role !== 'parent';
   if (first) selectedDay = state.weekday;
   if (!showWeek && !largeScreen.matches) $('headline').textContent = 'こんばんは！';
   switchPage(showWeek);
@@ -526,7 +527,30 @@ async function poll() {
     $('status').dataset.offline = '1';
   } finally { polling = undefined; }
 }
-$('pair').hidden = Boolean(token);
-poll();
-setInterval(poll, 2500);
+$('issueCode').onclick = run(async () => {
+  const result = await api('issue-code');
+  $('issuedCode').textContent = result.code.replace(/(\d{4})(?=\d)/g,'$1 ') + '（15分間・1回だけ）';
+  clearTimeout(issuedTimer);
+  issuedTimer = setTimeout(() => { $('issuedCode').textContent = ''; }, 15*60*1000);
+});
+let issuedTimer;
+
+// open-board.ps1 on the host PC passes a single-use secret in the fragment, which is never sent in requests.
+const launch = new URLSearchParams(location.hash.slice(1)).get('launch');
+if (launch) history.replaceState(null,'',location.pathname+location.search);
+async function start() {
+  if (launch) {
+    // Always consume the secret; the server keeps a working editing token and replaces others.
+    try {
+      token = (await api('launch',{secret:launch})).token;
+      localStorage.setItem('habit-device', token);
+      sessionStorage.removeItem('habit-qr-pending');
+    } catch (error) { $('status').textContent = error.message; }
+  }
+  $('pair').hidden = Boolean(token);
+  await poll();
+  setInterval(poll, 2500);
+}
+$('pair').hidden = true;
+start();
 setInterval(clock, 500);

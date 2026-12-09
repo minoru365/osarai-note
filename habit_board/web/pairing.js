@@ -80,7 +80,7 @@
         $('qrApproval').hidden = false;
         $('qrSetup').hidden = true;
         if (!token) {
-          $('qrDetails').textContent = '登録済みのスマホのブラウザでこのQRを開いてください。初回はminiminoのスマホ用コードで登録できます。';
+          $('qrDetails').textContent = '登録済みのスマホのブラウザでこのQRを開いてください。まだ登録した端末がなければ、予定ボードのPCで「しゅうかん」→「スマホを追加」の登録コードを使ってください。';
           return;
         }
         const result = await post('info',{id:scan});
