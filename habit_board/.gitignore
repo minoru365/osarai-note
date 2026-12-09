@@ -1,0 +1,3 @@
+web/avatars/*.png
+__pycache__/
+*.sqlite*
