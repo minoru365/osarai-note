@@ -201,6 +201,37 @@ svg { width:24px; height:24px; stroke:currentColor; stroke-width:1.9; fill:none;
   .tv .timer-control,.tv .complete {width:auto;min-width:25%;margin-right:12px;font-size:clamp(18px,1.45vw,28px)}
   .tv .child-board>h2 small,.tv .card-top small,.tv .timeline small {font-size:clamp(18px,1.4vw,28px)}
 }
+/* TV home: fit one 16:9 screen without scrolling. Sizes follow the viewport height,
+   and the padding keeps a margin for TVs that crop the picture edges. */
+@media(min-width:760px) {
+  body.tv:not(.weekly) {overflow:hidden}
+  .tv:not(.weekly) main {height:100vh;height:100dvh;max-width:none;display:flex;flex-direction:column;padding:4vh 5vw}
+  .tv:not(.weekly) header {flex:none;margin-bottom:1.5vh}
+  .tv:not(.weekly) h1 {font-size:clamp(22px,5.5vh,54px)}
+  .tv:not(.weekly) #date {font-size:clamp(13px,2.2vh,22px)}
+  .tv:not(.weekly) #tvclock {font-size:clamp(32px,8vh,88px);line-height:1}
+  .tv:not(.weekly) #switchView {font-size:clamp(15px,2.6vh,28px);min-height:clamp(40px,6.5vh,68px);padding:0 1.6vw}
+  .tv:not(.weekly) #cards {flex:1;min-height:0;gap:2vh}
+  .tv:not(.weekly) #cards .child-board {gap:1.5vh 2.5vw}
+  .tv:not(.weekly) .child-board>h2 {font-size:clamp(18px,3.6vh,34px)}
+  .tv:not(.weekly) .avatar {width:clamp(32px,6vh,56px);height:clamp(32px,6vh,56px)}
+  .tv:not(.weekly) #cards .now-card {padding:2.5vh 2.4vw;border-radius:clamp(20px,4vh,56px)}
+  .tv:not(.weekly) .activity {margin:1.2vh 0}
+  .tv:not(.weekly) .activity svg {width:clamp(56px,15vh,230px);padding:2.4vh}
+  .tv:not(.weekly) .activity h2 {font-size:clamp(32px,9vh,105px);margin:0}
+  .tv:not(.weekly) .activity strong,.tv:not(.weekly) .card-top,.tv:not(.weekly) .remaining,.tv:not(.weekly) .upcoming {font-size:clamp(14px,2.8vh,34px)}
+  .tv:not(.weekly) .child-board>h2 small,.tv:not(.weekly) .card-top small,.tv:not(.weekly) .timeline small {font-size:clamp(13px,2.5vh,28px)}
+  .tv:not(.weekly) .timer {font-size:clamp(24px,6vh,60px);line-height:1.1}
+  .tv:not(.weekly) .timer-control,.tv:not(.weekly) .complete {min-height:clamp(40px,7.5vh,72px);margin-top:1vh;font-size:clamp(15px,2.8vh,28px)}
+  .tv:not(.weekly) .upcoming>div {min-height:0;padding:1.2vh 1vw}
+  .tv:not(.weekly) .upcoming>div+div {margin-top:1.2vh}
+  .tv:not(.weekly) .timeline ol {margin:0}
+  .tv:not(.weekly) .timeline li {font-size:clamp(13px,2.5vh,28px);gap:.6vh;line-height:1.25}
+  .tv:not(.weekly) .timeline li b {width:clamp(26px,5vh,40px);height:clamp(26px,5vh,40px)}
+  .tv:not(.weekly) .timeline li:not(:last-child)::after {top:calc(clamp(26px,5vh,40px)/2 + 4px)}
+  /* Notices float over the board instead of pushing it off screen. */
+  .tv:not(.weekly) #status:not(:empty) {position:fixed;z-index:2;left:50%;bottom:4vh;transform:translateX(-50%);max-width:80vw;margin:0;box-shadow:0 6px 24px #0008;font-size:clamp(15px,2.6vh,28px)}
+}
 @media(max-width:759px) {
   .now-card .timer-control {width:31%;margin:5px 3% 0 0;font-size:16px}
   .now-card .complete {width:66%;margin:5px 0 0}

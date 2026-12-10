@@ -472,6 +472,11 @@ async function refresh() {
   if (state.notice && sessionStorage.getItem('notice') !== String(state.notice.serial)) {
     $('status').textContent = childName(state.notice.animal)+' の週間予定を確認してね。';
     sessionStorage.setItem('notice',String(state.notice.serial));
+    // On the TV the notice floats over the board, so let it fade after a while.
+    if (largeScreen.matches) {
+      const text = $('status').textContent;
+      setTimeout(() => { if ($('status').textContent === text) $('status').textContent = ''; }, 20000);
+    }
   }
   const [,month,day] = state.date.split('-');
   $('date').textContent = Number(month)+'がつ '+Number(day)+'にち（'+daysJa[state.weekday]+'）';
@@ -492,17 +497,24 @@ async function refresh() {
     }
   }
 }
-$('cards').onkeydown = event => {
+// Remote-control D-pad: move focus between visible buttons anywhere on the page.
+document.addEventListener('keydown', event => {
   const keys = {ArrowLeft:[-1,0], ArrowRight:[1,0], ArrowUp:[0,-1], ArrowDown:[0,1]};
   const dir = keys[event.key];
-  if (!dir || event.target.tagName !== 'BUTTON') return;
+  if (!dir || ['INPUT','SELECT','TEXTAREA'].includes(event.target.tagName)) return;
+  const visible = [...document.querySelectorAll('main button')].filter(b => !b.disabled && b.getClientRects().length);
+  if (event.target.tagName !== 'BUTTON') {
+    const first = visible.find(b => $('cards').contains(b)) || visible[0];
+    if (first) { event.preventDefault(); first.focus(); }
+    return;
+  }
   const center = button => {
     const rect = button.getBoundingClientRect();
     return [rect.left + rect.width/2, rect.top + rect.height/2];
   };
   const [x,y] = center(event.target);
   let best, min = Infinity;
-  for (const button of $('cards').querySelectorAll('button')) {
+  for (const button of visible) {
     const [bx,by] = center(button);
     const forward = (bx-x)*dir[0] + (by-y)*dir[1];
     const sideways = Math.abs((by-y)*dir[0] + (bx-x)*dir[1]);
@@ -511,8 +523,8 @@ $('cards').onkeydown = event => {
       min = forward + 4*sideways;
     }
   }
-  if (best) { event.preventDefault(); best.focus(); }
-};
+  if (best) { event.preventDefault(); best.focus(); best.scrollIntoView({block:'nearest'}); }
+});
 async function poll() {
   if (!token || busy || polling) return;
   polling = refresh();
