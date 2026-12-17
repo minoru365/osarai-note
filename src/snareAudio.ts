@@ -90,6 +90,54 @@ export class SnareAudioEngine {
     osc.stop(now + 0.045);
   }
 
+  /** Bright chime for combo milestones (5, 10, 15...). */
+  playComboChime(combo: number): void {
+    const ctx = this.ensureContext();
+    if (!ctx) return;
+    const now = ctx.currentTime;
+    const base = combo >= 15 ? 784 : combo >= 10 ? 659.25 : 523.25;
+    const notes = [base, base * 1.25, base * 1.5];
+    notes.forEach((freq, idx) => {
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = "triangle";
+      const t = now + idx * 0.055;
+      osc.frequency.setValueAtTime(freq, t);
+      gain.gain.setValueAtTime(0.14, t);
+      gain.gain.exponentialRampToValueAtTime(0.001, t + 0.16);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(t);
+      osc.stop(t + 0.17);
+    });
+  }
+
+  /** Cheerful short fanfare on completing a 4-bar practice phrase. */
+  playFanfare(): void {
+    const ctx = this.ensureContext();
+    if (!ctx) return;
+    const now = ctx.currentTime;
+    const melody = [
+      { freq: 523.25, delay: 0, dur: 0.11 },
+      { freq: 659.25, delay: 0.1, dur: 0.11 },
+      { freq: 783.99, delay: 0.2, dur: 0.11 },
+      { freq: 1046.5, delay: 0.3, dur: 0.32 },
+    ];
+    for (const step of melody) {
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = "triangle";
+      const t = now + step.delay;
+      osc.frequency.setValueAtTime(step.freq, t);
+      gain.gain.setValueAtTime(0.18, t);
+      gain.gain.exponentialRampToValueAtTime(0.001, t + step.dur);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(t);
+      osc.stop(t + step.dur + 0.02);
+    }
+  }
+
   close(): void {
     void this.ctx?.close().catch(() => undefined);
     this.ctx = null;

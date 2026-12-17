@@ -1,14 +1,22 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { SnareAudioEngine } from "./snareAudio";
 import {
+  SNARE_CATEGORIES,
   SNARE_COMPLETION_POINTS,
   SNARE_PATTERNS,
-  SNARE_PRACTICE_BARS,
+  TIME_SIGNATURE_META,
+  evaluateSnareRank,
+  getEffectiveBars,
   judgeSnareHit,
+  resolvePatternNotes,
   stepDurationMs,
+  type SnareCategory,
   type SnareHand,
   type SnarePattern,
+  type SnareRank,
+  type SnareTimeSignature,
 } from "./snarePatterns";
+import { SnareScore, type NoteVisualResult } from "./SnareScore";
 import { studyStorage } from "./storage/indexedDb";
 
 type Props = {
@@ -16,42 +24,69 @@ type Props = {
 };
 
 type Mode = "practice" | "free";
-type RunState = "idle" | "demo" | "count-in" | "playing" | "complete";
+type RunState = "idle" | "demo" | "loop" | "count-in" | "playing" | "complete";
 
 type ExpectedHit = {
   index: number;
+  noteKey: string;
   timeMs: number;
   hand: SnareHand;
   accent: boolean;
   hit: boolean;
+  missed: boolean;
 };
 
 type PracticeSummary = {
   perfect: number;
   good: number;
   wrongHand: number;
+  maxCombo: number;
   totalNotes: number;
+  rank: SnareRank;
   pointsAwarded: number;
 };
 
+type PadBurst = {
+  id: number;
+  hand: SnareHand;
+  text: string;
+  tone: "perfect" | "good" | "combo" | "warn";
+};
+
 const MIN_BPM = 55;
-const MAX_BPM = 140;
+const MAX_BPM = 160;
+const TEMPO_PRESETS = [72, 88, 100, 120, 140] as const;
+
+const RANK_LABELS: Record<SnareRank, { title: string; badge: string }> = {
+  perfect: { title: "パーフェクト！！", badge: "★★★" },
+  great: { title: "すごい！バッチリ！", badge: "★★☆" },
+  good: { title: "よくできたよ！", badge: "★☆☆" },
+};
 
 export function SnareDrumPractice({ onHome }: Props) {
   const [mode, setMode] = useState<Mode>("practice");
+  const [selectedCategory, setSelectedCategory] = useState<SnareCategory>("きほん");
   const [patternId, setPatternId] = useState<string>(SNARE_PATTERNS[0].id);
+  const [flipHands, setFlipHands] = useState(false);
   const [bpm, setBpm] = useState<number>(SNARE_PATTERNS[0].defaultBpm);
   const [metronomeOn, setMetronomeOn] = useState(true);
+  const [guideSnareOn, setGuideSnareOn] = useState(true);
   const [accentMode, setAccentMode] = useState(false);
 
   const [runState, setRunState] = useState<RunState>("idle");
-  const [activeStep, setActiveStep] = useState<number>(-1);
+  const [activeGlobalStep, setActiveGlobalStep] = useState<number>(-1);
   const [currentBar, setCurrentBar] = useState(0);
-  const [countInBeat, setCountInBeat] = useState(0);
+  const [countInText, setCountInText] = useState("");
+  const [freeTimeSig, setFreeTimeSig] = useState<SnareTimeSignature>("4/4");
   const [freeBeat, setFreeBeat] = useState(-1);
   const [freeMetronomeRunning, setFreeMetronomeRunning] = useState(false);
 
-  const [judgeText, setJudgeText] = useState("「お手本をきく」か「練習スタート」をおしてね");
+  const [combo, setCombo] = useState(0);
+  const [comboMilestone, setComboMilestone] = useState<string | null>(null);
+  const [noteResults, setNoteResults] = useState<Map<string, NoteVisualResult>>(() => new Map());
+  const [padBursts, setPadBursts] = useState<PadBurst[]>([]);
+
+  const [judgeText, setJudgeText] = useState("「お手本」か「練習スタート」をおしてね");
   const [judgeTone, setJudgeTone] = useState<"idle" | "perfect" | "good" | "warn">("idle");
   const [padFlash, setPadFlash] = useState<{ L: boolean; R: boolean }>({ L: false, R: false });
   const [summary, setSummary] = useState<PracticeSummary | null>(null);
@@ -59,8 +94,9 @@ export function SnareDrumPractice({ onHome }: Props) {
   const audioRef = useRef<SnareAudioEngine | null>(null);
   const timerRef = useRef<number | null>(null);
   const rafRef = useRef<number | null>(null);
+  const burstIdRef = useRef(0);
   const expectedHitsRef = useRef<ExpectedHit[]>([]);
-  const statsRef = useRef({ perfect: 0, good: 0, wrongHand: 0 });
+  const statsRef = useRef({ perfect: 0, good: 0, wrongHand: 0, combo: 0, maxCombo: 0 });
   const runStateRef = useRef<RunState>("idle");
   runStateRef.current = runState;
 
@@ -69,13 +105,21 @@ export function SnareDrumPractice({ onHome }: Props) {
     [patternId],
   );
 
-  const noteByStep = useMemo(() => {
+  const categoryPatterns = useMemo(
+    () => SNARE_PATTERNS.filter((item) => item.category === selectedCategory),
+    [selectedCategory],
+  );
+
+  const meta = TIME_SIGNATURE_META[pattern.timeSignature];
+  const effectiveBars = useMemo(() => getEffectiveBars(pattern, flipHands), [pattern, flipHands]);
+  const resolvedNotes = useMemo(() => resolvePatternNotes(pattern, flipHands), [pattern, flipHands]);
+  const noteByGlobalStep = useMemo(() => {
     const map = new Map<number, { hand: SnareHand; accent: boolean }>();
-    for (const note of pattern.notes) {
-      map.set(note.step, { hand: note.hand, accent: Boolean(note.accent) });
+    for (const note of resolvedNotes) {
+      map.set(note.globalStep, { hand: note.hand, accent: note.accent });
     }
     return map;
-  }, [pattern]);
+  }, [resolvedNotes]);
 
   const getAudio = () => {
     if (!audioRef.current) audioRef.current = new SnareAudioEngine();
@@ -92,9 +136,9 @@ export function SnareDrumPractice({ onHome }: Props) {
       rafRef.current = null;
     }
     setRunState("idle");
-    setActiveStep(-1);
+    setActiveGlobalStep(-1);
     setCurrentBar(0);
-    setCountInBeat(0);
+    setCountInText("");
     setFreeBeat(-1);
     setFreeMetronomeRunning(false);
   }, []);
@@ -104,12 +148,35 @@ export function SnareDrumPractice({ onHome }: Props) {
     audioRef.current?.close();
   }, [stopAll]);
 
+  const resetVisualFeedback = useCallback(() => {
+    setSummary(null);
+    setCombo(0);
+    setComboMilestone(null);
+    setNoteResults(new Map());
+    setPadBursts([]);
+  }, []);
+
+  const selectCategory = (category: SnareCategory) => {
+    stopAll();
+    resetVisualFeedback();
+    setSelectedCategory(category);
+    const first = SNARE_PATTERNS.find((item) => item.category === category);
+    if (first) {
+      setPatternId(first.id);
+      setBpm(first.defaultBpm);
+      if (!first.canFlipHands) setFlipHands(false);
+    }
+    setJudgeText("「お手本」か「練習スタート」をおしてね");
+    setJudgeTone("idle");
+  };
+
   const selectPattern = (next: SnarePattern) => {
     stopAll();
+    resetVisualFeedback();
     setPatternId(next.id);
     setBpm(next.defaultBpm);
-    setSummary(null);
-    setJudgeText("「お手本をきく」か「練習スタート」をおしてね");
+    if (!next.canFlipHands) setFlipHands(false);
+    setJudgeText("「お手本」か「練習スタート」をおしてね");
     setJudgeTone("idle");
   };
 
@@ -118,6 +185,14 @@ export function SnareDrumPractice({ onHome }: Props) {
     window.setTimeout(() => {
       setPadFlash((prev) => ({ ...prev, [hand]: false }));
     }, 110);
+  }, []);
+
+  const spawnBurst = useCallback((hand: SnareHand, text: string, tone: PadBurst["tone"]) => {
+    const id = ++burstIdRef.current;
+    setPadBursts((prev) => [...prev.slice(-4), { id, hand, text, tone }]);
+    window.setTimeout(() => {
+      setPadBursts((prev) => prev.filter((item) => item.id !== id));
+    }, 650);
   }, []);
 
   const triggerHit = useCallback((hand: SnareHand, forceAccent = false) => {
@@ -133,7 +208,7 @@ export function SnareDrumPractice({ onHome }: Props) {
     let bestDelta = Infinity;
     for (let i = 0; i < hits.length; i += 1) {
       const target = hits[i];
-      if (target.hit) continue;
+      if (target.hit || target.missed) continue;
       const delta = now - target.timeMs;
       if (Math.abs(delta) < Math.abs(bestDelta)) {
         bestDelta = delta;
@@ -147,20 +222,48 @@ export function SnareDrumPractice({ onHome }: Props) {
     if (result === "miss") return;
 
     target.hit = true;
-    if (result === "perfect") {
-      statsRef.current.perfect += 1;
-      setJudgeText("ピッタリ！");
-      setJudgeTone("perfect");
-    } else if (result === "good") {
-      statsRef.current.good += 1;
-      setJudgeText("おしい！ いい感じ！");
-      setJudgeTone("good");
+    setNoteResults((prev) => {
+      const next = new Map(prev);
+      next.set(target.noteKey, result);
+      return next;
+    });
+
+    if (result === "perfect" || result === "good") {
+      if (result === "perfect") statsRef.current.perfect += 1;
+      else statsRef.current.good += 1;
+
+      statsRef.current.combo += 1;
+      const nextCombo = statsRef.current.combo;
+      if (nextCombo > statsRef.current.maxCombo) {
+        statsRef.current.maxCombo = nextCombo;
+      }
+      setCombo(nextCombo);
+
+      if (nextCombo > 0 && nextCombo % 5 === 0) {
+        const banner = nextCombo >= 15
+          ? `★ ${nextCombo}コンボ！すごいぞ！`
+          : nextCombo >= 10
+            ? `★ ${nextCombo}コンボ！ノってきた！`
+            : `★ ${nextCombo}コンボ！`;
+        setComboMilestone(banner);
+        getAudio().playComboChime(nextCombo);
+        spawnBurst(hand, `${nextCombo}コンボ！`, "combo");
+        window.setTimeout(() => setComboMilestone(null), 1100);
+      } else {
+        spawnBurst(hand, result === "perfect" ? "★ ピッタリ！" : "いい感じ！", result);
+      }
+
+      setJudgeText(result === "perfect" ? "★ ピッタリ！" : "おしい！ いい感じ！");
+      setJudgeTone(result);
     } else {
       statsRef.current.wrongHand += 1;
-      setJudgeText(`タイミングOK！（次は ${target.hand === "R" ? "みぎ R" : "ひだり L"}）`);
+      statsRef.current.combo = 0;
+      setCombo(0);
+      spawnBurst(hand, target.hand === "R" ? "つぎは R" : "つぎは L", "warn");
+      setJudgeText(`タイミングOK！（ここは ${target.hand === "R" ? "みぎ R" : "ひだり L"} だよ）`);
       setJudgeTone("warn");
     }
-  }, [accentMode, flashPad]);
+  }, [accentMode, flashPad, spawnBurst]);
 
   useEffect(() => {
     const handleKeyDown = (event: KeyboardEvent) => {
@@ -177,17 +280,22 @@ export function SnareDrumPractice({ onHome }: Props) {
     return () => window.removeEventListener("keydown", handleKeyDown);
   }, [triggerHit]);
 
-  const startDemo = () => {
+  const startGuidePlayback = (loop: boolean) => {
     stopAll();
-    setSummary(null);
-    setRunState("demo");
-    setJudgeText("お手本をきいて リズムをおぼえよう！");
+    resetVisualFeedback();
+    setRunState(loop ? "loop" : "demo");
+    setJudgeText(
+      loop
+        ? "くりかえし再生中！ 実物のパッドでも譜面を見ながらたたけるよ"
+        : "お手本をきいて リズムと手順をおぼえよう！",
+    );
     setJudgeTone("idle");
 
-    const stepMs = stepDurationMs(bpm);
-    const totalSteps = 32; // 2 bars
+    const stepMs = stepDurationMs(bpm, pattern.timeSignature);
+    const totalPhraseSteps = pattern.bars.length * meta.stepsPerBar;
+    const countInSteps = loop ? meta.stepsPerBar : 0;
     const startTime = performance.now() + 120;
-    let lastPlayedStep = -1;
+    let lastGlobalStep = -1;
 
     const tick = () => {
       const elapsed = performance.now() - startTime;
@@ -195,24 +303,38 @@ export function SnareDrumPractice({ onHome }: Props) {
         rafRef.current = window.requestAnimationFrame(tick);
         return;
       }
-      const globalStep = Math.floor(elapsed / stepMs);
-      if (globalStep >= totalSteps) {
+      const rawStep = Math.floor(elapsed / stepMs);
+      if (!loop && rawStep >= totalPhraseSteps) {
         stopAll();
         setJudgeText("お手本おわり！ 練習スタートをおしてたたいてみよう");
         return;
       }
-      if (globalStep > lastPlayedStep) {
-        lastPlayedStep = globalStep;
-        const barStep = globalStep % 16;
-        setActiveStep(barStep);
-        setCurrentBar(Math.floor(globalStep / 16) + 1);
-        if (metronomeOn && barStep % 4 === 0) {
-          getAudio().playClick(barStep === 0);
-        }
-        const note = noteByStep.get(barStep);
-        if (note) {
-          getAudio().hitSnare(note.accent);
-          flashPad(note.hand);
+
+      if (rawStep > lastGlobalStep) {
+        lastGlobalStep = rawStep;
+        if (rawStep < countInSteps) {
+          const beatIdx = meta.clickSteps.indexOf(rawStep);
+          if (beatIdx !== -1) {
+            getAudio().playClick(meta.strongClickSteps.includes(rawStep));
+            setCountInText(`${beatIdx + 1}`);
+          }
+        } else {
+          if (countInSteps > 0 && rawStep === countInSteps) setCountInText("");
+          const phraseStep = (rawStep - countInSteps) % totalPhraseSteps;
+          const barIndex = Math.floor(phraseStep / meta.stepsPerBar);
+          const stepInBar = phraseStep % meta.stepsPerBar;
+
+          setActiveGlobalStep(phraseStep);
+          setCurrentBar(barIndex + 1);
+
+          if (metronomeOn && meta.clickSteps.includes(stepInBar)) {
+            getAudio().playClick(meta.strongClickSteps.includes(stepInBar));
+          }
+          const note = noteByGlobalStep.get(phraseStep);
+          if (note && (guideSnareOn || !loop)) {
+            getAudio().hitSnare(note.accent);
+            flashPad(note.hand);
+          }
         }
       }
       rafRef.current = window.requestAnimationFrame(tick);
@@ -222,55 +344,85 @@ export function SnareDrumPractice({ onHome }: Props) {
 
   const startPractice = () => {
     stopAll();
-    setSummary(null);
-    statsRef.current = { perfect: 0, good: 0, wrongHand: 0 };
+    resetVisualFeedback();
+    statsRef.current = { perfect: 0, good: 0, wrongHand: 0, combo: 0, maxCombo: 0 };
     setRunState("count-in");
     setJudgeText("カウントに合わせて スタート！");
     setJudgeTone("idle");
 
-    const stepMs = stepDurationMs(bpm);
-    const countInSteps = 16; // 1 bar count-in
-    const playSteps = SNARE_PRACTICE_BARS * 16;
+    const stepMs = stepDurationMs(bpm, pattern.timeSignature);
+    const countInSteps = meta.stepsPerBar;
+    const playSteps = pattern.bars.length * meta.stepsPerBar;
     const startTime = performance.now() + 120;
 
-    // Precompute every expected hit timestamp for all 4 bars
-    const hits: ExpectedHit[] = [];
-    for (let bar = 0; bar < SNARE_PRACTICE_BARS; bar += 1) {
-      for (const note of pattern.notes) {
-        const globalStep = countInSteps + bar * 16 + note.step;
-        hits.push({
-          index: hits.length,
-          timeMs: startTime + globalStep * stepMs,
-          hand: note.hand,
-          accent: Boolean(note.accent),
-          hit: false,
-        });
-      }
-    }
+    const hits: ExpectedHit[] = resolvedNotes.map((note, idx) => ({
+      index: idx,
+      noteKey: `${note.barIndex}:${note.itemIndex}`,
+      timeMs: startTime + (countInSteps + note.globalStep) * stepMs,
+      hand: note.hand,
+      accent: note.accent,
+      hit: false,
+      missed: false,
+    }));
     expectedHitsRef.current = hits;
 
     let lastStep = -1;
     const tick = () => {
-      const elapsed = performance.now() - startTime;
+      const now = performance.now();
+      const elapsed = now - startTime;
       if (elapsed < 0) {
         rafRef.current = window.requestAnimationFrame(tick);
         return;
       }
+
+      // Check for missed notes to reset combo accurately
+      if (runStateRef.current === "playing") {
+        let missedAny = false;
+        for (const h of expectedHitsRef.current) {
+          if (!h.hit && !h.missed && now - h.timeMs > 235) {
+            h.missed = true;
+            missedAny = true;
+          }
+        }
+        if (missedAny && statsRef.current.combo > 0) {
+          statsRef.current.combo = 0;
+          setCombo(0);
+        }
+      }
+
       const globalStep = Math.floor(elapsed / stepMs);
       if (globalStep >= countInSteps + playSteps + 2) {
         stopAll();
         const finalStats = { ...statsRef.current };
         const totalNotes = hits.length;
+        const rank = evaluateSnareRank(finalStats.perfect, finalStats.good, totalNotes);
         setRunState("complete");
-        setJudgeText("4小節たたききったよ！ おつかれさま！");
+        setJudgeText(`${RANK_LABELS[rank].badge} ${RANK_LABELS[rank].title}`);
         setJudgeTone("perfect");
+        getAudio().playFanfare();
 
         void studyStorage.awardPracticePoints(SNARE_COMPLETION_POINTS, new Date().toISOString())
           .then(() => {
-            setSummary({ ...finalStats, totalNotes, pointsAwarded: SNARE_COMPLETION_POINTS });
+            setSummary({
+              perfect: finalStats.perfect,
+              good: finalStats.good,
+              wrongHand: finalStats.wrongHand,
+              maxCombo: finalStats.maxCombo,
+              totalNotes,
+              rank,
+              pointsAwarded: SNARE_COMPLETION_POINTS,
+            });
           })
           .catch(() => {
-            setSummary({ ...finalStats, totalNotes, pointsAwarded: 0 });
+            setSummary({
+              perfect: finalStats.perfect,
+              good: finalStats.good,
+              wrongHand: finalStats.wrongHand,
+              maxCombo: finalStats.maxCombo,
+              totalNotes,
+              rank,
+              pointsAwarded: 0,
+            });
           });
         return;
       }
@@ -278,23 +430,26 @@ export function SnareDrumPractice({ onHome }: Props) {
       if (globalStep > lastStep) {
         lastStep = globalStep;
         if (globalStep < countInSteps) {
-          const beat = Math.floor(globalStep / 4) + 1;
-          setCountInBeat(beat);
-          if (globalStep % 4 === 0) {
-            getAudio().playClick(globalStep === 0);
-            setJudgeText(`${beat}・${beat === 4 ? "スタート！" : ""}`);
+          const beatIdx = meta.clickSteps.indexOf(globalStep);
+          if (beatIdx !== -1) {
+            const beatNum = beatIdx + 1;
+            const isLastBeat = beatNum === meta.beatsPerBar;
+            getAudio().playClick(meta.strongClickSteps.includes(globalStep));
+            setCountInText(`${beatNum}`);
+            setJudgeText(isLastBeat ? `${beatNum}・スタート！` : `${beatNum}・`);
           }
         } else if (globalStep < countInSteps + playSteps) {
           if (runStateRef.current !== "playing") {
             setRunState("playing");
-            setCountInBeat(0);
+            setCountInText("");
           }
-          const playStep = globalStep - countInSteps;
-          const barStep = playStep % 16;
-          setActiveStep(barStep);
-          setCurrentBar(Math.floor(playStep / 16) + 1);
-          if (metronomeOn && barStep % 4 === 0) {
-            getAudio().playClick(barStep === 0);
+          const phraseStep = globalStep - countInSteps;
+          const barIndex = Math.floor(phraseStep / meta.stepsPerBar);
+          const stepInBar = phraseStep % meta.stepsPerBar;
+          setActiveGlobalStep(phraseStep);
+          setCurrentBar(barIndex + 1);
+          if (metronomeOn && meta.clickSteps.includes(stepInBar)) {
+            getAudio().playClick(meta.strongClickSteps.includes(stepInBar));
           }
         }
       }
@@ -310,95 +465,151 @@ export function SnareDrumPractice({ onHome }: Props) {
     }
     stopAll();
     setFreeMetronomeRunning(true);
+    const freeMeta = TIME_SIGNATURE_META[freeTimeSig];
+    const beatMs = Math.round(stepDurationMs(bpm, freeTimeSig) * freeMeta.stepsPerBeat);
     let beat = 0;
     const playBeat = () => {
       setFreeBeat(beat);
-      getAudio().playClick(beat === 0);
-      beat = (beat + 1) % 4;
+      const stepInBar = freeMeta.clickSteps[beat] ?? 0;
+      getAudio().playClick(freeMeta.strongClickSteps.includes(stepInBar));
+      beat = (beat + 1) % freeMeta.beatsPerBar;
     };
     playBeat();
-    timerRef.current = window.setInterval(playBeat, Math.round(60_000 / bpm));
+    timerRef.current = window.setInterval(playBeat, beatMs);
   };
 
-  useEffect(() => {
-    if (!freeMetronomeRunning) return undefined;
-    if (timerRef.current !== null) window.clearInterval(timerRef.current);
-    let beat = 0;
-    timerRef.current = window.setInterval(() => {
-      setFreeBeat(beat);
-      getAudio().playClick(beat === 0);
-      beat = (beat + 1) % 4;
-    }, Math.round(60_000 / bpm));
-    return undefined;
-  }, [bpm, freeMetronomeRunning]);
-
-  const adjustBpm = (delta: number) => {
-    setBpm((current) => Math.max(MIN_BPM, Math.min(MAX_BPM, current + delta)));
+  const changeBpm = (next: number) => {
+    const clamped = Math.max(MIN_BPM, Math.min(MAX_BPM, next));
+    setBpm(clamped);
+    if (freeMetronomeRunning) {
+      stopAll();
+    }
   };
 
-  const switchMode = (nextMode: Mode) => {
-    stopAll();
-    setSummary(null);
-    setMode(nextMode);
-  };
-
-  const isRunning = runState === "demo" || runState === "count-in" || runState === "playing";
+  const isRunning = runState === "demo" || runState === "loop" || runState === "count-in" || runState === "playing";
+  const freeBeatsCount = TIME_SIGNATURE_META[freeTimeSig].beatsPerBar;
 
   return (
-    <div className="app-shell snare-shell">
-      <header className="topbar practice-topbar">
-        <button className="brand brand-button" type="button" onClick={onHome}>
-          <span className="brand-mark">学</span><span>おさらいノート</span>
-        </button>
-        <div className="spike-label">スネアドラム</div>
-        <div className="practice-header-end">
-          <button className="compact-header-button" type="button" onClick={onHome}>ホーム</button>
+    <div className="app-shell">
+      <header className="top-bar">
+        <div className="brand">
+          <button type="button" className="home-chip" onClick={() => { stopAll(); onHome(); }}>
+            ← ホーム
+          </button>
+          <h1>スネアドラム練習</h1>
+        </div>
+        <div className="top-actions">
+          <div className="segmented" role="tablist" aria-label="スネア練習モード">
+            <button
+              type="button"
+              role="tab"
+              aria-selected={mode === "practice"}
+              className={mode === "practice" ? "active" : ""}
+              onClick={() => { stopAll(); setMode("practice"); }}
+            >
+              リズム譜練習
+            </button>
+            <button
+              type="button"
+              role="tab"
+              aria-selected={mode === "free"}
+              className={mode === "free" ? "active" : ""}
+              onClick={() => { stopAll(); setMode("free"); }}
+            >
+              じゆうたたき
+            </button>
+          </div>
         </div>
       </header>
 
       <main className="snare-workspace">
         <section className="snare-panel">
           <div className="snare-top-bar">
-            <div className="segmented" role="tablist" aria-label="スネアの練習モード">
-              <button
-                type="button"
-                role="tab"
-                aria-selected={mode === "practice"}
-                className={mode === "practice" ? "selected" : ""}
-                onClick={() => switchMode("practice")}
-              >
-                リズム練習
+            <div className="snare-tempo-controls" aria-label="テンポ調整">
+              <button type="button" onClick={() => changeBpm(bpm - 5)} disabled={isRunning || bpm <= MIN_BPM}>
+                −5
               </button>
-              <button
-                type="button"
-                role="tab"
-                aria-selected={mode === "free"}
-                className={mode === "free" ? "selected" : ""}
-                onClick={() => switchMode("free")}
-              >
-                じゆうたたき
+              <span className="snare-bpm-label">
+                {pattern.bpmUnitLabel} = <strong>{bpm}</strong>
+              </span>
+              <button type="button" onClick={() => changeBpm(bpm + 5)} disabled={isRunning || bpm >= MAX_BPM}>
+                ＋5
               </button>
+              <div className="snare-tempo-presets" aria-label="よく使うテンポ">
+                {TEMPO_PRESETS.map((preset) => (
+                  <button
+                    key={preset}
+                    type="button"
+                    className={`snare-preset-btn${bpm === preset ? " active" : ""}`}
+                    onClick={() => changeBpm(preset)}
+                    disabled={isRunning}
+                  >
+                    {preset}
+                  </button>
+                ))}
+              </div>
             </div>
 
-            <div className="snare-tempo-controls" aria-label="テンポ設定">
-              <button type="button" onClick={() => adjustBpm(-5)} disabled={isRunning} aria-label="テンポを5おそく">−5</button>
-              <span className="snare-bpm-label">BPM <strong>{bpm}</strong></span>
-              <button type="button" onClick={() => adjustBpm(5)} disabled={isRunning} aria-label="テンポを5はやく">＋5</button>
+            <div className="snare-controls-row">
+              <label className="snare-toggle">
+                <input
+                  type="checkbox"
+                  checked={metronomeOn}
+                  onChange={(e) => setMetronomeOn(e.target.checked)}
+                />
+                <span>メトロノーム</span>
+              </label>
+              {mode === "practice" && (
+                <label className="snare-toggle">
+                  <input
+                    type="checkbox"
+                    checked={guideSnareOn}
+                    onChange={(e) => setGuideSnareOn(e.target.checked)}
+                  />
+                  <span>お手本スネア音</span>
+                </label>
+              )}
+              <label className="snare-toggle">
+                <input
+                  type="checkbox"
+                  checked={accentMode}
+                  onChange={(e) => setAccentMode(e.target.checked)}
+                />
+                <span>つよく打つ</span>
+              </label>
             </div>
           </div>
 
           {mode === "practice" ? (
             <>
-              <div className="snare-pattern-list" role="group" aria-label="練習パターンをえらぶ">
-                {SNARE_PATTERNS.map((item) => (
+              <div className="snare-category-tabs" role="tablist" aria-label="拍子とレベル">
+                {SNARE_CATEGORIES.map((category) => (
+                  <button
+                    key={category}
+                    type="button"
+                    role="tab"
+                    aria-selected={selectedCategory === category}
+                    className={`snare-category-tab${selectedCategory === category ? " active" : ""}`}
+                    onClick={() => selectCategory(category)}
+                    disabled={isRunning}
+                  >
+                    {category}
+                  </button>
+                ))}
+              </div>
+
+              <div className="snare-pattern-list" role="listbox" aria-label="練習フレーズ一覧">
+                {categoryPatterns.map((item) => (
                   <button
                     key={item.id}
                     type="button"
-                    className={`snare-pattern-chip ${item.id === pattern.id ? "selected" : ""}`}
-                    disabled={isRunning}
+                    role="option"
+                    aria-selected={item.id === pattern.id}
+                    className={`snare-pattern-chip${item.id === pattern.id ? " selected" : ""}`}
                     onClick={() => selectPattern(item)}
+                    disabled={isRunning}
                   >
-                    <small>{item.level}</small>
+                    <small>{item.timeSignature}</small>
                     <span>{item.name}</span>
                   </button>
                 ))}
@@ -408,106 +619,144 @@ export function SnareDrumPractice({ onHome }: Props) {
                 <div className="snare-score-head">
                   <div>
                     <h2>{pattern.name}</h2>
-                    <p>{pattern.rhythmWords} — {pattern.description}</p>
+                    <p>{pattern.description}</p>
+                    {pattern.tip && <p className="snare-tip">ポイント：{pattern.tip}</p>}
                   </div>
-                  <span className="snare-bar-badge">
-                    {runState === "count-in"
-                      ? `カウント ${countInBeat}`
-                      : runState === "playing"
-                        ? `${currentBar} / ${SNARE_PRACTICE_BARS}小節`
-                        : runState === "demo"
-                          ? `お手本 ${currentBar} / 2小節`
-                          : `${SNARE_PRACTICE_BARS}小節`}
-                  </span>
-                </div>
-
-                <div className="snare-grid" aria-label="1小節のリズム譜">
-                  {Array.from({ length: 16 }, (_, step) => {
-                    const note = noteByStep.get(step);
-                    const isBeatHead = step % 4 === 0;
-                    const isActive = activeStep === step;
-                    return (
-                      <div
-                        key={step}
-                        className={`snare-cell ${isBeatHead ? "is-beat" : ""} ${note ? `has-note hand-${note.hand}` : ""} ${isActive ? "is-active" : ""}`}
-                      >
-                        <span className="snare-beat-num">{isBeatHead ? step / 4 + 1 : ""}</span>
-                        {note ? (
-                          <>
-                            <span className="snare-accent-mark">{note.accent ? ">" : ""}</span>
-                            <strong className="snare-hand-badge">{note.hand}</strong>
-                          </>
-                        ) : (
-                          <span className="snare-rest-dot" aria-hidden="true">·</span>
-                        )}
+                  <div className="snare-head-badges">
+                    {pattern.canFlipHands ? (
+                      <div className="snare-hand-switch" role="group" aria-label="開始する手">
+                        <button
+                          type="button"
+                          className={!flipHands ? "active" : ""}
+                          onClick={() => { resetVisualFeedback(); setFlipHands(false); }}
+                          disabled={isRunning}
+                        >
+                          Rスタート
+                        </button>
+                        <button
+                          type="button"
+                          className={flipHands ? "active" : ""}
+                          onClick={() => { resetVisualFeedback(); setFlipHands(true); }}
+                          disabled={isRunning}
+                        >
+                          Lスタート
+                        </button>
                       </div>
-                    );
-                  })}
+                    ) : (
+                      <span className="snare-bar-badge">
+                        {pattern.id.includes("right") ? "みぎ手 R だけ" : "ひだり手 L だけ"}
+                      </span>
+                    )}
+                    <div className="snare-bar-badge">
+                      {runState === "count-in"
+                        ? `カウント ${countInText || "1"} / ${meta.beatsPerBar}`
+                        : runState === "playing"
+                          ? `${currentBar} / ${pattern.bars.length} 小節`
+                          : runState === "demo"
+                            ? `お手本 ${currentBar} / ${pattern.bars.length} 小節`
+                            : runState === "loop"
+                              ? `くりかえし ${currentBar || 1} / ${pattern.bars.length} 小節`
+                              : `${pattern.timeSignature}拍子・${pattern.bars.length}小節`}
+                    </div>
+                  </div>
                 </div>
 
-                <div className={`snare-judge snare-judge-${judgeTone}`} role="status" aria-live="polite">
-                  {judgeText}
+                <SnareScore
+                  bars={effectiveBars}
+                  timeSignature={pattern.timeSignature}
+                  activeGlobalStep={activeGlobalStep}
+                  noteResults={noteResults}
+                />
+
+                <div className="snare-status-row">
+                  <div className={`snare-judge snare-judge-${judgeTone}`} aria-live="polite">
+                    {judgeText}
+                  </div>
+                  {combo >= 2 && (
+                    <div
+                      className={`snare-combo-badge${combo >= 10 ? " is-hot" : combo >= 5 ? " is-warm" : ""}`}
+                      aria-live="polite"
+                    >
+                      <strong>{combo}</strong>
+                      <span>コンボ！</span>
+                    </div>
+                  )}
                 </div>
+
+                {comboMilestone && (
+                  <div className="snare-combo-banner" role="status">
+                    {comboMilestone}
+                  </div>
+                )}
 
                 {summary && (
-                  <div className="snare-summary" role="status">
+                  <div className={`snare-summary snare-summary-${summary.rank}`} role="status">
+                    <span className="snare-summary-rank">
+                      {RANK_LABELS[summary.rank].badge} {RANK_LABELS[summary.rank].title}
+                    </span>
                     <span>ピッタリ <strong>{summary.perfect}</strong></span>
                     <span>おしい <strong>{summary.good}</strong></span>
-                    <span>手じゅんちがい <strong>{summary.wrongHand}</strong></span>
+                    <span>手順ちがい <strong>{summary.wrongHand}</strong></span>
+                    <span>さいだいコンボ <strong>{summary.maxCombo}</strong></span>
+                    <span>全 <strong>{summary.totalNotes}</strong> 音</span>
                     {summary.pointsAwarded > 0 && (
-                      <span className="snare-summary-points">＋{summary.pointsAwarded}ポイント！</span>
+                      <span className="snare-summary-points">＋{summary.pointsAwarded} ポイント！</span>
                     )}
                   </div>
                 )}
 
                 <div className="snare-controls-row">
-                  <button
-                    type="button"
-                    className="snare-primary-btn"
-                    onClick={isRunning ? stopAll : startPractice}
-                  >
-                    {isRunning ? "ストップ" : "練習スタート（4小節）"}
+                  <button type="button" className="snare-primary-btn" onClick={startPractice} disabled={isRunning}>
+                    練習スタート
                   </button>
-                  <button
-                    type="button"
-                    className="snare-secondary-btn"
-                    disabled={isRunning}
-                    onClick={startDemo}
-                  >
+                  <button type="button" className="snare-secondary-btn" onClick={() => startGuidePlayback(false)} disabled={isRunning}>
                     お手本をきく
                   </button>
-                  <label className="snare-toggle">
-                    <input
-                      type="checkbox"
-                      checked={metronomeOn}
-                      onChange={(event) => setMetronomeOn(event.target.checked)}
-                    />
-                    <span>メトロノーム</span>
-                  </label>
+                  <button type="button" className="snare-secondary-btn" onClick={() => startGuidePlayback(true)} disabled={isRunning}>
+                    くりかえしお手本
+                  </button>
+                  {isRunning && (
+                    <button type="button" className="snare-stop-btn" onClick={stopAll}>
+                      ストップ
+                    </button>
+                  )}
                 </div>
               </div>
             </>
           ) : (
             <div className="snare-free-card">
-              <div className="snare-free-beats" aria-label="メトロノームの拍">
-                {[0, 1, 2, 3].map((beat) => (
-                  <span key={beat} className={`snare-beat-lamp ${freeBeat === beat ? "is-lit" : ""}`}>
-                    {beat + 1}
+              <div className="snare-score-head">
+                <div>
+                  <h2>じゆうたたき</h2>
+                  <p>好きな拍子とテンポで、メトロノームに合わせてスネアをたたこう！</p>
+                </div>
+                <div className="snare-controls-row">
+                  <div className="snare-hand-switch" role="group" aria-label="自由叩きの拍子">
+                    {(["4/4", "2/4", "3/4", "6/8"] as const).map((sig) => (
+                      <button
+                        key={sig}
+                        type="button"
+                        className={freeTimeSig === sig ? "active" : ""}
+                        onClick={() => { stopAll(); setFreeTimeSig(sig); }}
+                      >
+                        {sig}
+                      </button>
+                    ))}
+                  </div>
+                  <button type="button" className="snare-primary-btn" onClick={toggleFreeMetronome}>
+                    {freeMetronomeRunning ? "メトロノーム停止" : "メトロノーム開始"}
+                  </button>
+                </div>
+              </div>
+              <div className="snare-free-beats" aria-label="メトロノーム拍表示">
+                {Array.from({ length: freeBeatsCount }, (_, index) => (
+                  <span
+                    key={index}
+                    className={`snare-beat-lamp${freeBeat === index ? " is-lit" : ""}`}
+                  >
+                    {index + 1}
                   </span>
                 ))}
-              </div>
-              <div className="snare-controls-row">
-                <button type="button" className="snare-primary-btn" onClick={toggleFreeMetronome}>
-                  {freeMetronomeRunning ? "メトロノームを止める" : "メトロノーム スタート"}
-                </button>
-                <label className="snare-toggle">
-                  <input
-                    type="checkbox"
-                    checked={accentMode}
-                    onChange={(event) => setAccentMode(event.target.checked)}
-                  />
-                  <span>つよく叩く（アクセント）</span>
-                </label>
               </div>
             </div>
           )}
@@ -515,28 +764,36 @@ export function SnareDrumPractice({ onHome }: Props) {
           <div className="snare-pads" role="group" aria-label="スネアドラムパッド">
             <button
               type="button"
-              className={`snare-pad snare-pad-left ${padFlash.L ? "is-hit" : ""}`}
-              onPointerDown={(event) => {
-                event.preventDefault();
-                triggerHit("L");
-              }}
+              className={`snare-pad snare-pad-left${padFlash.L ? " is-hit" : ""}`}
+              onPointerDown={(e) => { e.preventDefault(); triggerHit("L"); }}
+              onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); triggerHit("L"); } }}
             >
+              {padBursts.filter((b) => b.hand === "L").map((b) => (
+                <span key={b.id} className={`snare-pad-burst snare-burst-${b.tone}`} aria-hidden="true">
+                  {b.text}
+                </span>
+              ))}
               <strong>L</strong>
-              <span>ひだり</span>
+              <span>ひだり手</span>
             </button>
             <button
               type="button"
-              className={`snare-pad snare-pad-right ${padFlash.R ? "is-hit" : ""}`}
-              onPointerDown={(event) => {
-                event.preventDefault();
-                triggerHit("R");
-              }}
+              className={`snare-pad snare-pad-right${padFlash.R ? " is-hit" : ""}`}
+              onPointerDown={(e) => { e.preventDefault(); triggerHit("R"); }}
+              onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); triggerHit("R"); } }}
             >
+              {padBursts.filter((b) => b.hand === "R").map((b) => (
+                <span key={b.id} className={`snare-pad-burst snare-burst-${b.tone}`} aria-hidden="true">
+                  {b.text}
+                </span>
+              ))}
               <strong>R</strong>
-              <span>みぎ</span>
+              <span>みぎ手</span>
             </button>
           </div>
-          <p className="snare-pad-hint">両手でL・Rを交互にタップ！（パソコンは F / J キーでもたたけます）</p>
+          <p className="snare-pad-hint">
+            タブレット・スマホはパッドをタップ（PCは F / ← でひだり手、J / → でみぎ手・Shiftでつよく打つ）
+          </p>
         </section>
       </main>
     </div>
