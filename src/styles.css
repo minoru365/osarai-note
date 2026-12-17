@@ -1029,24 +1029,27 @@ button.collection-cell { cursor: pointer; }
 /* Snare Drum Practice */
 .snare-workspace { padding: 20px 24px 28px; display: grid; justify-items: center; align-content: start; }
 .snare-panel { width: min(980px, 100%); display: grid; gap: 16px; padding: 24px 28px; border: 1px solid #d9e2d7; border-radius: 22px; background: #fffefa; box-shadow: 0 12px 30px rgba(53, 77, 65, .08); }
+.snare-panel > * { min-width: 0; }
+.snare-mode-bar { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
 .snare-top-bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
-.snare-tempo-controls { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-.snare-tempo-controls button { min-width: 48px; min-height: 44px; padding: 0 12px; border: 1px solid #bfcfc5; border-radius: 12px; color: #2a5443; background: #fff; cursor: pointer; font-size: 15px; font-weight: 700; }
-.snare-tempo-presets { display: flex; align-items: center; gap: 6px; margin-left: 4px; }
-.snare-preset-btn { min-width: 44px !important; padding: 0 10px !important; font-size: 14px !important; }
-.snare-preset-btn.active { border-color: #2f755c !important; color: #fff !important; background: #2f755c !important; }
-.snare-bpm-label { min-width: 88px; text-align: center; color: #365c4c; font-size: 16px; font-weight: 700; }
-.snare-bpm-label strong { font-size: 22px; color: #1f4738; }
+.snare-compact-bar { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; min-width: 0; }
+.snare-picker-group { flex: 1 1 240px; display: flex; align-items: center; gap: 6px; min-width: 0; max-width: 100%; }
+.snare-nav-btn { min-width: 44px; min-height: 46px; border: 1px solid #bfcfc5; border-radius: 12px; color: #2a5443; background: #fff; cursor: pointer; font-size: 16px; font-weight: 700; flex-shrink: 0; }
+.snare-pattern-select { flex: 1 1 0; width: 0; min-width: 0; max-width: 100%; min-height: 46px; padding: 0 10px; border: 2px solid #96b8a6; border-radius: 12px; color: #1f3a30; background: #fff; font-size: 15px; font-weight: 700; cursor: pointer; text-overflow: ellipsis; }
+.snare-right-tools { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.snare-settings-btn { min-height: 46px; padding: 0 14px; border: 1px solid #bfcfc5; border-radius: 12px; color: #2a5443; background: #f3f8f4; cursor: pointer; font-size: 14px; font-weight: 700; white-space: nowrap; }
+.snare-settings-btn.active { border-color: #2f755c; color: #fff; background: #2f755c; }
+.snare-settings-drawer { display: grid; gap: 10px; padding: 14px 16px; border: 1px solid #d5e2d8; border-radius: 14px; background: #f3f8f4; }
+.snare-drawer-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.snare-drawer-label { min-width: 72px; color: #365c4c; font-size: 14px; font-weight: 700; }
 
-.snare-category-tabs { display: flex; flex-wrap: wrap; gap: 8px; }
-.snare-category-tab { min-height: 44px; padding: 0 16px; border: 1px solid #c5d4cb; border-radius: 99px; color: #2a4f40; background: #f3f8f4; cursor: pointer; font-size: 15px; font-weight: 700; }
-.snare-category-tab.active { border-color: #2f755c; color: #fff; background: #2f755c; }
-
-.snare-pattern-list { display: flex; flex-wrap: wrap; gap: 8px; }
-.snare-pattern-chip { min-height: 46px; display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px; border: 1px solid #cbd7cf; border-radius: 12px; color: #2b4e40; background: #f8fbf7; cursor: pointer; font-size: 14px; font-weight: 700; text-align: left; }
-.snare-pattern-chip small { padding: 2px 8px; border-radius: 99px; color: #245744; background: #dff0e5; font-size: 14px; }
-.snare-pattern-chip.selected { border-color: #2f755c; color: #fff; background: #2f755c; }
-.snare-pattern-chip.selected small { color: #1d4d3a; background: #fff; }
+.snare-tempo-controls { display: flex; align-items: center; gap: 6px; flex-wrap: nowrap; }
+.snare-tempo-controls button { min-width: 44px; min-height: 44px; padding: 0 10px; border: 1px solid #bfcfc5; border-radius: 12px; color: #2a5443; background: #fff; cursor: pointer; font-size: 15px; font-weight: 700; }
+.snare-tempo-presets { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.snare-preset-btn { min-width: 44px; min-height: 44px; padding: 0 10px; border: 1px solid #bfcfc5; border-radius: 12px; color: #2a5443; background: #fff; cursor: pointer; font-size: 14px; font-weight: 700; }
+.snare-preset-btn.active { border-color: #2f755c; color: #fff; background: #2f755c; }
+.snare-bpm-label { min-width: 82px; text-align: center; color: #365c4c; font-size: 15px; font-weight: 700; white-space: nowrap; }
+.snare-bpm-label strong { font-size: 21px; color: #1f4738; }
 
 .snare-score-card, .snare-free-card { display: grid; gap: 14px; padding: 18px 20px; border: 1px solid #dce6dd; border-radius: 18px; background: #f8fbf7; }
 .snare-score-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-wrap: wrap; }

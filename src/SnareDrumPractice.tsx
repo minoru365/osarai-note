@@ -10,7 +10,6 @@ import {
   judgeSnareHit,
   resolvePatternNotes,
   stepDurationMs,
-  type SnareCategory,
   type SnareHand,
   type SnarePattern,
   type SnareRank,
@@ -65,13 +64,13 @@ const RANK_LABELS: Record<SnareRank, { title: string; badge: string }> = {
 
 export function SnareDrumPractice({ onHome }: Props) {
   const [mode, setMode] = useState<Mode>("practice");
-  const [selectedCategory, setSelectedCategory] = useState<SnareCategory>("きほん");
   const [patternId, setPatternId] = useState<string>(SNARE_PATTERNS[0].id);
   const [flipHands, setFlipHands] = useState(false);
   const [bpm, setBpm] = useState<number>(SNARE_PATTERNS[0].defaultBpm);
   const [metronomeOn, setMetronomeOn] = useState(true);
   const [guideSnareOn, setGuideSnareOn] = useState(true);
   const [accentMode, setAccentMode] = useState(false);
+  const [settingsOpen, setSettingsOpen] = useState(false);
 
   const [runState, setRunState] = useState<RunState>("idle");
   const [activeGlobalStep, setActiveGlobalStep] = useState<number>(-1);
@@ -105,9 +104,9 @@ export function SnareDrumPractice({ onHome }: Props) {
     [patternId],
   );
 
-  const categoryPatterns = useMemo(
-    () => SNARE_PATTERNS.filter((item) => item.category === selectedCategory),
-    [selectedCategory],
+  const patternIndex = useMemo(
+    () => Math.max(0, SNARE_PATTERNS.findIndex((item) => item.id === pattern.id)),
+    [pattern.id],
   );
 
   const meta = TIME_SIGNATURE_META[pattern.timeSignature];
@@ -156,20 +155,6 @@ export function SnareDrumPractice({ onHome }: Props) {
     setPadBursts([]);
   }, []);
 
-  const selectCategory = (category: SnareCategory) => {
-    stopAll();
-    resetVisualFeedback();
-    setSelectedCategory(category);
-    const first = SNARE_PATTERNS.find((item) => item.category === category);
-    if (first) {
-      setPatternId(first.id);
-      setBpm(first.defaultBpm);
-      if (!first.canFlipHands) setFlipHands(false);
-    }
-    setJudgeText("「お手本」か「練習スタート」をおしてね");
-    setJudgeTone("idle");
-  };
-
   const selectPattern = (next: SnarePattern) => {
     stopAll();
     resetVisualFeedback();
@@ -178,6 +163,11 @@ export function SnareDrumPractice({ onHome }: Props) {
     if (!next.canFlipHands) setFlipHands(false);
     setJudgeText("「お手本」か「練習スタート」をおしてね");
     setJudgeTone("idle");
+  };
+
+  const stepPattern = (delta: number) => {
+    const nextIdx = (patternIndex + delta + SNARE_PATTERNS.length) % SNARE_PATTERNS.length;
+    selectPattern(SNARE_PATTERNS[nextIdx]);
   };
 
   const flashPad = useCallback((hand: SnareHand) => {
@@ -286,7 +276,7 @@ export function SnareDrumPractice({ onHome }: Props) {
     setRunState(loop ? "loop" : "demo");
     setJudgeText(
       loop
-        ? "くりかえし再生中！ 実物のパッドでも譜面を見ながらたたけるよ"
+        ? "くりかえし再生中！ パッドで合わせてたたいてみよう"
         : "お手本をきいて リズムと手順をおぼえよう！",
     );
     setJudgeTone("idle");
@@ -375,7 +365,6 @@ export function SnareDrumPractice({ onHome }: Props) {
         return;
       }
 
-      // Check for missed notes to reset combo accurately
       if (runStateRef.current === "playing") {
         let missedAny = false;
         for (const h of expectedHitsRef.current) {
@@ -490,163 +479,196 @@ export function SnareDrumPractice({ onHome }: Props) {
   const freeBeatsCount = TIME_SIGNATURE_META[freeTimeSig].beatsPerBar;
 
   return (
-    <div className="app-shell">
-      <header className="top-bar">
-        <div className="brand">
-          <button type="button" className="home-chip" onClick={() => { stopAll(); onHome(); }}>
-            ← ホーム
+    <div className="screen">
+      <header className="topbar">
+        <button className="brand brand-button" type="button" onClick={() => { stopAll(); onHome(); }}>
+          <span className="brand-mark">学</span><span>おさらいノート</span>
+        </button>
+        <div className="spike-label">スネアドラム</div>
+        <div className="practice-header-end">
+          <button className="compact-header-button" type="button" onClick={() => { stopAll(); onHome(); }}>
+            ホーム
           </button>
-          <h1>スネアドラム練習</h1>
-        </div>
-        <div className="top-actions">
-          <div className="segmented" role="tablist" aria-label="スネア練習モード">
-            <button
-              type="button"
-              role="tab"
-              aria-selected={mode === "practice"}
-              className={mode === "practice" ? "active" : ""}
-              onClick={() => { stopAll(); setMode("practice"); }}
-            >
-              リズム譜練習
-            </button>
-            <button
-              type="button"
-              role="tab"
-              aria-selected={mode === "free"}
-              className={mode === "free" ? "active" : ""}
-              onClick={() => { stopAll(); setMode("free"); }}
-            >
-              じゆうたたき
-            </button>
-          </div>
         </div>
       </header>
 
       <main className="snare-workspace">
         <section className="snare-panel">
-          <div className="snare-top-bar">
-            <div className="snare-tempo-controls" aria-label="テンポ調整">
-              <button type="button" onClick={() => changeBpm(bpm - 5)} disabled={isRunning || bpm <= MIN_BPM}>
-                −5
+          <div className="snare-mode-bar">
+            <div className="snare-hand-switch" role="tablist" aria-label="スネア練習モード">
+              <button
+                type="button"
+                role="tab"
+                aria-selected={mode === "practice"}
+                className={mode === "practice" ? "active" : ""}
+                onClick={() => { stopAll(); setMode("practice"); }}
+              >
+                リズム譜練習
               </button>
-              <span className="snare-bpm-label">
-                {pattern.bpmUnitLabel} = <strong>{bpm}</strong>
-              </span>
-              <button type="button" onClick={() => changeBpm(bpm + 5)} disabled={isRunning || bpm >= MAX_BPM}>
-                ＋5
+              <button
+                type="button"
+                role="tab"
+                aria-selected={mode === "free"}
+                className={mode === "free" ? "active" : ""}
+                onClick={() => { stopAll(); setMode("free"); }}
+              >
+                じゆうたたき
               </button>
-              <div className="snare-tempo-presets" aria-label="よく使うテンポ">
-                {TEMPO_PRESETS.map((preset) => (
-                  <button
-                    key={preset}
-                    type="button"
-                    className={`snare-preset-btn${bpm === preset ? " active" : ""}`}
-                    onClick={() => changeBpm(preset)}
-                    disabled={isRunning}
-                  >
-                    {preset}
-                  </button>
-                ))}
-              </div>
             </div>
-
-            <div className="snare-controls-row">
-              <label className="snare-toggle">
-                <input
-                  type="checkbox"
-                  checked={metronomeOn}
-                  onChange={(e) => setMetronomeOn(e.target.checked)}
-                />
-                <span>メトロノーム</span>
-              </label>
-              {mode === "practice" && (
-                <label className="snare-toggle">
-                  <input
-                    type="checkbox"
-                    checked={guideSnareOn}
-                    onChange={(e) => setGuideSnareOn(e.target.checked)}
-                  />
-                  <span>お手本スネア音</span>
-                </label>
-              )}
-              <label className="snare-toggle">
-                <input
-                  type="checkbox"
-                  checked={accentMode}
-                  onChange={(e) => setAccentMode(e.target.checked)}
-                />
-                <span>つよく打つ</span>
-              </label>
-            </div>
+            {mode === "practice" && (
+              <button
+                type="button"
+                className={`snare-settings-btn${settingsOpen ? " active" : ""}`}
+                aria-expanded={settingsOpen}
+                onClick={() => setSettingsOpen((prev) => !prev)}
+              >
+                音・せってい
+              </button>
+            )}
           </div>
 
           {mode === "practice" ? (
             <>
-              <div className="snare-category-tabs" role="tablist" aria-label="拍子とレベル">
-                {SNARE_CATEGORIES.map((category) => (
+              {/* Compact top toolbar: Phrase selector + Tempo */}
+              <div className="snare-compact-bar">
+                <div className="snare-picker-group">
                   <button
-                    key={category}
                     type="button"
-                    role="tab"
-                    aria-selected={selectedCategory === category}
-                    className={`snare-category-tab${selectedCategory === category ? " active" : ""}`}
-                    onClick={() => selectCategory(category)}
+                    className="snare-nav-btn"
+                    aria-label="まえの曲"
+                    onClick={() => stepPattern(-1)}
                     disabled={isRunning}
                   >
-                    {category}
+                    ◀
                   </button>
-                ))}
+                  <select
+                    className="snare-pattern-select"
+                    aria-label="練習フレーズを選ぶ"
+                    value={pattern.id}
+                    disabled={isRunning}
+                    onChange={(e) => {
+                      const next = SNARE_PATTERNS.find((item) => item.id === e.target.value);
+                      if (next) selectPattern(next);
+                    }}
+                  >
+                    {SNARE_CATEGORIES.map((category) => (
+                      <optgroup key={category} label={category}>
+                        {SNARE_PATTERNS.filter((item) => item.category === category).map((item) => (
+                          <option key={item.id} value={item.id}>
+                            [{item.timeSignature}] {item.name}
+                          </option>
+                        ))}
+                      </optgroup>
+                    ))}
+                  </select>
+                  <button
+                    type="button"
+                    className="snare-nav-btn"
+                    aria-label="つぎの曲"
+                    onClick={() => stepPattern(1)}
+                    disabled={isRunning}
+                  >
+                    ▶
+                  </button>
+                </div>
+
+                <div className="snare-right-tools">
+                  <div className="snare-tempo-controls" aria-label="テンポ調整">
+                    <button type="button" onClick={() => changeBpm(bpm - 5)} disabled={isRunning || bpm <= MIN_BPM}>
+                      −5
+                    </button>
+                    <span className="snare-bpm-label">
+                      {pattern.bpmUnitLabel} = <strong>{bpm}</strong>
+                    </span>
+                    <button type="button" onClick={() => changeBpm(bpm + 5)} disabled={isRunning || bpm >= MAX_BPM}>
+                      ＋5
+                    </button>
+                  </div>
+                </div>
               </div>
 
-              <div className="snare-pattern-list" role="listbox" aria-label="練習フレーズ一覧">
-                {categoryPatterns.map((item) => (
-                  <button
-                    key={item.id}
-                    type="button"
-                    role="option"
-                    aria-selected={item.id === pattern.id}
-                    className={`snare-pattern-chip${item.id === pattern.id ? " selected" : ""}`}
-                    onClick={() => selectPattern(item)}
-                    disabled={isRunning}
-                  >
-                    <small>{item.timeSignature}</small>
-                    <span>{item.name}</span>
-                  </button>
-                ))}
-              </div>
+              {settingsOpen && (
+                <div className="snare-settings-drawer">
+                  <div className="snare-drawer-row">
+                    <span className="snare-drawer-label">はやさ</span>
+                    <div className="snare-tempo-presets" aria-label="よく使うテンポ">
+                      {TEMPO_PRESETS.map((preset) => (
+                        <button
+                          key={preset}
+                          type="button"
+                          className={`snare-preset-btn${bpm === preset ? " active" : ""}`}
+                          onClick={() => changeBpm(preset)}
+                          disabled={isRunning}
+                        >
+                          {preset}
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+                  <div className="snare-drawer-row">
+                    <span className="snare-drawer-label">おと・手順</span>
+                    <div className="snare-controls-row">
+                      {pattern.canFlipHands && (
+                        <div className="snare-hand-switch" role="group" aria-label="開始する手">
+                          <button
+                            type="button"
+                            className={!flipHands ? "active" : ""}
+                            onClick={() => { resetVisualFeedback(); setFlipHands(false); }}
+                            disabled={isRunning}
+                          >
+                            Rスタート
+                          </button>
+                          <button
+                            type="button"
+                            className={flipHands ? "active" : ""}
+                            onClick={() => { resetVisualFeedback(); setFlipHands(true); }}
+                            disabled={isRunning}
+                          >
+                            Lスタート
+                          </button>
+                        </div>
+                      )}
+                      <label className="snare-toggle">
+                        <input
+                          type="checkbox"
+                          checked={metronomeOn}
+                          onChange={(e) => setMetronomeOn(e.target.checked)}
+                        />
+                        <span>メトロノーム</span>
+                      </label>
+                      <label className="snare-toggle">
+                        <input
+                          type="checkbox"
+                          checked={guideSnareOn}
+                          onChange={(e) => setGuideSnareOn(e.target.checked)}
+                        />
+                        <span>お手本スネア音</span>
+                      </label>
+                      <label className="snare-toggle">
+                        <input
+                          type="checkbox"
+                          checked={accentMode}
+                          onChange={(e) => setAccentMode(e.target.checked)}
+                        />
+                        <span>つよく打つ</span>
+                      </label>
+                    </div>
+                  </div>
+                </div>
+              )}
 
               <div className="snare-score-card">
                 <div className="snare-score-head">
                   <div>
                     <h2>{pattern.name}</h2>
-                    <p>{pattern.description}</p>
-                    {pattern.tip && <p className="snare-tip">ポイント：{pattern.tip}</p>}
+                    <p>{pattern.tip ?? pattern.description}</p>
                   </div>
                   <div className="snare-head-badges">
-                    {pattern.canFlipHands ? (
-                      <div className="snare-hand-switch" role="group" aria-label="開始する手">
-                        <button
-                          type="button"
-                          className={!flipHands ? "active" : ""}
-                          onClick={() => { resetVisualFeedback(); setFlipHands(false); }}
-                          disabled={isRunning}
-                        >
-                          Rスタート
-                        </button>
-                        <button
-                          type="button"
-                          className={flipHands ? "active" : ""}
-                          onClick={() => { resetVisualFeedback(); setFlipHands(true); }}
-                          disabled={isRunning}
-                        >
-                          Lスタート
-                        </button>
-                      </div>
-                    ) : (
-                      <span className="snare-bar-badge">
-                        {pattern.id.includes("right") ? "みぎ手 R だけ" : "ひだり手 L だけ"}
-                      </span>
-                    )}
+                    <span className="snare-bar-badge">
+                      {pattern.canFlipHands
+                        ? (flipHands ? "Lスタート" : "Rスタート")
+                        : (pattern.id.includes("right") ? "みぎ手 R だけ" : "ひだり手 L だけ")}
+                    </span>
                     <div className="snare-bar-badge">
                       {runState === "count-in"
                         ? `カウント ${countInText || "1"} / ${meta.beatsPerBar}`
@@ -696,9 +718,7 @@ export function SnareDrumPractice({ onHome }: Props) {
                     </span>
                     <span>ピッタリ <strong>{summary.perfect}</strong></span>
                     <span>おしい <strong>{summary.good}</strong></span>
-                    <span>手順ちがい <strong>{summary.wrongHand}</strong></span>
                     <span>さいだいコンボ <strong>{summary.maxCombo}</strong></span>
-                    <span>全 <strong>{summary.totalNotes}</strong> 音</span>
                     {summary.pointsAwarded > 0 && (
                       <span className="snare-summary-points">＋{summary.pointsAwarded} ポイント！</span>
                     )}
@@ -706,19 +726,22 @@ export function SnareDrumPractice({ onHome }: Props) {
                 )}
 
                 <div className="snare-controls-row">
-                  <button type="button" className="snare-primary-btn" onClick={startPractice} disabled={isRunning}>
-                    練習スタート
-                  </button>
-                  <button type="button" className="snare-secondary-btn" onClick={() => startGuidePlayback(false)} disabled={isRunning}>
-                    お手本をきく
-                  </button>
-                  <button type="button" className="snare-secondary-btn" onClick={() => startGuidePlayback(true)} disabled={isRunning}>
-                    くりかえしお手本
-                  </button>
-                  {isRunning && (
+                  {isRunning ? (
                     <button type="button" className="snare-stop-btn" onClick={stopAll}>
                       ストップ
                     </button>
+                  ) : (
+                    <>
+                      <button type="button" className="snare-primary-btn" onClick={startPractice}>
+                        練習スタート
+                      </button>
+                      <button type="button" className="snare-secondary-btn" onClick={() => startGuidePlayback(false)}>
+                        お手本
+                      </button>
+                      <button type="button" className="snare-secondary-btn" onClick={() => startGuidePlayback(true)}>
+                        くりかえし
+                      </button>
+                    </>
                   )}
                 </div>
               </div>
@@ -731,6 +754,17 @@ export function SnareDrumPractice({ onHome }: Props) {
                   <p>好きな拍子とテンポで、メトロノームに合わせてスネアをたたこう！</p>
                 </div>
                 <div className="snare-controls-row">
+                  <div className="snare-tempo-controls" aria-label="テンポ調整">
+                    <button type="button" onClick={() => changeBpm(bpm - 5)} disabled={bpm <= MIN_BPM}>
+                      −5
+                    </button>
+                    <span className="snare-bpm-label">
+                      ♩ = <strong>{bpm}</strong>
+                    </span>
+                    <button type="button" onClick={() => changeBpm(bpm + 5)} disabled={bpm >= MAX_BPM}>
+                      ＋5
+                    </button>
+                  </div>
                   <div className="snare-hand-switch" role="group" aria-label="自由叩きの拍子">
                     {(["4/4", "2/4", "3/4", "6/8"] as const).map((sig) => (
                       <button
@@ -744,7 +778,7 @@ export function SnareDrumPractice({ onHome }: Props) {
                     ))}
                   </div>
                   <button type="button" className="snare-primary-btn" onClick={toggleFreeMetronome}>
-                    {freeMetronomeRunning ? "メトロノーム停止" : "メトロノーム開始"}
+                    {freeMetronomeRunning ? "ストップ" : "メトロノーム開始"}
                   </button>
                 </div>
               </div>
@@ -792,7 +826,7 @@ export function SnareDrumPractice({ onHome }: Props) {
             </button>
           </div>
           <p className="snare-pad-hint">
-            タブレット・スマホはパッドをタップ（PCは F / ← でひだり手、J / → でみぎ手・Shiftでつよく打つ）
+            タブレット・スマホはパッドをタップ（PCは F / ← でひだり手、J / → でみぎ手）
           </p>
         </section>
       </main>
