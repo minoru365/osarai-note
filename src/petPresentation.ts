@@ -1,6 +1,6 @@
 import type { PetSpeciesId } from "./storage/schema";
 
-export type PetRole = "hero" | "princess" | "mage";
+export type PetRole = "hero" | "princess" | "mage" | "king" | "pirate" | "fighter" | "explorer";
 export type PetMood = "happy" | "waiting";
 export type PetFrame = "a" | "b";
 
@@ -35,6 +35,34 @@ export const PET_PROFILE: Record<PetSpeciesId, PetProfile> = {
     shortLabel: "きつね",
     emoji: "🦊",
     equipment: ["小さな帽子と星の杖", "魔法のフードと杖", "魔法衣と月の飾り", "大きな帽子と魔法石", "光る杖と完成ローブ"],
+  },
+  lion: {
+    role: "king",
+    label: "ライオン王さま",
+    shortLabel: "ライオン",
+    emoji: "🦁",
+    equipment: ["赤いスカーフと小さな王冠", "赤いケープと金のバッジ", "宝石の王冠と王しゃく", "白ファーマントと宝玉の王しゃく", "輝く大王冠と王さまの完成装備"],
+  },
+  penguin: {
+    role: "pirate",
+    label: "ペンギンかいぞく",
+    shortLabel: "ペンギン",
+    emoji: "🐧",
+    equipment: ["赤いバンダナとコンパス", "しましまシャツとぼうえんきょう", "三角ぼうしとベスト", "海賊コートとサーベル", "黄金の船長ぼうしと完成コート"],
+  },
+  panda: {
+    role: "fighter",
+    label: "パンダ武闘家",
+    shortLabel: "パンダ",
+    emoji: "🐼",
+    equipment: ["赤いハチマキとリストバンド", "けいこ着と白い帯", "格闘グローブと赤い帯", "金刺しゅうの道着とリボン", "宝玉の王者ベルトと完成道着"],
+  },
+  kuma: {
+    role: "explorer",
+    label: "クマぼうけんか",
+    shortLabel: "クマ",
+    emoji: "🐻",
+    equipment: ["緑のスカーフと小さなリュック", "探検ぼうしと虫めがね", "茶のベストとコンパス", "緑のマントとランタン", "ゴーグルつき探検帽と完成装備"],
   },
 };
 

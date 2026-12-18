@@ -232,6 +232,9 @@ export function badges(stats: BadgeStats): Badge[] {
   collectionGroup("漢字", "kanji", "漢字", [10, 50, 100, 200, 300], stats.kanji, "漢字ぜんぶ");
   collectionGroup("たんい", "units", "たんい", [1, 5, 10], stats.units, "たんいぜんぶ");
   collectionGroup("都道府県", "prefectures", "都道府県", [1, 10, 20, 30], stats.prefectures, "都道府県ぜんぶ");
-  [1, 2, 3].forEach((step) => add("なかま", `pets-${step}`, `なかま${step}ひき`, step, stats.completedPets));
+  PET_SPECIES.forEach((_, index) => {
+    const step = index + 1;
+    add("なかま", `pets-${step}`, `なかま${step}ひき`, step, stats.completedPets);
+  });
   return list;
 }

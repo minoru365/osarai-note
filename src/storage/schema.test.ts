@@ -67,4 +67,25 @@ describe("normalizeMotivationState", () => {
       activePetSpecies: "kitsune",
     });
   });
+
+  it("旧3匹完了状態をライオン育成へつなぎ、履歴と残高を変えない", () => {
+    const legacy3: MotivationState = {
+      id: "app",
+      pointsBalance: 25,
+      activePetSpecies: null,
+      activePetInvestedPoints: 0,
+      completedPets: [
+        { species: "hiyoko", completedAt: "2026-08-14T10:00:00.000Z" },
+        { species: "usagi", completedAt: "2026-08-14T10:30:00.000Z" },
+        { species: "kitsune", completedAt: "2026-09-06T12:00:00.000Z" },
+      ],
+      lastAnsweredAt: "2026-09-06T12:00:00.000Z",
+      updatedAt: "2026-09-06T12:00:00.000Z",
+    };
+
+    expect(normalizeMotivationState(legacy3)).toEqual({
+      ...legacy3,
+      activePetSpecies: "lion",
+    });
+  });
 });

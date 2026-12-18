@@ -139,6 +139,10 @@ describe("仲間の図鑑", () => {
       { species: "hiyoko", stagesReached: 5, completed: true },
       { species: "usagi", stagesReached: 3, completed: false },
       { species: "kitsune", stagesReached: 0, completed: false },
+      { species: "lion", stagesReached: 0, completed: false },
+      { species: "penguin", stagesReached: 0, completed: false },
+      { species: "panda", stagesReached: 0, completed: false },
+      { species: "kuma", stagesReached: 0, completed: false },
     ]);
   });
 });

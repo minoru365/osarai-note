@@ -789,7 +789,7 @@ describe("StudyStorage", () => {
     });
   });
 
-  it("きつねが500ポイントに達すると3匹完了になり残高を保持する", async () => {
+  it("きつねが500ポイントに達するとライオン育成へ切り替わり残高を保持する", async () => {
     await seedMotivationState(factory, "study-support-test", {
       id: "app",
       pointsBalance: 5,
@@ -804,15 +804,15 @@ describe("StudyStorage", () => {
     });
 
     const state = await storage.feedPet(5, "2026-08-14T11:00:00.000Z");
-    expect(state).toMatchObject({ pointsBalance: 0, activePetSpecies: null, activePetInvestedPoints: 0 });
+    expect(state).toMatchObject({ pointsBalance: 0, activePetSpecies: "lion", activePetInvestedPoints: 0 });
     expect(state.completedPets).toHaveLength(3);
     expect(state.completedPets[2].species).toBe("kitsune");
   });
 
-  it("3匹とも育て終えるとこれ以上エサをあげられない", async () => {
+  it("旧3匹完了状態は読み出し時にライオン育成へ正規化される", async () => {
     await seedMotivationState(factory, "study-support-test", {
       id: "app",
-      pointsBalance: 5,
+      pointsBalance: 10,
       activePetSpecies: null,
       activePetInvestedPoints: 0,
       completedPets: [
@@ -824,7 +824,33 @@ describe("StudyStorage", () => {
       updatedAt: "2026-08-14T11:00:00.000Z",
     });
 
-    await expect(storage.feedPet(1, "2026-08-14T11:00:00.000Z")).rejects.toThrow("これ以上育てられるペットがいません");
+    expect(await storage.getMotivationState()).toMatchObject({
+      pointsBalance: 10,
+      activePetSpecies: "lion",
+      activePetInvestedPoints: 0,
+    });
+  });
+
+  it("7匹とも育て終えるとこれ以上エサをあげられない", async () => {
+    await seedMotivationState(factory, "study-support-test", {
+      id: "app",
+      pointsBalance: 5,
+      activePetSpecies: null,
+      activePetInvestedPoints: 0,
+      completedPets: [
+        { species: "hiyoko", completedAt: "2026-08-14T10:00:00.000Z" },
+        { species: "usagi", completedAt: "2026-08-14T10:30:00.000Z" },
+        { species: "kitsune", completedAt: "2026-08-14T11:00:00.000Z" },
+        { species: "lion", completedAt: "2026-08-15T10:00:00.000Z" },
+        { species: "penguin", completedAt: "2026-08-16T10:00:00.000Z" },
+        { species: "panda", completedAt: "2026-08-17T10:00:00.000Z" },
+        { species: "kuma", completedAt: "2026-08-18T10:00:00.000Z" },
+      ],
+      lastAnsweredAt: "2026-08-18T10:00:00.000Z",
+      updatedAt: "2026-08-18T10:00:00.000Z",
+    });
+
+    await expect(storage.feedPet(1, "2026-08-18T11:00:00.000Z")).rejects.toThrow("これ以上育てられるペットがいません");
   });
 
   it("順序違反や重複を含む育成状態を復元時に拒否する", async () => {

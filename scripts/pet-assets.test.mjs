@@ -77,9 +77,17 @@ function decodePng(file) {
 }
 
 describe("ペット画像素材", () => {
-  it("3職種×5段階×2状態×2フレームの60枚を持つ", () => {
+  it("7職種×5段階×2状態×2フレームの140枚を持つ", () => {
     const expected = [];
-    for (const [species, role] of [["hiyoko", "hero"], ["usagi", "princess"], ["kitsune", "mage"]]) {
+    for (const [species, role] of [
+      ["hiyoko", "hero"],
+      ["usagi", "princess"],
+      ["kitsune", "mage"],
+      ["lion", "king"],
+      ["penguin", "pirate"],
+      ["panda", "fighter"],
+      ["kuma", "explorer"],
+    ]) {
       for (let stage = 1; stage <= 5; stage += 1) {
         for (const mood of ["happy", "waiting"]) {
           for (const frame of ["a", "b"]) {
